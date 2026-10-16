@@ -380,6 +380,20 @@ test("financial and parent routes cannot access another school's records", async
       assert.equal(closurePreviewBody.total, 0);
       assert.equal(closurePreviewBody.data.length, 0);
 
+      const suggestionsResponse = await apiGet(
+        baseUrl,
+        adminToken,
+        "/api/suggestions?type=global"
+      );
+      assert.equal(suggestionsResponse.status, 200);
+      const suggestions = (await suggestionsResponse.json()) as Array<{ value?: string }>;
+      assert.equal(
+        suggestions.some((item) =>
+          [student.fullName, teacherUser.email, parentUser.email].includes(item.value || "")
+        ),
+        false
+      );
+
       const notificationsResponse = await apiGet(baseUrl, adminToken, "/api/notifications");
       assert.equal(notificationsResponse.status, 200);
       const notificationsBody = (await notificationsResponse.json()) as {

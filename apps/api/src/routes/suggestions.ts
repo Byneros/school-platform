@@ -160,7 +160,7 @@ router.get("/", requireAuth, async (req, res) => {
   const q = String(req.query.q || "").trim();
   const limit = Math.min(20, Math.max(1, Number(req.query.limit || 8)));
   const qLower = q.toLowerCase();
-  const cacheKey = `${auth?.userId || "anon"}:${type}:${qLower}:${limit}`;
+  const cacheKey = `${auth?.userId || "anon"}:${req.schoolId || "global"}:${type}:${qLower}:${limit}`;
   const respond = (data: any) => {
     suggestionsCache.set(cacheKey, { expiresAt: Date.now() + cacheTtlMs, data });
     return res.json(data);
@@ -222,29 +222,36 @@ router.get("/", requireAuth, async (req, res) => {
     if (isAdminLike) {
       const [students, users, admissions] = await Promise.all([
         prisma.student.findMany({
-          where: q ? { fullName: { contains: q, mode: "insensitive" } } : {},
+          where: {
+            ...schoolScope(req),
+            ...(q ? { fullName: { contains: q, mode: "insensitive" } } : {}),
+          },
           select: { id: true, fullName: true, gradeLevel: true, studentGroup: true },
           orderBy: { fullName: "asc" },
           take: normalizedLimit,
         }),
         prisma.user.findMany({
-          where: q
-            ? {
-                OR: [
-                  { fullName: { contains: q, mode: "insensitive" } },
-                  { email: { contains: q, mode: "insensitive" } },
-                ],
-                ...(!isDeveloper ? { role: { not: "DEVELOPER" } } : {}),
-              }
-            : !isDeveloper
-              ? { role: { not: "DEVELOPER" } }
-              : {},
+          where: {
+            ...schoolScope(req),
+            ...(q
+              ? {
+                  OR: [
+                    { fullName: { contains: q, mode: "insensitive" } },
+                    { email: { contains: q, mode: "insensitive" } },
+                  ],
+                }
+              : {}),
+            ...(!isDeveloper ? { role: { not: "DEVELOPER" } } : {}),
+          },
           select: { id: true, fullName: true, email: true, role: true },
           orderBy: { fullName: "asc" },
           take: normalizedLimit,
         }),
         prisma.admission.findMany({
-          where: q ? { studentName: { contains: q, mode: "insensitive" } } : {},
+          where: {
+            ...schoolScope(req),
+            ...(q ? { studentName: { contains: q, mode: "insensitive" } } : {}),
+          },
           select: { id: true, studentName: true, gradeLevel: true },
           orderBy: { studentName: "asc" },
           take: normalizedLimit,
@@ -292,6 +299,7 @@ router.get("/", requireAuth, async (req, res) => {
     if (auth.role === "TEACHER") {
       const students = await prisma.student.findMany({
         where: {
+          ...schoolScope(req),
           enrollments: { some: { class: { teacher: { userId: auth.userId } } } },
           ...(q ? { fullName: { contains: q, mode: "insensitive" } } : {}),
         },
@@ -314,10 +322,12 @@ router.get("/", requireAuth, async (req, res) => {
     }
 
     if (auth.role === "PARENT") {
-      const parent = await prisma.parent.findUnique({ where: { userId: auth.userId } });
+      const parent = await prisma.parent.findFirst({
+        where: { userId: auth.userId, ...schoolScope(req) },
+      });
       if (!parent) return respond([]);
       const guardians = await prisma.guardian.findMany({
-        where: { parentId: parent.id },
+        where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
         select: { studentId: true },
       });
       const studentIds = guardians.map((g) => g.studentId);
@@ -325,6 +335,7 @@ router.get("/", requireAuth, async (req, res) => {
       const students = await prisma.student.findMany({
         where: {
           id: { in: studentIds },
+          ...schoolScope(req),
           ...(q ? { fullName: { contains: q, mode: "insensitive" } } : {}),
         },
         select: { id: true, fullName: true, gradeLevel: true, studentGroup: true },
@@ -349,17 +360,18 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "users") {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const users = await prisma.user.findMany({
-      where: q
-        ? {
-            OR: [
-              { fullName: { contains: q, mode: "insensitive" } },
-              { email: { contains: q, mode: "insensitive" } },
-            ],
-            ...(!isDeveloper ? { role: { not: "DEVELOPER" } } : {}),
-          }
-        : !isDeveloper
-          ? { role: { not: "DEVELOPER" } }
-          : {},
+      where: {
+        ...schoolScope(req),
+        ...(q
+          ? {
+              OR: [
+                { fullName: { contains: q, mode: "insensitive" } },
+                { email: { contains: q, mode: "insensitive" } },
+              ],
+            }
+          : {}),
+        ...(!isDeveloper ? { role: { not: "DEVELOPER" } } : {}),
+      },
       select: { id: true, fullName: true, email: true, role: true },
       orderBy: { fullName: "asc" },
       take: limit,
@@ -375,6 +387,7 @@ router.get("/", requireAuth, async (req, res) => {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const teachers = await prisma.user.findMany({
       where: {
+        ...schoolScope(req),
         role: "TEACHER",
         ...(q
           ? {
@@ -401,7 +414,10 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "admissions") {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const admissions = await prisma.admission.findMany({
-      where: q ? { studentName: { contains: q, mode: "insensitive" } } : {},
+      where: {
+        ...schoolScope(req),
+        ...(q ? { studentName: { contains: q, mode: "insensitive" } } : {}),
+      },
       select: { id: true, studentName: true, gradeLevel: true },
       orderBy: { studentName: "asc" },
       take: limit,
@@ -419,12 +435,13 @@ router.get("/", requireAuth, async (req, res) => {
     const enrollments = await prisma.enrollment.findMany({
       where: q
         ? {
+            ...schoolScope(req),
             OR: [
               { student: { fullName: { contains: q, mode: "insensitive" } } },
               { guardianFullName: { contains: q, mode: "insensitive" } },
             ],
           }
-        : {},
+        : schoolScope(req),
       select: {
         id: true,
         studentFullName: true,
@@ -462,7 +479,14 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "invoices") {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const invoices = await prisma.invoice.findMany({
-      where: q ? { student: { is: { fullName: { contains: q, mode: "insensitive" } } } } : {},
+      where: {
+        student: {
+          is: {
+            ...schoolScope(req),
+            ...(q ? { fullName: { contains: q, mode: "insensitive" } } : {}),
+          },
+        },
+      },
       select: { id: true, status: true, dueDate: true, student: { select: { fullName: true } } },
       orderBy: { dueDate: "desc" },
       take: limit,
@@ -483,14 +507,25 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "payments") {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const payments = await prisma.payment.findMany({
-      where: q
-        ? {
-            OR: [
-              { id: { contains: q, mode: "insensitive" } },
-              { invoice: { student: { fullName: { contains: q, mode: "insensitive" } } } },
-            ],
-          }
-        : {},
+      where: {
+        invoice: {
+          is: {
+            student: { is: schoolScope(req) },
+            ...(q
+              ? {
+                  OR: [
+                    { id: { contains: q, mode: "insensitive" } },
+                    {
+                      student: {
+                        is: { fullName: { contains: q, mode: "insensitive" } },
+                      },
+                    },
+                  ],
+                }
+              : {}),
+          },
+        },
+      },
       select: {
         id: true,
         paidAt: true,
@@ -512,7 +547,10 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "academic-closure") {
     if (!isAdminLike) return res.status(403).json({ message: "Sin permisos" });
     const enrollments = await prisma.enrollment.findMany({
-      where: q ? { studentFullName: { contains: q, mode: "insensitive" } } : {},
+      where: {
+        ...schoolScope(req),
+        ...(q ? { studentFullName: { contains: q, mode: "insensitive" } } : {}),
+      },
       select: {
         id: true,
         studentFullName: true,
@@ -538,11 +576,16 @@ router.get("/", requireAuth, async (req, res) => {
 
   if (type === "teacher-grades") {
     if (auth?.role !== "TEACHER") return res.status(403).json({ message: "Sin permisos" });
-    const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!teacher) return respond([]);
     const grades = await prisma.grade.findMany({
       where: {
-        enrollment: { class: { teacherId: teacher.id } },
+        enrollment: {
+          schoolId: teacher.schoolId,
+          class: { teacherId: teacher.id, schoolId: teacher.schoolId },
+        },
         ...(q ? { name: { contains: q, mode: "insensitive" } } : {}),
       },
       include: { enrollment: { include: { class: true } } },
@@ -575,8 +618,8 @@ router.get("/", requireAuth, async (req, res) => {
   if (type === "teacher-enrollments") {
     if (auth?.role !== "TEACHER") return res.status(403).json({ message: "Sin permisos" });
     const teacher = await prisma.teacher.findUnique({
-      where: { userId: auth.userId },
-      select: { id: true, subjectSchedules: true },
+      where: { userId: auth.userId, ...schoolScope(req) },
+      select: { id: true, schoolId: true, subjectSchedules: true },
     });
     if (!teacher) return respond([]);
     const dayOfWeek = dayOfWeekInSpanishUpper();
@@ -598,8 +641,9 @@ router.get("/", requireAuth, async (req, res) => {
 
     const enrollments = await prisma.enrollment.findMany({
       where: {
+        schoolId: teacher.schoolId,
         OR: uniquePairs.map((pair) => ({
-          class: { gradeLevel: pair.gradeLevel as any },
+          class: { gradeLevel: pair.gradeLevel as any, schoolId: teacher.schoolId },
           ...(pair.group && pair.group !== "-"
             ? { student: { studentGroup: { equals: pair.group, mode: "insensitive" as const } } }
             : {}),
@@ -636,16 +680,20 @@ router.get("/", requireAuth, async (req, res) => {
 
   if (type === "parent-grades") {
     if (auth?.role !== "PARENT") return res.status(403).json({ message: "Sin permisos" });
-    const parent = await prisma.parent.findUnique({ where: { userId: auth.userId } });
+    const parent = await prisma.parent.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!parent) return respond([]);
     const guardians = await prisma.guardian.findMany({
-      where: { parentId: parent.id },
+      where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
       select: { studentId: true },
     });
     const studentIds = guardians.map((g) => g.studentId);
     if (studentIds.length === 0) return respond([]);
     const grades = await prisma.grade.findMany({
-      where: { enrollment: { studentId: { in: studentIds } } },
+      where: {
+        enrollment: { studentId: { in: studentIds }, schoolId: parent.schoolId },
+      },
       include: { enrollment: { include: { class: true, student: true } } },
       orderBy: { createdAt: "desc" },
       take: Math.max(limit * 6, 30),
@@ -725,16 +773,18 @@ router.get("/", requireAuth, async (req, res) => {
 
   if (type === "parent-invoices") {
     if (auth?.role !== "PARENT") return res.status(403).json({ message: "Sin permisos" });
-    const parent = await prisma.parent.findUnique({ where: { userId: auth.userId } });
+    const parent = await prisma.parent.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!parent) return respond([]);
     const guardians = await prisma.guardian.findMany({
-      where: { parentId: parent.id },
+      where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
       select: { studentId: true },
     });
     const studentIds = guardians.map((g) => g.studentId);
     if (studentIds.length === 0) return respond([]);
     const invoices = await prisma.invoice.findMany({
-      where: { studentId: { in: studentIds } },
+      where: { studentId: { in: studentIds }, student: { schoolId: parent.schoolId } },
       orderBy: { createdAt: "desc" },
       take: Math.max(limit * 4, 20),
     });
@@ -758,10 +808,15 @@ router.get("/", requireAuth, async (req, res) => {
 
   if (type === "parent-notifications") {
     if (auth?.role !== "PARENT") return res.status(403).json({ message: "Sin permisos" });
-    const parent = await prisma.parent.findUnique({ where: { userId: auth.userId } });
+    const parent = await prisma.parent.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!parent) return respond([]);
     const items = await prisma.notificationRecipient.findMany({
-      where: { parentId: parent.id },
+      where: {
+        parentId: parent.id,
+        notification: { schoolId: parent.schoolId },
+      },
       include: { notification: true },
       orderBy: { notification: { createdAt: "desc" } },
       take: Math.max(limit * 4, 20),
