@@ -5,6 +5,7 @@ import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { getBrandingSettings, saveBrandingSettings } from "../utils/brandingSettings.js";
 import { sendTabularPdf } from "../utils/reportExport.js";
 import { isDeveloperRole } from "../utils/rbac.js";
+import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -31,11 +32,11 @@ const updateBrandingSchema = z.object({
 async function isPrincipalAdmin(userId: string) {
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { role: true },
+    select: { role: true, schoolId: true },
   });
   if (isDeveloperRole(user?.role)) return true;
   const principalAdmin = await prisma.user.findFirst({
-    where: { role: "ADMIN" },
+    where: { role: "ADMIN", schoolId: user?.schoolId },
     orderBy: { createdAt: "asc" },
     select: { id: true },
   });
@@ -76,6 +77,7 @@ router.get("/preview-pdf", requireAuth, requireRole(["ADMIN"]), async (_req, res
 router.get("/preview-pdf/students", requireAuth, requireRole(["ADMIN"]), async (_req, res) => {
   const branding = await getBrandingSettings();
   const students = await prisma.student.findMany({
+    where: schoolScope(_req),
     select: { fullName: true, gradeLevel: true, isActive: true },
     orderBy: { createdAt: "desc" },
     take: 10,

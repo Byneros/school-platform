@@ -3,6 +3,7 @@ import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { validate } from "../utils/validate.js";
 import { createPaymentSchema } from "../schemas/payments.js";
+import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -12,20 +13,26 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (_req, res) => {
   const search = String(_req.query.search || "").trim();
   const status = String(_req.query.status || "").trim();
 
-  const where = search
-    ? {
-        invoice: {
-          OR: [
-            { id: { contains: search, mode: "insensitive" } },
-            { student: { fullName: { contains: search, mode: "insensitive" } } },
-          ],
-        },
-      }
-    : {};
-
-  const finalWhere = status
-    ? { ...where, invoice: { ...(where as any).invoice, status: status as any } }
-    : where;
+  const finalWhere = {
+    invoice: {
+      is: {
+        student: { is: schoolScope(_req) },
+        ...(status ? { status: status as any } : {}),
+        ...(search
+          ? {
+              OR: [
+                { id: { contains: search, mode: "insensitive" as const } },
+                {
+                  student: {
+                    is: { fullName: { contains: search, mode: "insensitive" as const } },
+                  },
+                },
+              ],
+            }
+          : {}),
+      },
+    },
+  };
 
   const [data, total] = await Promise.all([
     prisma.payment.findMany({
@@ -48,6 +55,15 @@ router.post(
   validate(createPaymentSchema),
   async (req, res) => {
     const { body } = (req as any).validated;
+    const invoice = await prisma.invoice.findFirst({
+      where: {
+        id: body.invoiceId,
+        student: { is: schoolScope(req) },
+      },
+      select: { id: true },
+    });
+    if (!invoice) return res.status(404).json({ message: "Factura no encontrada" });
+
     const payment = await prisma.payment.create({
       data: {
         invoiceId: body.invoiceId,

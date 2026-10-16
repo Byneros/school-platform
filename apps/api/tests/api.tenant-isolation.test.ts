@@ -6,7 +6,7 @@ import writeXlsxFile from "write-excel-file/node";
 import type { SheetData } from "write-excel-file/node";
 import { withServer } from "./helpers/testServer.js";
 import { authToken } from "./helpers/auth.js";
-import { apiPost } from "./helpers/request.js";
+import { apiDelete, apiGet, apiPatch, apiPost } from "./helpers/request.js";
 
 test("teacher cannot grade or register attendance for an enrollment in another school", async () => {
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -17,6 +17,7 @@ test("teacher cannot grade or register attendance for an enrollment in another s
     data: { code: `TENANT-B-${suffix}`, name: "Tenant B" },
   });
   let enrollmentId = "";
+  let taskAId = "";
 
   try {
     const teacherUserA = await prisma.user.create({
@@ -28,8 +29,14 @@ test("teacher cannot grade or register attendance for an enrollment in another s
         schoolId: schoolA.id,
       },
     });
-    await prisma.teacher.create({
-      data: { userId: teacherUserA.id, schoolId: schoolA.id },
+    const teacherA = await prisma.teacher.create({
+      data: {
+        userId: teacherUserA.id,
+        schoolId: schoolA.id,
+        subjectSchedules: {
+          Mathematics: [{ dayOfWeek: "MONDAY", gradeLevel: "PRIMERO", group: "1" }],
+        },
+      },
     });
     const teacherUserB = await prisma.user.create({
       data: {
@@ -70,6 +77,17 @@ test("teacher cannot grade or register attendance for an enrollment in another s
       },
     });
     enrollmentId = enrollmentB.id;
+    const taskA = await prisma.task.create({
+      data: {
+        teacherId: teacherA.id,
+        gradeLevel: "PRIMERO",
+        group: "1",
+        period: "P1",
+        title: "Tenant A task",
+        maxScore: 5,
+      },
+    });
+    taskAId = taskA.id;
 
     await withServer(async (baseUrl) => {
       const token = authToken("TEACHER", teacherUserA.id, schoolA.id);
@@ -82,17 +100,47 @@ test("teacher cannot grade or register attendance for an enrollment in another s
       });
       assert.equal(gradeResponse.status, 404);
 
+      const taskScoreResponse = await apiPost(baseUrl, token, "/api/teacher/tasks/score", {
+        taskId: taskA.id,
+        enrollmentId: enrollmentB.id,
+        score: 4,
+      });
+      assert.equal(taskScoreResponse.status, 404);
+
       const attendanceResponse = await apiPost(baseUrl, token, "/api/attendance", {
         enrollmentId: enrollmentB.id,
         date: "2026-09-25T00:00:00.000Z",
         status: "PRESENT",
       });
       assert.equal(attendanceResponse.status, 404);
+
+      const teacherStudentsResponse = await apiGet(baseUrl, token, "/api/teacher/students");
+      assert.equal(teacherStudentsResponse.status, 200);
+      assert.deepEqual(await teacherStudentsResponse.json(), []);
+
+      const teacherEnrollmentsResponse = await apiGet(baseUrl, token, "/api/teacher/enrollments");
+      assert.equal(teacherEnrollmentsResponse.status, 200);
+      assert.deepEqual(await teacherEnrollmentsResponse.json(), []);
+
+      const taskBoardResponse = await apiGet(
+        baseUrl,
+        token,
+        "/api/teacher/tasks/board?gradeLevel=PRIMERO&group=1&period=P1"
+      );
+      assert.equal(taskBoardResponse.status, 200);
+      const taskBoardBody = (await taskBoardResponse.json()) as {
+        students: Array<{ studentId: string }>;
+      };
+      assert.deepEqual(taskBoardBody.students, []);
     });
 
     assert.equal(await prisma.grade.count({ where: { enrollmentId: enrollmentB.id } }), 0);
     assert.equal(await prisma.attendance.count({ where: { enrollmentId: enrollmentB.id } }), 0);
   } finally {
+    if (taskAId) {
+      await prisma.taskScore.deleteMany({ where: { taskId: taskAId } });
+      await prisma.task.deleteMany({ where: { id: taskAId } });
+    }
     if (enrollmentId) {
       await prisma.grade.deleteMany({ where: { enrollmentId } });
       await prisma.attendance.deleteMany({ where: { enrollmentId } });
@@ -180,5 +228,312 @@ test("failed Excel import rolls back earlier writes and returns downloadable err
     await prisma.importHistory.deleteMany({ where: { createdById: admin.id } });
     await prisma.user.delete({ where: { id: admin.id } });
     await prisma.school.delete({ where: { id: school.id } });
+  }
+});
+
+test("financial and parent routes cannot access another school's records", async () => {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const schoolA = await prisma.school.create({
+    data: { code: `FIN-A-${suffix}`, name: "Finance Tenant A" },
+  });
+  const schoolB = await prisma.school.create({
+    data: { code: `FIN-B-${suffix}`, name: "Finance Tenant B" },
+  });
+  const admin = await prisma.user.create({
+    data: {
+      email: `finance-admin-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Finance Admin",
+      role: "ADMIN",
+      schoolId: schoolA.id,
+    },
+  });
+  const parentUser = await prisma.user.create({
+    data: {
+      email: `finance-parent-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Finance Parent",
+      role: "PARENT",
+      schoolId: schoolA.id,
+    },
+  });
+  const parent = await prisma.parent.create({
+    data: { userId: parentUser.id, schoolId: schoolA.id },
+  });
+  const teacherUser = await prisma.user.create({
+    data: {
+      email: `finance-teacher-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Finance Teacher",
+      role: "TEACHER",
+      schoolId: schoolB.id,
+    },
+  });
+  const teacher = await prisma.teacher.create({
+    data: { userId: teacherUser.id, schoolId: schoolB.id },
+  });
+  const student = await prisma.student.create({
+    data: {
+      fullName: "Finance Tenant B Student",
+      gradeLevel: "PRIMERO",
+      schoolId: schoolB.id,
+    },
+  });
+  const classEntity = await prisma.class.create({
+    data: {
+      teacherId: teacher.id,
+      gradeLevel: "PRIMERO",
+      studentGroup: "1",
+      academicYear: 2026,
+      schoolId: schoolB.id,
+    },
+  });
+  const enrollment = await prisma.enrollment.create({
+    data: {
+      studentId: student.id,
+      classId: classEntity.id,
+      year: 2026,
+      status: "ACTIVE",
+      studentGradeLevel: "PRIMERO",
+      guardianFullName: "Finance Parent",
+      guardianDocNumber: `DOC-${suffix}`,
+      guardianRelation: "Acudiente",
+      contactPhone: "0000000000",
+      contactEmail: parentUser.email,
+      schoolId: schoolB.id,
+    },
+  });
+  const grade = await prisma.grade.create({
+    data: {
+      enrollmentId: enrollment.id,
+      period: "1",
+      name: "Test",
+      score: 4,
+      maxScore: 5,
+    },
+  });
+  const invoice = await prisma.invoice.create({
+    data: {
+      studentId: student.id,
+      amount: 100,
+      dueDate: new Date("2026-10-01T00:00:00.000Z"),
+      status: "PENDING",
+    },
+  });
+  const payment = await prisma.payment.create({
+    data: {
+      invoiceId: invoice.id,
+      amount: 25,
+      paidAt: new Date("2026-09-25T00:00:00.000Z"),
+      method: "CASH",
+    },
+  });
+  const notification = await prisma.notification.create({
+    data: {
+      title: "Tenant B notification",
+      body: "Private tenant message",
+      status: "PENDING",
+      createdById: teacherUser.id,
+      schoolId: schoolB.id,
+    },
+  });
+  const observation = await prisma.studentObservation.create({
+    data: {
+      studentId: student.id,
+      createdById: teacherUser.id,
+      date: new Date("2026-09-25T00:00:00.000Z"),
+      type: "ACADEMIC",
+      detail: "Private tenant observation",
+    },
+  });
+  await prisma.notificationRecipient.create({
+    data: { notificationId: notification.id, parentId: parent.id },
+  });
+
+  try {
+    await withServer(async (baseUrl) => {
+      const adminToken = authToken("ADMIN", admin.id, schoolA.id);
+      const parentToken = authToken("PARENT", parentUser.id, schoolA.id);
+
+      const invoicesResponse = await apiGet(baseUrl, adminToken, "/api/invoices");
+      assert.equal(invoicesResponse.status, 200);
+      const invoicesBody = (await invoicesResponse.json()) as { data: unknown[]; total: number };
+      assert.equal(invoicesBody.total, 0);
+      assert.equal(invoicesBody.data.length, 0);
+
+      const paymentsResponse = await apiGet(baseUrl, adminToken, "/api/payments");
+      assert.equal(paymentsResponse.status, 200);
+      const paymentsBody = (await paymentsResponse.json()) as { data: unknown[]; total: number };
+      assert.equal(paymentsBody.total, 0);
+      assert.equal(paymentsBody.data.length, 0);
+
+      const closurePreviewResponse = await apiGet(
+        baseUrl,
+        adminToken,
+        "/api/academic-closure/preview?year=2026"
+      );
+      assert.equal(closurePreviewResponse.status, 200);
+      const closurePreviewBody = (await closurePreviewResponse.json()) as {
+        data: unknown[];
+        total: number;
+      };
+      assert.equal(closurePreviewBody.total, 0);
+      assert.equal(closurePreviewBody.data.length, 0);
+
+      const notificationsResponse = await apiGet(baseUrl, adminToken, "/api/notifications");
+      assert.equal(notificationsResponse.status, 200);
+      const notificationsBody = (await notificationsResponse.json()) as {
+        data: Array<{ id: string }>;
+      };
+      assert.equal(notificationsBody.data.some((item) => item.id === notification.id), false);
+
+      const observationsResponse = await apiGet(baseUrl, adminToken, "/api/student-observations");
+      assert.equal(observationsResponse.status, 200);
+      const observationsBody = (await observationsResponse.json()) as {
+        data: Array<{ id: string }>;
+        total: number;
+      };
+      assert.equal(observationsBody.total, 0);
+      assert.equal(observationsBody.data.some((item) => item.id === observation.id), false);
+
+      const allowedStudentsResponse = await apiGet(
+        baseUrl,
+        adminToken,
+        "/api/student-observations/allowed-students"
+      );
+      assert.equal(allowedStudentsResponse.status, 200);
+      assert.deepEqual(await allowedStudentsResponse.json(), []);
+
+      const createObservationResponse = await apiPost(
+        baseUrl,
+        adminToken,
+        "/api/student-observations",
+        { studentId: student.id, type: "ACADEMIC", detail: "Cross tenant observation" }
+      );
+      assert.equal(createObservationResponse.status, 404);
+
+      const updateObservationResponse = await apiPatch(
+        baseUrl,
+        adminToken,
+        `/api/student-observations/${observation.id}`,
+        { detail: "Changed from another school" }
+      );
+      assert.equal(updateObservationResponse.status, 404);
+
+      const deleteObservationResponse = await apiDelete(
+        baseUrl,
+        adminToken,
+        `/api/student-observations/${observation.id}`
+      );
+      assert.equal(deleteObservationResponse.status, 404);
+
+      const notificationUpdateResponse = await apiPatch(
+        baseUrl,
+        adminToken,
+        `/api/notifications/${notification.id}`,
+        { title: "Changed by another school" }
+      );
+      assert.equal(notificationUpdateResponse.status, 404);
+
+      const notificationApprovalResponse = await apiPost(
+        baseUrl,
+        adminToken,
+        `/api/notifications/${notification.id}/approve`,
+        {}
+      );
+      assert.equal(notificationApprovalResponse.status, 404);
+
+      const createCrossSchoolNotificationResponse = await apiPost(
+        baseUrl,
+        adminToken,
+        "/api/notifications/admin",
+        {
+          title: "Cross-tenant",
+          body: "Should not be sent",
+          audience: "PARENTS",
+          studentId: student.id,
+        }
+      );
+      assert.equal(createCrossSchoolNotificationResponse.status, 404);
+
+      const createInvoiceResponse = await apiPost(baseUrl, adminToken, "/api/invoices", {
+        studentId: student.id,
+        amount: 50,
+        dueDate: "2026-10-01T00:00:00.000Z",
+      });
+      assert.equal(createInvoiceResponse.status, 404);
+
+      const updateInvoiceResponse = await apiPatch(
+        baseUrl,
+        adminToken,
+        `/api/invoices/${invoice.id}`,
+        { amount: 75 }
+      );
+      assert.equal(updateInvoiceResponse.status, 404);
+
+      const createPaymentResponse = await apiPost(baseUrl, adminToken, "/api/payments", {
+        invoiceId: invoice.id,
+        amount: 25,
+        paidAt: "2026-09-25T00:00:00.000Z",
+        method: "CASH",
+      });
+      assert.equal(createPaymentResponse.status, 404);
+
+      const childrenResponse = await apiGet(baseUrl, parentToken, "/api/parent/children");
+      assert.equal(childrenResponse.status, 200);
+      assert.deepEqual(await childrenResponse.json(), []);
+
+      const boletinesResponse = await apiGet(baseUrl, parentToken, "/api/parent/boletines");
+      assert.equal(boletinesResponse.status, 200);
+      const boletinesBody = (await boletinesResponse.json()) as { data: unknown[]; total: number };
+      assert.equal(boletinesBody.total, 0);
+      assert.equal(boletinesBody.data.length, 0);
+
+      const parentInvoicesResponse = await apiGet(baseUrl, parentToken, "/api/parent/invoices");
+      assert.equal(parentInvoicesResponse.status, 200);
+      const parentInvoicesBody = (await parentInvoicesResponse.json()) as {
+        data: unknown[];
+        total: number;
+      };
+      assert.equal(parentInvoicesBody.total, 0);
+      assert.equal(parentInvoicesBody.data.length, 0);
+
+      const parentNotificationsResponse = await apiGet(
+        baseUrl,
+        parentToken,
+        "/api/parent/notifications"
+      );
+      assert.equal(parentNotificationsResponse.status, 200);
+      const parentNotificationsBody = (await parentNotificationsResponse.json()) as {
+        data: Array<{ notification: { id: string } | null }>;
+        total: number;
+      };
+      assert.equal(parentNotificationsBody.total, 0);
+      assert.equal(
+        parentNotificationsBody.data.some((item) => item.notification?.id === notification.id),
+        false
+      );
+    });
+
+    assert.equal(
+      await prisma.guardian.count({ where: { parentId: parent.id, studentId: student.id } }),
+      0
+    );
+    assert.equal(await prisma.invoice.count({ where: { studentId: student.id } }), 1);
+    assert.equal(await prisma.payment.count({ where: { id: payment.id } }), 1);
+  } finally {
+    await prisma.notificationRecipient.deleteMany({ where: { notificationId: notification.id } });
+    await prisma.notification.deleteMany({ where: { id: notification.id } });
+    await prisma.studentObservation.deleteMany({ where: { id: observation.id } });
+    await prisma.payment.deleteMany({ where: { invoiceId: invoice.id } });
+    await prisma.invoice.deleteMany({ where: { studentId: student.id } });
+    await prisma.grade.deleteMany({ where: { id: grade.id } });
+    await prisma.enrollment.deleteMany({ where: { id: enrollment.id } });
+    await prisma.class.deleteMany({ where: { id: classEntity.id } });
+    await prisma.student.deleteMany({ where: { id: student.id } });
+    await prisma.parent.deleteMany({ where: { id: parent.id } });
+    await prisma.teacher.deleteMany({ where: { id: teacher.id } });
+    await prisma.user.deleteMany({ where: { id: { in: [admin.id, parentUser.id, teacherUser.id] } } });
+    await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
   }
 });

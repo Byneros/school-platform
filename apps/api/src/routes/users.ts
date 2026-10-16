@@ -108,6 +108,7 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
         parent: {
           select: {
             guardians: {
+              where: { student: schoolScope(req) },
               select: {
                 relation: true,
                 student: {
@@ -203,6 +204,7 @@ router.get("/parents/pending-account", requireAuth, requireRole(["ADMIN"]), asyn
         parent: {
           select: {
             guardians: {
+              where: { student: schoolScope(_req) },
               select: {
                 studentId: true,
               },

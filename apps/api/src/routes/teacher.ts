@@ -1007,7 +1007,9 @@ router.get("/profile", requireAuth, requireRole(["TEACHER"]), async (req, res) =
 
 router.put("/profile", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
   const auth = (req as any).auth;
-  const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
   if (!teacher) return res.status(404).json({ message: "Perfil docente no encontrado" });
 
   const body = req.body || {};
@@ -1063,8 +1065,8 @@ router.get("/students", requireAuth, requireRole(["TEACHER"]), async (req, res) 
   const auth = (req as any).auth;
   const todayOnly = String(req.query.today || "").trim() === "1";
   const teacher = await prisma.teacher.findUnique({
-    where: { userId: auth.userId },
-    select: { id: true, subjectSchedules: true },
+    where: { userId: auth.userId, ...schoolScope(req) },
+    select: { id: true, schoolId: true, subjectSchedules: true },
   });
   if (!teacher) return res.json([]);
   const dayOfWeek = dayOfWeekInSpanishUpper();
@@ -1085,8 +1087,9 @@ router.get("/students", requireAuth, requireRole(["TEACHER"]), async (req, res) 
 
   const enrollments = await prisma.enrollment.findMany({
     where: {
+      schoolId: teacher.schoolId,
       OR: uniquePairs.map((pair) => ({
-        class: { gradeLevel: pair.gradeLevel as any },
+        class: { gradeLevel: pair.gradeLevel as any, schoolId: teacher.schoolId },
         ...(pair.group && pair.group !== "-"
           ? { student: { studentGroup: { equals: pair.group, mode: "insensitive" as const } } }
           : {}),
@@ -1107,8 +1110,8 @@ router.get("/enrollments", requireAuth, requireRole(["TEACHER"]), async (req, re
   const auth = (req as any).auth;
   const todayOnly = String(req.query.today || "").trim() === "1";
   const teacher = await prisma.teacher.findUnique({
-    where: { userId: auth.userId },
-    select: { id: true, subjectSchedules: true },
+    where: { userId: auth.userId, ...schoolScope(req) },
+    select: { id: true, schoolId: true, subjectSchedules: true },
   });
   if (!teacher) return res.json([]);
   const dayOfWeek = dayOfWeekInSpanishUpper();
@@ -1129,8 +1132,9 @@ router.get("/enrollments", requireAuth, requireRole(["TEACHER"]), async (req, re
 
   const enrollments = await prisma.enrollment.findMany({
     where: {
+      schoolId: teacher.schoolId,
       OR: uniquePairs.map((pair) => ({
-        class: { gradeLevel: pair.gradeLevel as any },
+        class: { gradeLevel: pair.gradeLevel as any, schoolId: teacher.schoolId },
         ...(pair.group && pair.group !== "-"
           ? { student: { studentGroup: { equals: pair.group, mode: "insensitive" as const } } }
           : {}),
@@ -1157,7 +1161,9 @@ router.get("/tasks/board", requireAuth, requireRole(["TEACHER"]), async (req, re
   const period = String(req.query.period || "P1").trim();
   if (!gradeLevelRaw) return res.status(400).json({ message: "gradeLevel requerido" });
 
-  const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
   if (!teacher) return res.json({ tasks: [], students: [], scores: [] });
 
   const allowedPairs = await resolveTeacherGradeGroups(auth.userId);
@@ -1181,7 +1187,8 @@ router.get("/tasks/board", requireAuth, requireRole(["TEACHER"]), async (req, re
 
   const enrollments = await prisma.enrollment.findMany({
     where: {
-      class: { gradeLevel: gradeLevelRaw as any },
+      schoolId: teacher.schoolId,
+      class: { gradeLevel: gradeLevelRaw as any, schoolId: teacher.schoolId },
       ...(groupMode === "exact"
         ? { student: { studentGroup: { equals: groupRaw, mode: "insensitive" as const } } }
         : groupMode === "empty"
@@ -1241,7 +1248,9 @@ router.post(
       .toUpperCase();
     const { group: groupRaw, mode: groupMode } = parseTaskGroup(String(body.group || ""));
 
-    const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
 
     const allowedPairs = await resolveTeacherGradeGroups(auth.userId);
@@ -1278,7 +1287,8 @@ router.post(
 
       const enrollments = await prisma.enrollment.findMany({
         where: {
-          class: { gradeLevel: gradeLevelRaw as any },
+          schoolId: teacher.schoolId,
+          class: { gradeLevel: gradeLevelRaw as any, schoolId: teacher.schoolId },
           ...(groupMode === "exact"
             ? { student: { studentGroup: { equals: groupRaw, mode: "insensitive" as const } } }
             : groupMode === "empty"
@@ -1309,13 +1319,14 @@ router.post(
                 approvedById: auth.userId,
                 approvedAt: new Date(),
                 studentId: e.studentId,
+                schoolId: teacher.schoolId,
               },
             })
           )
         );
         const studentIds = enrollments.map((e) => e.studentId);
         const guardians = await prisma.guardian.findMany({
-          where: { studentId: { in: studentIds } },
+          where: { studentId: { in: studentIds }, parent: { schoolId: teacher.schoolId } },
           select: { studentId: true, parentId: true },
         });
         const parentsByStudent = new Map<string, string[]>();
@@ -1363,7 +1374,9 @@ router.post(
   async (req, res) => {
     const auth = (req as any).auth;
     const { body } = (req as any).validated;
-    const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
 
     const task = await prisma.task.findUnique({ where: { id: body.taskId } });
@@ -1371,8 +1384,8 @@ router.post(
       return res.status(404).json({ message: "Tarea no encontrada" });
     }
 
-    const enrollment = await prisma.enrollment.findUnique({
-      where: { id: body.enrollmentId },
+    const enrollment = await prisma.enrollment.findFirst({
+      where: { id: body.enrollmentId, schoolId: teacher.schoolId },
       include: { student: true, class: true },
     });
     if (!enrollment) return res.status(404).json({ message: "Estudiante no encontrado" });
@@ -1435,7 +1448,9 @@ router.patch(
   async (req, res) => {
     const auth = (req as any).auth;
     const { params, body } = (req as any).validated;
-    const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
 
     const task = await prisma.task.findUnique({ where: { id: params.id } });
@@ -1504,7 +1519,9 @@ router.delete(
   async (req, res) => {
     const auth = (req as any).auth;
     const { params } = (req as any).validated;
-    const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
     if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
 
     const task = await prisma.task.findUnique({ where: { id: params.id } });
@@ -1543,8 +1560,8 @@ router.get("/attendance", requireAuth, requireRole(["TEACHER", "ADMIN"]), async 
   const auth = (req as any).auth;
   const isTeacher = auth.role === "TEACHER";
   const teacher = isTeacher
-    ? await prisma.teacher.findUnique({
-        where: { userId: auth.userId },
+    ? await prisma.teacher.findFirst({
+        where: { userId: auth.userId, ...schoolScope(req) },
         select: { id: true, subjectSchedules: true },
       })
     : null;
@@ -1565,7 +1582,7 @@ router.get("/attendance", requireAuth, requireRole(["TEACHER", "ADMIN"]), async 
     classWhere.gradeLevel = gradeLevel as any;
   }
 
-  const enrollmentWhere: any = {};
+  const enrollmentWhere: any = { ...schoolScope(req) };
   if (!isTeacher && Object.keys(classWhere).length > 0) {
     enrollmentWhere.class = classWhere;
   }
@@ -1737,8 +1754,8 @@ router.get(
     const isTeacher = auth.role === "TEACHER";
     const teacher = isTeacher
       ? await prisma.teacher.findUnique({
-          where: { userId: auth.userId },
-          select: { id: true, subjectSchedules: true },
+          where: { userId: auth.userId, ...schoolScope(req) },
+          select: { id: true, schoolId: true, subjectSchedules: true },
         })
       : null;
     if (isTeacher && !teacher)
@@ -1756,7 +1773,7 @@ router.get(
     if (!isTeacher && teacherId) classWhere.teacherId = teacherId;
     if (gradeLevel) classWhere.gradeLevel = gradeLevel as any;
 
-    const enrollmentWhere: any = {};
+    const enrollmentWhere: any = { ...schoolScope(req) };
     if (!isTeacher && Object.keys(classWhere).length > 0) {
       enrollmentWhere.class = classWhere;
     }
@@ -1918,8 +1935,8 @@ router.get(
     const isTeacher = auth.role === "TEACHER";
     const teacher = isTeacher
       ? await prisma.teacher.findUnique({
-          where: { userId: auth.userId },
-          select: { id: true, subjectSchedules: true },
+          where: { userId: auth.userId, ...schoolScope(req) },
+          select: { id: true, schoolId: true, subjectSchedules: true },
         })
       : null;
     if (isTeacher && !teacher)
@@ -1937,7 +1954,7 @@ router.get(
     if (!isTeacher && teacherId) classWhere.teacherId = teacherId;
     if (gradeLevel) classWhere.gradeLevel = gradeLevel as any;
 
-    const enrollmentWhere: any = {};
+    const enrollmentWhere: any = { ...schoolScope(req) };
     if (!isTeacher && Object.keys(classWhere).length > 0) {
       enrollmentWhere.class = classWhere;
     }
@@ -2076,7 +2093,9 @@ router.get(
 
 router.get("/grades", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
   const auth = (req as any).auth;
-  const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
   if (!teacher) return res.json([]);
 
   const page = Number(req.query.page || 1);
@@ -2088,7 +2107,7 @@ router.get("/grades", requireAuth, requireRole(["TEACHER"]), async (req, res) =>
     classWhere.gradeLevel = gradeLevel as any;
   }
   const where: any = {
-    enrollment: { class: classWhere },
+    enrollment: { schoolId: teacher.schoolId, class: classWhere },
     ...(period ? { period } : {}),
   };
   const [data, total] = await Promise.all([
@@ -2115,7 +2134,9 @@ router.get("/grades", requireAuth, requireRole(["TEACHER"]), async (req, res) =>
 
 router.get("/grades/final-summary", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
   const auth = (req as any).auth;
-  const teacher = await prisma.teacher.findUnique({ where: { userId: auth.userId } });
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
   if (!teacher) return res.json([]);
 
   const period = String(req.query.period || "").trim();
@@ -2156,7 +2177,7 @@ router.get("/grades/final-summary", requireAuth, requireRole(["TEACHER"]), async
   }
 
   const scores = await prisma.taskScore.findMany({
-    where: { task: taskWhere },
+    where: { task: taskWhere, enrollment: { schoolId: teacher.schoolId } },
     include: { task: true, enrollment: { include: { student: true, class: true } } },
     orderBy: { createdAt: "desc" },
   });
@@ -2247,6 +2268,7 @@ router.get("/admin-notifications", requireAuth, requireRole(["TEACHER"]), async 
   const status = String(req.query.status || "").trim();
   const where: any = {
     createdBy: { role: "ADMIN" },
+    ...schoolScope(req),
     OR: [
       { body: { contains: "[[audience:TEACHERS]]" } },
       { body: { contains: "[[audience:BOTH]]" } },
@@ -2281,7 +2303,7 @@ router.get("/admin-notifications", requireAuth, requireRole(["TEACHER"]), async 
 router.get("/attendance/windows", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
   const auth = (req as any).auth;
   const teacher = await prisma.teacher.findUnique({
-    where: { userId: auth.userId },
+    where: { userId: auth.userId, ...schoolScope(req) },
     select: { subjectSchedules: true },
   });
   if (!teacher) return res.json({ dayOfWeek: dayOfWeekInSpanishUpper(), grades: [] });

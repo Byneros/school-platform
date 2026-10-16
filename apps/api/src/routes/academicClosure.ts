@@ -5,6 +5,7 @@ import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { buildXlsxReportBuffer, sendTabularPdf } from "../utils/reportExport.js";
 import { getBrandingSettings, saveBrandingSettings } from "../utils/brandingSettings.js";
+import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -22,10 +23,11 @@ async function computeResultsForYear(
   rules: {
     minAverage: number;
     maxFailedSubjects: number;
-  }
+  },
+  scope: { schoolId?: string }
 ) {
   const enrollments = await prisma.enrollment.findMany({
-    where: { year },
+    where: { year, ...scope },
     include: {
       class: { select: { gradeLevel: true } },
       student: { select: { fullName: true, studentGroup: true } },
@@ -228,7 +230,7 @@ router.get("/preview", requireAuth, requireRole(["ADMIN"]), async (req, res) => 
   const data = await computeResultsForYear(year, {
     minAverage: Number(branding.promotionRules?.minAverage ?? 60),
     maxFailedSubjects: Number(branding.promotionRules?.maxFailedSubjects ?? 2),
-  });
+  }, schoolScope(req));
   res.json({ year, data, total: data.length });
 });
 
@@ -244,7 +246,7 @@ router.post("/run", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
     minAverage: Number(branding.promotionRules?.minAverage ?? 60),
     maxFailedSubjects: Number(branding.promotionRules?.maxFailedSubjects ?? 2),
   };
-  const computed = await computeResultsForYear(year, rules);
+  const computed = await computeResultsForYear(year, rules, schoolScope(req));
   const result = await prisma.$transaction(async (tx) => {
     for (const row of computed) {
       await tx.academicClosureResult.upsert({
@@ -289,6 +291,7 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
+      ...schoolScope(req),
       ...(search
         ? {
             OR: [
@@ -328,6 +331,7 @@ router.get("/export/excel", requireAuth, requireRole(["ADMIN"]), async (req, res
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
+      ...schoolScope(req),
       ...(search
         ? {
             OR: [
@@ -393,6 +397,7 @@ router.get("/export/pdf", requireAuth, requireRole(["ADMIN"]), async (req, res) 
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
+      ...schoolScope(req),
       ...(search
         ? {
             OR: [
