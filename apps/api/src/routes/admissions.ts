@@ -1,5 +1,5 @@
 import { Router } from "express";
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 
 import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
@@ -314,13 +314,15 @@ router.patch(
 
         let existingStudent: { id: string } | null = null;
 
-        // 1. Buscar por número de documento dentro del colegio.
+        // 1. Buscar por tipo y número de documento dentro del colegio.
+        const documentType = admission.studentDocType?.trim();
         const documentNumber = admission.studentDocNumber?.trim();
 
-        if (documentNumber) {
+        if (documentType && documentNumber) {
           existingStudent = await tx.student.findFirst({
             where: {
               schoolId,
+              documentType,
               documentNumber,
             },
             select: {
@@ -356,8 +358,7 @@ router.patch(
                   fullName,
                   birthDate: admission.studentBirthDate ?? undefined,
                   gradeLevel: admission.gradeLevel,
-                  documentType: admission.studentDocType || undefined,
-                  documentNumber: documentNumber || undefined,
+                  ...(documentType && documentNumber ? { documentType, documentNumber } : {}),
                   gender: admission.studentGender || undefined,
                   address: admission.studentAddress || undefined,
                 }),
@@ -391,6 +392,11 @@ router.patch(
 
       return res.json(result);
     } catch (error: any) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        return res.status(409).json({
+          message: "Ya existe un estudiante con ese tipo y número de documento en el colegio",
+        });
+      }
       return res.status(400).json({
         message: error?.message || "No fue posible actualizar el estado de admision",
       });

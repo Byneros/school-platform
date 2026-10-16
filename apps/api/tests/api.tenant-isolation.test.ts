@@ -166,6 +166,99 @@ test("import requires an explicit school context even for global administrators"
   });
 });
 
+test("student documents are unique by school, type, and number", async () => {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const schoolA = await prisma.school.create({
+    data: { code: `DOC-A-${suffix}`, name: "Document Tenant A" },
+  });
+  const schoolB = await prisma.school.create({
+    data: { code: `DOC-B-${suffix}`, name: "Document Tenant B" },
+  });
+  const adminA = await prisma.user.create({
+    data: {
+      email: `doc-admin-a-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Document Admin A",
+      role: "ADMIN",
+      schoolId: schoolA.id,
+    },
+  });
+  const adminB = await prisma.user.create({
+    data: {
+      email: `doc-admin-b-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Document Admin B",
+      role: "ADMIN",
+      schoolId: schoolB.id,
+    },
+  });
+
+  try {
+    await withServer(async (baseUrl) => {
+      const payload = {
+        fullName: "Student One",
+        documentType: "REGISTRO_CIVIL",
+        documentNumber: `DOC-${suffix}`,
+        gradeLevel: "PRIMERO",
+      };
+      const first = await apiPost(
+        baseUrl,
+        authToken("ADMIN", adminA.id, schoolA.id),
+        "/api/students",
+        payload
+      );
+      assert.equal(first.status, 200);
+      const firstStudent = (await first.json()) as { id: string };
+
+      const sameIdentity = await apiPost(
+        baseUrl,
+        authToken("ADMIN", adminA.id, schoolA.id),
+        "/api/students",
+        payload
+      );
+      assert.equal(sameIdentity.status, 409);
+
+      const differentType = await apiPost(
+        baseUrl,
+        authToken("ADMIN", adminA.id, schoolA.id),
+        "/api/students",
+        { ...payload, documentType: "PASAPORTE" }
+      );
+      assert.equal(differentType.status, 200);
+      const otherStudent = (await differentType.json()) as { id: string };
+
+      const otherSchool = await apiPost(
+        baseUrl,
+        authToken("ADMIN", adminB.id, schoolB.id),
+        "/api/students",
+        payload
+      );
+      assert.equal(otherSchool.status, 200);
+
+      const duplicateUpdate = await apiPatch(
+        baseUrl,
+        authToken("ADMIN", adminA.id, schoolA.id),
+        `/api/students/${otherStudent.id}`,
+        { documentType: payload.documentType, documentNumber: payload.documentNumber }
+      );
+      assert.equal(duplicateUpdate.status, 409);
+
+      const incompleteIdentity = await apiPost(
+        baseUrl,
+        authToken("ADMIN", adminA.id, schoolA.id),
+        "/api/students",
+        { ...payload, documentNumber: undefined }
+      );
+      assert.equal(incompleteIdentity.status, 400);
+      assert.ok(firstStudent.id);
+    });
+  } finally {
+    await prisma.student.deleteMany({ where: { schoolId: { in: [schoolA.id, schoolB.id] } } });
+    await prisma.user.deleteMany({ where: { id: { in: [adminA.id, adminB.id] } } });
+    await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
+  }
+});
+
 test("failed Excel import rolls back earlier writes and returns downloadable error fields", async () => {
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const school = await prisma.school.create({
