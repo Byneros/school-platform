@@ -6,6 +6,7 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+  
 
 enum RoleName {
   SUPER_ADMIN
@@ -129,74 +130,74 @@ enum InstitutionType {
 }
 
 model School {
-  id      String  @id @default(cuid())
-  code    String  @unique
-  name    String
-  nit     String?
-  email   String?
-  phone   String?
-  address String?
-  website String?
-  logo    String?
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  nit       String?
+  email     String?
+  phone     String?
+  address   String?
+  website   String?
+  logo      String?
 
-  isActive Boolean @default(true)
+  isActive  Boolean  @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  users         User[]
-  students      Student[]
-  teachers      Teacher[]
-  parents       Parent[]
-  classes       Class[]
-  enrollments   Enrollment[]
-  admissions    Admission[]
+  users       User[]
+  students    Student[]
+  teachers    Teacher[]
+  parents     Parent[]
+  classes      Class[]
+  enrollments Enrollment[]
+  admissions Admission[]
   notifications Notification[]
 }
 
 model User {
-  id                    String                  @id @default(cuid())
-  email                 String                  @unique
-  passwordHash          String
-  fullName              String
-  docType               DocumentType?
-  docNumber             String?
-  phone                 String?
-  address               String?
-  birthDate             DateTime?
-  gender                Gender?
-  photoUrl              String?
-  role                  RoleName
-  isActive              Boolean                 @default(true)
-  createdAt             DateTime                @default(now())
-  updatedAt             DateTime                @updatedAt
-  schoolId              String?
-  school                School?                 @relation(fields: [schoolId], references: [id])
-  teacher               Teacher?
-  parent                Parent?
-  student               Student?
-  feedbacks             Feedback[]              @relation("FeedbackAuthor")
-  feedbackResponses     Feedback[]              @relation("FeedbackResponder")
-  refreshSessions       RefreshSession[]
-  observationsCreated   StudentObservation[]    @relation("StudentObservationCreator")
-  certificatesIssued    CertificateIssue[]      @relation("CertificateIssuer")
-  certificateRequests   CertificateRequest[]    @relation("CertificateRequester")
-  certificateReviews    CertificateRequest[]    @relation("CertificateReviewer")
-  academicClosures      AcademicClosureResult[] @relation("AcademicClosureExecutor")
-  notificationsCreated  Notification[]          @relation("NotificationCreator")
-  notificationsApproved Notification[]          @relation("NotificationApprover")
-  notificationsTargeted Notification[]          @relation("NotificationTarget")
-  importHistories       ImportHistory[]         @relation("ImportHistoryCreator")
-  passwordResetTokens   PasswordResetToken[]
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  docType      DocumentType?
+  docNumber    String?
+  phone        String?
+  address      String?
+  birthDate    DateTime?
+  gender       Gender?  
+  photoUrl     String?     
+  role         RoleName
+  isActive     Boolean @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  schoolId String?
+  school   School? @relation(fields: [schoolId], references: [id])
+  teacher Teacher?
+  parent  Parent?
+  student Student?
+  feedbacks Feedback[] @relation("FeedbackAuthor")
+  feedbackResponses Feedback[] @relation("FeedbackResponder")
+  refreshSessions RefreshSession[]
+  observationsCreated StudentObservation[] @relation("StudentObservationCreator")
+  certificatesIssued CertificateIssue[] @relation("CertificateIssuer")
+  certificateRequests CertificateRequest[] @relation("CertificateRequester")
+  certificateReviews CertificateRequest[] @relation("CertificateReviewer")
+  academicClosures AcademicClosureResult[] @relation("AcademicClosureExecutor")
+  notificationsCreated Notification[] @relation("NotificationCreator")
+  notificationsApproved Notification[] @relation("NotificationApprover")
+  notificationsTargeted Notification[] @relation("NotificationTarget")
+  importHistories ImportHistory[] @relation("ImportHistoryCreator")
+  passwordResetTokens PasswordResetToken[]
 
   @@unique([docType, docNumber])
 }
 
 model PasswordResetToken {
-  id        String    @id @default(cuid())
+  id        String   @id @default(cuid())
   userId    String
-  tokenHash String    @unique
-  createdAt DateTime  @default(now())
+  tokenHash String   @unique
+  createdAt DateTime @default(now())
   expiresAt DateTime
   usedAt    DateTime?
   ip        String?
@@ -249,96 +250,98 @@ model Feedback {
 }
 
 model RefreshSession {
-  id                  String    @id @default(cuid())
-  userId              String
-  tokenHash           String    @unique
-  createdAt           DateTime  @default(now())
-  expiresAt           DateTime
-  revokedAt           DateTime?
-  replacedByTokenHash String?
-  ip                  String?
-  userAgent           String?
-  deviceLabel         String?
-  geoCity             String?
-  geoRegion           String?
-  geoCountry          String?
-  geoCountryCode      String?
-  geoTimezone         String?
+  id                   String   @id @default(cuid())
+  userId               String
+  tokenHash            String   @unique
+  createdAt            DateTime @default(now())
+  expiresAt            DateTime
+  revokedAt            DateTime?
+  replacedByTokenHash  String?
+  ip                   String?
+  userAgent            String?
+  deviceLabel          String?
+  geoCity              String?
+  geoRegion            String?
+  geoCountry           String?
+  geoCountryCode       String?
+  geoTimezone          String?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, expiresAt])
 }
 
-model Teacher {
-  id                  String  @id @default(cuid())
-  userId              String  @unique
-  schoolId            String?
-  school              School? @relation(fields: [schoolId], references: [id])
-  professionalProfile String?
-  subjects            Json?
-  subjectHours        Json?
-  subjectHoursMode    Json?
-  subjectSchedules    Json?
-  cognitiveWeight     Float   @default(60)
-  personalWeight      Float   @default(20)
-  socialWeight        Float   @default(20)
-  user                User    @relation(fields: [userId], references: [id])
-  classes             Class[]
-  tasks               Task[]
+model Teacher{
+
+   id String @id @default(cuid())
+   userId String @unique
+   schoolId String?
+   school School? @relation(fields: [schoolId], references: [id])
+   professionalProfile String?
+   subjects Json?
+   subjectHours Json?
+   subjectHoursMode Json?
+   subjectSchedules Json?
+   cognitiveWeight Float @default(60)
+   personalWeight Float @default(20)
+   socialWeight Float @default(20)
+   user User @relation(fields:[userId],references:[id])
+   classes Class[]
+   tasks Task[]
 }
 
 model Parent {
-  id                     String                  @id @default(cuid())
-  userId                 String                  @unique
-  user                   User                    @relation(fields: [userId], references: [id])
-  schoolId               String?
-  school                 School?                 @relation(fields: [schoolId], references: [id])
-  guardians              Guardian[]
+  id     String @id @default(cuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id])
+  schoolId String?
+  school School? @relation(fields: [schoolId], references: [id])
+  guardians Guardian[]
   notificationRecipients NotificationRecipient[]
 }
 
 model Student {
-  id                  String               @id @default(cuid())
-  userId              String?              @unique
-  user                User?                @relation(fields: [userId], references: [id])
-  schoolId            String?
-  school              School?              @relation(fields: [schoolId], references: [id])
-  documentType        String?
-  documentNumber      String?
-  fullName            String
-  birthDate           DateTime?
-  gradeLevel          GradeLevel
-  studentGroup        String?
-  isActive            Boolean              @default(true)
-  createdAt           DateTime             @default(now())
-  guardians           Guardian[]
-  enrollments         Enrollment[]
-  observations        StudentObservation[]
-  certificates        CertificateIssue[]
+
+  id String @id @default(cuid())
+  userId String? @unique
+  user User? @relation(fields:[userId],references:[id])
+  schoolId String?
+  school School? @relation(fields: [schoolId], references: [id])
+  documentType String?
+  documentNumber String?
+  fullName String
+  birthDate DateTime?
+  gradeLevel GradeLevel
+  studentGroup String?
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  guardians Guardian[]
+  enrollments Enrollment[]
+  observations StudentObservation[]
+  certificates CertificateIssue[]
   certificateRequests CertificateRequest[]
-  invoices            Invoice[]
-  notifications       Notification[]
-  admissions          Admission[]
+  invoices Invoice[]
+  notifications Notification[]
+  admissions Admission[]
 
   @@unique([schoolId, documentType, documentNumber])
   @@index([schoolId, documentNumber])
 }
 
 model StudentObservation {
-  id                  String               @id @default(cuid())
-  studentId           String
-  createdById         String
-  date                DateTime
-  type                ObservationType
+  id          String          @id @default(cuid())
+  studentId   String
+  createdById String
+  date        DateTime
+  type        ObservationType
   coexistenceProtocol CoexistenceProtocol?
-  coexistenceOffense  String?
-  followUpDate        DateTime?
-  followUpCompleted   Boolean              @default(false)
+  coexistenceOffense String?
+  followUpDate DateTime?
+  followUpCompleted Boolean @default(false)
   followUpCompletedAt DateTime?
-  detail              String
-  createdAt           DateTime             @default(now())
-  updatedAt           DateTime             @updatedAt
+  detail      String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 
   student   Student @relation(fields: [studentId], references: [id])
   createdBy User    @relation("StudentObservationCreator", fields: [createdById], references: [id])
@@ -350,14 +353,14 @@ model StudentObservation {
 }
 
 model CertificateIssue {
-  id         String          @id @default(cuid())
-  type       CertificateType
-  serial     Int
-  year       Int
-  code       String          @unique
-  studentId  String
-  issuedById String
-  issuedAt   DateTime        @default(now())
+  id          String          @id @default(cuid())
+  type        CertificateType
+  serial      Int
+  year        Int
+  code        String          @unique
+  studentId   String
+  issuedById  String
+  issuedAt    DateTime        @default(now())
 
   student  Student @relation(fields: [studentId], references: [id])
   issuedBy User    @relation("CertificateIssuer", fields: [issuedById], references: [id])
@@ -368,12 +371,12 @@ model CertificateIssue {
 }
 
 model CertificateRequest {
-  id            String                   @id @default(cuid())
+  id            String                  @id @default(cuid())
   type          CertificateType
   status        CertificateRequestStatus @default(PENDING)
   studentId     String
   requestedById String
-  requestedAt   DateTime                 @default(now())
+  requestedAt   DateTime                @default(now())
   reviewedById  String?
   reviewedAt    DateTime?
 
@@ -407,64 +410,64 @@ model AcademicClosureResult {
 }
 
 model Admission {
-  id              String          @id @default(cuid())
-  schoolId        String?
-  school          School?         @relation(fields: [schoolId], references: [id])
-  studentId       String?
-  student         Student?        @relation(fields: [studentId], references: [id])
-  studentName     String
-  gradeLevel      GradeLevel
-  status          AdmissionStatus @default(PENDING)
-  createdAt       DateTime        @default(now())
-  approvedAt      DateTime?
-  enrollmentDueAt DateTime?
-  notes           String?
-  documents       Json?
+  id                  String          @id @default(cuid())
+  schoolId String?
+  school   School? @relation(fields: [schoolId], references: [id])
+  studentId String?
+  student   Student? @relation(fields: [studentId], references: [id])
+  studentName         String
+  gradeLevel          GradeLevel
+  status              AdmissionStatus @default(PENDING)
+  createdAt           DateTime        @default(now())
+  approvedAt          DateTime?
+  enrollmentDueAt     DateTime?
+  notes               String?
+  documents           Json?
 
-  studentFullName       String?
-  studentBirthDate      DateTime?
+  studentFullName     String?
+  studentBirthDate    DateTime?
   studentBirthPlaceDept String?
   studentBirthPlaceCity String?
-  studentGender         String?
-  studentDocType        String?
-  studentDocNumber      String?
-  studentAddress        String?
-  guardianFullName      String?
-  guardianDocType       String?
-  guardianDocNumber     String?
-  guardianRelation      String?
-  contactPhone          String?
-  contactEmail          String?
+  studentGender       String?
+  studentDocType      String?
+  studentDocNumber    String?
+  studentAddress      String?
+  guardianFullName    String?
+  guardianDocType     String?
+  guardianDocNumber   String?
+  guardianRelation    String?
+  contactPhone        String?
+  contactEmail        String?
 
-  enrollment Enrollment?
+  enrollment          Enrollment?
 
   @@index([status, createdAt])
 }
 
 model Guardian {
-  id        String @id @default(cuid())
-  parentId  String
-  studentId String
-  relation  String
+  id         String @id @default(cuid())
+  parentId   String
+  studentId  String
+  relation   String
 
-  parent  Parent  @relation(fields: [parentId], references: [id])
-  student Student @relation(fields: [studentId], references: [id])
+  parent   Parent  @relation(fields: [parentId], references: [id])
+  student  Student @relation(fields: [studentId], references: [id])
 
   @@unique([parentId, studentId])
 }
 
 model Class {
-  id       String  @id @default(cuid())
+  id            String @id @default(cuid())
   schoolId String?
   school   School? @relation(fields: [schoolId], references: [id])
 
-  teacherId  String
-  gradeLevel GradeLevel
+  teacherId      String
+  gradeLevel     GradeLevel
 
-  studentGroup String
-  academicYear Int
+  studentGroup   String
+  academicYear   Int
 
-  schedule Json?
+  schedule       Json?
 
   teacher Teacher @relation(fields: [teacherId], references: [id])
 
@@ -474,47 +477,47 @@ model Class {
 }
 
 model Enrollment {
-  id             String   @id @default(cuid())
-  schoolId       String?
-  school         School?  @relation(fields: [schoolId], references: [id])
-  studentId      String
-  classId        String
-  year           Int
-  status         String
-  admissionId    String?  @unique
-  campus         String?
-  shift          String?
+  id        String @id @default(cuid())
+  schoolId String?
+  school   School? @relation(fields: [schoolId], references: [id])
+  studentId String
+  classId   String
+  year      Int
+  status    String
+  admissionId String? @unique
+  campus    String?
+  shift     String?
   enrollmentDate DateTime @default(now())
-  studentGroup   String?
+  studentGroup String?
 
-  studentFullName       String?
-  studentBirthDate      DateTime?
+  studentFullName      String?
+  studentBirthDate     DateTime?
   studentBirthPlaceDept String?
   studentBirthPlaceCity String?
-  studentGender         String?
-  studentDocType        String?
-  studentDocNumber      String?
-  studentGradeLevel     GradeLevel
-  studentAddress        String?
+  studentGender        String?
+  studentDocType       String?
+  studentDocNumber     String?
+  studentGradeLevel    GradeLevel
+  studentAddress       String?
 
-  guardianFullName  String
-  guardianDocType   String?
-  guardianDocNumber String
-  guardianRelation  String
+  guardianFullName     String
+  guardianDocType      String?
+  guardianDocNumber    String
+  guardianRelation     String
 
-  contactPhone String
-  contactEmail String?
+  contactPhone         String
+  contactEmail         String?
 
-  documents      Json?
-  documentsNotes String?
+  documents            Json?
+  documentsNotes       String?
 
-  student        Student                 @relation(fields: [studentId], references: [id])
-  class          Class                   @relation(fields: [classId], references: [id])
-  admission      Admission?              @relation(fields: [admissionId], references: [id])
-  attendance     Attendance[]
-  grades         Grade[]
+  student  Student @relation(fields: [studentId], references: [id])
+  class    Class   @relation(fields: [classId], references: [id])
+  admission Admission? @relation(fields: [admissionId], references: [id])
+  attendance Attendance[]
+  grades   Grade[]
   closureResults AcademicClosureResult[]
-  taskScores     TaskScore[]
+  taskScores TaskScore[]
 
   @@unique([studentId, classId, year])
   @@index([classId, year, status])
@@ -522,11 +525,11 @@ model Enrollment {
 }
 
 model Attendance {
-  id           String           @id @default(cuid())
-  enrollmentId String
-  date         DateTime
-  status       AttendanceStatus
-  notes        String?
+  id            String           @id @default(cuid())
+  enrollmentId  String
+  date          DateTime
+  status        AttendanceStatus
+  notes         String?
 
   enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
 
@@ -536,14 +539,14 @@ model Attendance {
 }
 
 model Grade {
-  id           String           @id @default(cuid())
-  enrollmentId String
-  period       String
-  name         String
-  aspect       EvaluationAspect @default(COGNITIVE)
-  score        Float
-  maxScore     Float
-  createdAt    DateTime         @default(now())
+  id            String   @id @default(cuid())
+  enrollmentId  String
+  period        String
+  name          String
+  aspect        EvaluationAspect @default(COGNITIVE)
+  score         Float
+  maxScore      Float
+  createdAt     DateTime @default(now())
 
   enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
 
@@ -551,26 +554,26 @@ model Grade {
 }
 
 model Task {
-  id         String           @id @default(cuid())
-  teacherId  String
+  id        String @id @default(cuid())
+  teacherId String
   gradeLevel GradeLevel
-  group      String?
-  period     String
-  title      String
-  aspect     EvaluationAspect @default(COGNITIVE)
-  maxScore   Float
-  createdAt  DateTime         @default(now())
-  updatedAt  DateTime         @updatedAt
+  group     String?
+  period    String
+  title     String
+  aspect    EvaluationAspect @default(COGNITIVE)
+  maxScore  Float
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  teacher Teacher     @relation(fields: [teacherId], references: [id])
+  teacher Teacher @relation(fields: [teacherId], references: [id])
   scores  TaskScore[]
 
-  @@unique([teacherId, gradeLevel, group, period, title, aspect])
   @@index([teacherId, gradeLevel, group, period])
+  @@unique([teacherId, gradeLevel, group, period, title, aspect])
 }
 
 model TaskScore {
-  id           String   @id @default(cuid())
+  id           String @id @default(cuid())
   taskId       String
   enrollmentId String
   score        Float?
@@ -585,50 +588,50 @@ model TaskScore {
 }
 
 model Invoice {
-  id        String        @id @default(cuid())
-  studentId String
-  amount    Float
-  dueDate   DateTime
-  status    InvoiceStatus
-  createdAt DateTime      @default(now())
+  id         String   @id @default(cuid())
+  studentId  String
+  amount     Float
+  dueDate    DateTime
+  status     InvoiceStatus
+  createdAt  DateTime @default(now())
 
-  student  Student   @relation(fields: [studentId], references: [id])
+  student Student @relation(fields: [studentId], references: [id])
   payments Payment[]
 
   @@index([status, dueDate])
 }
 
 model Payment {
-  id        String   @id @default(cuid())
-  invoiceId String
-  amount    Float
-  paidAt    DateTime
-  method    String
-  reference String?
+  id         String   @id @default(cuid())
+  invoiceId  String
+  amount     Float
+  paidAt     DateTime
+  method     String
+  reference  String?
 
   invoice Invoice @relation(fields: [invoiceId], references: [id])
 }
 
 model Notification {
-  id         String             @id @default(cuid())
-  schoolId   String?
-  school     School?            @relation(fields: [schoolId], references: [id])
-  title      String
-  body       String
-  status     NotificationStatus
-  createdAt  DateTime           @default(now())
-  approvedAt DateTime?
-  sentAt     DateTime?
+  id           String              @id @default(cuid())
+  schoolId String?
+  school School? @relation(fields: [schoolId], references: [id])
+  title        String
+  body         String
+  status       NotificationStatus
+  createdAt    DateTime            @default(now())
+  approvedAt   DateTime?
+  sentAt       DateTime?
 
   createdById  String
   approvedById String?
   studentId    String?
   targetUserId String?
 
-  createdBy  User     @relation("NotificationCreator", fields: [createdById], references: [id])
-  approvedBy User?    @relation("NotificationApprover", fields: [approvedById], references: [id])
-  student    Student? @relation(fields: [studentId], references: [id])
-  targetUser User?    @relation("NotificationTarget", fields: [targetUserId], references: [id])
+  createdBy  User @relation("NotificationCreator", fields: [createdById], references: [id])
+  approvedBy User? @relation("NotificationApprover", fields: [approvedById], references: [id])
+  student   Student? @relation(fields: [studentId], references: [id])
+  targetUser User? @relation("NotificationTarget", fields: [targetUserId], references: [id])
 
   recipients NotificationRecipient[]
 
@@ -637,13 +640,13 @@ model Notification {
 }
 
 model NotificationRecipient {
-  id             String    @id @default(cuid())
+  id             String   @id @default(cuid())
   notificationId String
   parentId       String
   readAt         DateTime?
 
   notification Notification @relation(fields: [notificationId], references: [id])
-  parent       Parent       @relation(fields: [parentId], references: [id])
+  parent       Parent @relation(fields: [parentId], references: [id])
 
   @@unique([notificationId, parentId])
 }
