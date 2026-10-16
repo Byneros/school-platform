@@ -1,4 +1,4 @@
-import test from "node:test";
+import { after, test } from "node:test";
 import assert from "node:assert/strict";
 
 import prisma from "../src/utils/prisma.js";
@@ -7,6 +7,10 @@ import type { SheetData } from "write-excel-file/node";
 import { withServer } from "./helpers/testServer.js";
 import { authToken } from "./helpers/auth.js";
 import { apiDelete, apiGet, apiPatch, apiPost } from "./helpers/request.js";
+
+after(async () => {
+  await prisma.$disconnect();
+});
 
 test("teacher cannot grade or register attendance for an enrollment in another school", async () => {
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
