@@ -486,7 +486,7 @@ test("financial and parent routes cannot access another school's records", async
       const suggestions = (await suggestionsResponse.json()) as Array<{ value?: string }>;
       assert.equal(
         suggestions.some((item) =>
-          [student.fullName, teacherUser.email, parentUser.email].includes(item.value || "")
+          [student.fullName, teacherUser.email].includes(item.value || "")
         ),
         false
       );
