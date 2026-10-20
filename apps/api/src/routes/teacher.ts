@@ -18,6 +18,12 @@ import {
   updateTaskSchema,
   upsertTaskScoreSchema,
 } from "../schemas/tasks.js";
+import {
+  createLessonPlanSchema,
+  curriculumProgressQuerySchema,
+  deleteLessonPlanSchema,
+  updateLessonPlanSchema,
+} from "../schemas/curriculum.js";
 
 const router = Router();
 type SubjectSlot = {
@@ -228,6 +234,70 @@ async function resolveTeacherGradeGroups(userId: string) {
   });
   return uniquePairs;
 }
+
+function teacherHasGradeGroup(
+  allowedPairs: Array<{ gradeLevel: string; group: string }>,
+  gradeLevel: string,
+  requestedGroup: string
+) {
+  const parsed = parseTaskGroup(requestedGroup);
+  return allowedPairs.some((pair) => {
+    if (normalizeGradeKey(pair.gradeLevel) !== normalizeGradeKey(gradeLevel)) return false;
+    const pairGroup = normalizeGroupKey(pair.group || "");
+    if (parsed.mode === "any") return true;
+    if (parsed.mode === "empty")
+      return !pairGroup || pairGroup === "-" || pairGroup === "SIN_GRUPO";
+    if (!pairGroup || pairGroup === "-" || pairGroup === "SIN_GRUPO") return true;
+    return pairGroup === normalizeGroupKey(parsed.group);
+  });
+}
+
+function teacherHasSubject(teacher: { subjectSchedules: unknown }, subject: string) {
+  const raw = teacher.subjectSchedules;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return false;
+  return Object.keys(raw as Record<string, unknown>).some(
+    (assignedSubject) => normalizeGroupKey(assignedSubject) === normalizeGroupKey(subject)
+  );
+}
+
+async function validateLearningRightIds(
+  ids: string[],
+  gradeLevel: string,
+  schoolId: string | null,
+  userId: string,
+  subject?: string
+) {
+  if (ids.length === 0) return [];
+  if (new Set(ids).size !== ids.length) return null;
+  if (!schoolId) return null;
+  const rights = await prisma.basicLearningRight.findMany({
+    where: {
+      id: { in: ids },
+      gradeLevel: gradeLevel as any,
+      OR: [
+        { sourceId: { not: null }, schoolId: null, status: "APPROVED" },
+        { schoolId, status: "APPROVED" },
+        {
+          schoolId,
+          createdById: userId,
+          status: { in: ["DRAFT", "CHANGES_REQUESTED"] },
+        },
+      ],
+    },
+    select: { id: true, subject: true },
+  });
+  if (
+    rights.length !== ids.length ||
+    (subject &&
+      rights.some(
+        (right) => right.subject && normalizeGroupKey(right.subject) !== normalizeGroupKey(subject)
+      ))
+  ) {
+    return null;
+  }
+  return rights.map((right) => right.id);
+}
+
 const dayLabelShort: Record<string, string> = {
   LUNES: "Lunes",
   MARTES: "Martes",
@@ -1152,6 +1222,299 @@ router.get("/enrollments", requireAuth, requireRole(["TEACHER"]), async (req, re
   res.json(data);
 });
 
+router.get("/curriculum/assignments", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
+  const auth = (req as any).auth;
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
+  if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+  res.json(await resolveTeacherGradeGroups(auth.userId));
+});
+
+router.get("/curriculum/plans", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
+  const auth = (req as any).auth;
+  const teacher = await prisma.teacher.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+  });
+  if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+  const schoolId = teacher.schoolId;
+  if (!schoolId)
+    return res.status(403).json({ message: "El docente no tiene una institucion asociada" });
+  const plans = await prisma.lessonPlan.findMany({
+    where: { teacherId: teacher.id, schoolId },
+    include: {
+      learningRights: {
+        include: { learningRight: { include: { source: true } } },
+      },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 100,
+  });
+  res.json(plans);
+});
+
+router.post(
+  "/curriculum/plans",
+  requireAuth,
+  requireRole(["TEACHER"]),
+  validate(createLessonPlanSchema),
+  async (req, res) => {
+    const auth = (req as any).auth;
+    const { body } = (req as any).validated;
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
+    if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+    const schoolId = teacher.schoolId;
+    if (!schoolId)
+      return res.status(403).json({ message: "El docente no tiene una institucion asociada" });
+
+    const allowedPairs = await resolveTeacherGradeGroups(auth.userId);
+    if (!teacherHasGradeGroup(allowedPairs, body.gradeLevel, body.group || "")) {
+      return res.status(403).json({ message: "No tienes permisos para este grado o grupo" });
+    }
+    if (!teacherHasSubject(teacher, body.subject)) {
+      return res.status(403).json({ message: "No tienes asignada esa asignatura." });
+    }
+    const rightIds = await validateLearningRightIds(
+      body.learningRightIds,
+      body.gradeLevel,
+      teacher.schoolId,
+      auth.userId,
+      body.subject
+    );
+    if (!rightIds)
+      return res.status(400).json({ message: "Los DBA deben existir y corresponder al grado" });
+
+    const parsedGroup = parseTaskGroup(body.group || "");
+    const created = await prisma.$transaction(async (tx) => {
+      const plan = await tx.lessonPlan.create({
+        data: {
+          schoolId,
+          teacherId: teacher.id,
+          gradeLevel: body.gradeLevel,
+          group: parsedGroup.mode === "exact" ? parsedGroup.group : null,
+          subject: body.subject,
+          title: body.title,
+          objectives: body.objectives,
+          activities: body.activities,
+          resources: body.resources || null,
+          evaluationCriteria: body.evaluationCriteria || null,
+        },
+      });
+      if (rightIds.length) {
+        await tx.lessonPlanLearningRight.createMany({
+          data: rightIds.map((learningRightId: string) => ({
+            lessonPlanId: plan.id,
+            learningRightId,
+          })),
+        });
+      }
+      return plan;
+    });
+    res.status(201).json(created);
+  }
+);
+
+router.patch(
+  "/curriculum/plans/:id",
+  requireAuth,
+  requireRole(["TEACHER"]),
+  validate(updateLessonPlanSchema),
+  async (req, res) => {
+    const auth = (req as any).auth;
+    const { params, body } = (req as any).validated;
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
+    if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+    const schoolId = teacher.schoolId;
+    if (!schoolId)
+      return res.status(403).json({ message: "El docente no tiene una institucion asociada" });
+    const plan = await prisma.lessonPlan.findFirst({
+      where: { id: params.id, teacherId: teacher.id, schoolId },
+      include: { learningRights: { select: { learningRightId: true } } },
+    });
+    if (!plan) return res.status(404).json({ message: "Planeacion no encontrada" });
+
+    const gradeLevel = body.gradeLevel || plan.gradeLevel;
+    const group = body.group === undefined ? plan.group || "" : body.group;
+    const subject = String(body.subject || plan.subject);
+    const allowedPairs = await resolveTeacherGradeGroups(auth.userId);
+    if (!teacherHasGradeGroup(allowedPairs, gradeLevel, group)) {
+      return res.status(403).json({ message: "No tienes permisos para este grado o grupo" });
+    }
+    if (!teacherHasSubject(teacher, subject)) {
+      return res.status(403).json({ message: "No tienes asignada esa asignatura." });
+    }
+    const rightIds =
+      body.learningRightIds === undefined
+        ? plan.learningRights.map((link) => link.learningRightId)
+        : body.learningRightIds;
+    const validRightIds = await validateLearningRightIds(
+      rightIds,
+      gradeLevel,
+      schoolId,
+      auth.userId,
+      subject
+    );
+    if (!validRightIds)
+      return res.status(400).json({ message: "Los DBA deben existir y corresponder al grado" });
+
+    const parsedGroup = parseTaskGroup(group);
+    const updated = await prisma.$transaction(async (tx) => {
+      const nextPlan = await tx.lessonPlan.update({
+        where: { id: plan.id },
+        data: {
+          ...(body.gradeLevel !== undefined ? { gradeLevel: body.gradeLevel } : {}),
+          ...(body.group !== undefined
+            ? { group: parsedGroup.mode === "exact" ? parsedGroup.group : null }
+            : {}),
+          ...(body.subject !== undefined ? { subject: body.subject } : {}),
+          ...(body.title !== undefined ? { title: body.title } : {}),
+          ...(body.objectives !== undefined ? { objectives: body.objectives } : {}),
+          ...(body.activities !== undefined ? { activities: body.activities } : {}),
+          ...(body.resources !== undefined ? { resources: body.resources || null } : {}),
+          ...(body.evaluationCriteria !== undefined
+            ? { evaluationCriteria: body.evaluationCriteria || null }
+            : {}),
+          ...(body.status !== undefined ? { status: body.status } : {}),
+        },
+      });
+      if (body.learningRightIds !== undefined || body.gradeLevel !== undefined) {
+        await tx.lessonPlanLearningRight.deleteMany({ where: { lessonPlanId: plan.id } });
+        if (validRightIds.length) {
+          await tx.lessonPlanLearningRight.createMany({
+            data: validRightIds.map((learningRightId: string) => ({
+              lessonPlanId: plan.id,
+              learningRightId,
+            })),
+          });
+        }
+      }
+      return nextPlan;
+    });
+    res.json(updated);
+  }
+);
+
+router.delete(
+  "/curriculum/plans/:id",
+  requireAuth,
+  requireRole(["TEACHER"]),
+  validate(deleteLessonPlanSchema),
+  async (req, res) => {
+    const auth = (req as any).auth;
+    const { params } = (req as any).validated;
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
+    if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+    if (!teacher.schoolId)
+      return res.status(403).json({ message: "El docente no tiene una institucion asociada" });
+    const deleted = await prisma.lessonPlan.deleteMany({
+      where: { id: params.id, teacherId: teacher.id, schoolId: teacher.schoolId },
+    });
+    if (deleted.count === 0) return res.status(404).json({ message: "Planeacion no encontrada" });
+    res.status(204).send();
+  }
+);
+
+router.get(
+  "/curriculum/progress",
+  requireAuth,
+  requireRole(["TEACHER"]),
+  validate(curriculumProgressQuerySchema),
+  async (req, res) => {
+    const auth = (req as any).auth;
+    const { query } = (req as any).validated;
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+    });
+    if (!teacher) return res.status(403).json({ message: "Docente no encontrado" });
+    if (!teacher.schoolId)
+      return res.status(403).json({ message: "El docente no tiene una institucion asociada" });
+    const allowedPairs = await resolveTeacherGradeGroups(auth.userId);
+    if (!teacherHasGradeGroup(allowedPairs, query.gradeLevel, query.group || "")) {
+      return res.status(403).json({ message: "No tienes permisos para este grado o grupo" });
+    }
+
+    const requestedGroup = parseTaskGroup(query.group || "");
+    const tasks = await prisma.task.findMany({
+      where: {
+        teacherId: teacher.id,
+        gradeLevel: query.gradeLevel as any,
+        period: query.period,
+        ...(requestedGroup.mode === "exact"
+          ? { group: requestedGroup.group }
+          : requestedGroup.mode === "empty"
+            ? { group: null }
+            : {}),
+      },
+      include: {
+        learningRights: {
+          include: { learningRight: { include: { source: true } } },
+        },
+      },
+      orderBy: { createdAt: "asc" },
+    });
+    const taskIds = tasks.map((task) => task.id);
+    const scores = taskIds.length
+      ? await prisma.taskScore.findMany({
+          where: {
+            taskId: { in: taskIds },
+            score: { not: null },
+            enrollment: {
+              schoolId: teacher.schoolId,
+              class: { schoolId: teacher.schoolId, gradeLevel: query.gradeLevel as any },
+            },
+          },
+          select: { taskId: true, enrollmentId: true },
+        })
+      : [];
+    const byRight = new Map<
+      string,
+      {
+        right: any;
+        tasks: Array<{ id: string; title: string; group: string | null }>;
+        scoredEnrollments: Set<string>;
+      }
+    >();
+    for (const task of tasks) {
+      for (const link of task.learningRights) {
+        const rightId = link.learningRight.id;
+        const entry = byRight.get(rightId) || {
+          right: link.learningRight,
+          tasks: [],
+          scoredEnrollments: new Set<string>(),
+        };
+        entry.tasks.push({ id: task.id, title: task.title, group: task.group });
+        byRight.set(rightId, entry);
+      }
+    }
+    const taskToRights = new Map<string, string[]>();
+    for (const task of tasks) {
+      taskToRights.set(
+        task.id,
+        task.learningRights.map((link) => link.learningRightId)
+      );
+    }
+    for (const score of scores) {
+      for (const rightId of taskToRights.get(score.taskId) || []) {
+        byRight.get(rightId)?.scoredEnrollments.add(score.enrollmentId);
+      }
+    }
+    res.json(
+      Array.from(byRight.values()).map(({ right, tasks: linkedTasks, scoredEnrollments }) => ({
+        learningRight: right,
+        linkedTasks,
+        linkedTaskCount: linkedTasks.length,
+        studentsWithRecordedScores: scoredEnrollments.size,
+      }))
+    );
+  }
+);
+
 router.get("/tasks/board", requireAuth, requireRole(["TEACHER"]), async (req, res) => {
   const auth = (req as any).auth;
   const gradeLevelRaw = String(req.query.gradeLevel || "")
@@ -1209,6 +1572,11 @@ router.get("/tasks/board", requireAuth, requireRole(["TEACHER"]), async (req, re
   }
   const tasks = await prisma.task.findMany({
     where: taskWhere,
+    include: {
+      learningRights: {
+        include: { learningRight: { include: { source: true } } },
+      },
+    },
     orderBy: { createdAt: "asc" },
   });
 
@@ -1273,16 +1641,68 @@ router.post(
       return res.status(403).json({ message: "No tienes permisos para este grado/grupo" });
 
     try {
-      const created = await prisma.task.create({
-        data: {
-          teacherId: teacher.id,
-          gradeLevel: gradeLevelRaw as any,
-          group: groupMode === "exact" ? groupRaw : null,
-          period: String(body.period || "").trim(),
-          title: String(body.title || "").trim(),
-          aspect: body.aspect,
-          maxScore: body.maxScore,
-        },
+      const lessonPlan = body.lessonPlanId
+        ? await prisma.lessonPlan.findFirst({
+            where: {
+              id: body.lessonPlanId,
+              teacherId: teacher.id,
+              schoolId: teacher.schoolId || undefined,
+            },
+            include: { learningRights: { select: { learningRightId: true } } },
+          })
+        : null;
+      if (body.lessonPlanId && !lessonPlan) {
+        return res.status(400).json({ message: "La planeacion no existe o no te pertenece" });
+      }
+      if (
+        lessonPlan &&
+        (lessonPlan.gradeLevel !== gradeLevelRaw ||
+          (lessonPlan.group &&
+            (groupMode !== "exact" || normalizeGroupKey(lessonPlan.group) !== normalizedGroup)) ||
+          (body.subject &&
+            String(body.subject).trim().toLowerCase() !== lessonPlan.subject.toLowerCase()))
+      ) {
+        return res.status(400).json({
+          message: "La tarea debe coincidir con el grado, grupo y asignatura de la planeacion",
+        });
+      }
+      const requestedRightIds =
+        body.learningRightIds.length > 0
+          ? body.learningRightIds
+          : (lessonPlan?.learningRights.map((link) => link.learningRightId) ?? []);
+      const learningRightIds = await validateLearningRightIds(
+        requestedRightIds,
+        gradeLevelRaw,
+        teacher.schoolId,
+        auth.userId,
+        String(body.subject || lessonPlan?.subject || "")
+      );
+      if (!learningRightIds) {
+        return res.status(400).json({ message: "Los DBA deben existir y corresponder al grado" });
+      }
+      const created = await prisma.$transaction(async (tx) => {
+        const task = await tx.task.create({
+          data: {
+            teacherId: teacher.id,
+            gradeLevel: gradeLevelRaw as any,
+            group: groupMode === "exact" ? groupRaw : null,
+            period: String(body.period || "").trim(),
+            title: String(body.title || "").trim(),
+            subject: body.subject || lessonPlan?.subject || null,
+            aspect: body.aspect,
+            maxScore: body.maxScore,
+            lessonPlanId: lessonPlan?.id || null,
+          },
+        });
+        if (learningRightIds.length) {
+          await tx.taskLearningRight.createMany({
+            data: learningRightIds.map((learningRightId: string) => ({
+              taskId: task.id,
+              learningRightId,
+            })),
+          });
+        }
+        return task;
       });
 
       const enrollments = await prisma.enrollment.findMany({
@@ -1460,11 +1880,63 @@ router.patch(
 
     const updates: any = {};
     if (body.title !== undefined) updates.title = String(body.title || "").trim();
+    if (body.subject !== undefined) updates.subject = body.subject || null;
     if (body.aspect !== undefined) updates.aspect = body.aspect;
     if (body.maxScore !== undefined) updates.maxScore = body.maxScore;
     if (body.period !== undefined) updates.period = String(body.period || "").trim();
+    let inheritedRightIds: string[] | undefined;
+    if (body.lessonPlanId !== undefined) {
+      if (body.lessonPlanId === null) {
+        updates.lessonPlanId = null;
+      } else {
+        const lessonPlan = await prisma.lessonPlan.findFirst({
+          where: {
+            id: body.lessonPlanId,
+            teacherId: teacher.id,
+            schoolId: teacher.schoolId || undefined,
+          },
+          include: { learningRights: { select: { learningRightId: true } } },
+        });
+        if (!lessonPlan) {
+          return res.status(400).json({ message: "La planeacion no existe o no te pertenece" });
+        }
+        if (
+          lessonPlan.gradeLevel !== task.gradeLevel ||
+          (lessonPlan.group &&
+            normalizeGroupKey(lessonPlan.group) !== normalizeGroupKey(task.group))
+        ) {
+          return res
+            .status(400)
+            .json({ message: "La tarea debe coincidir con el grado y grupo de la planeacion" });
+        }
+        updates.lessonPlanId = lessonPlan.id;
+        if (body.subject === undefined) updates.subject = lessonPlan.subject;
+        inheritedRightIds = lessonPlan.learningRights.map((link) => link.learningRightId);
+      }
+    }
+    const learningRightIds =
+      body.learningRightIds === undefined
+        ? inheritedRightIds === undefined
+          ? undefined
+          : await validateLearningRightIds(
+              inheritedRightIds,
+              task.gradeLevel,
+              teacher.schoolId,
+              auth.userId,
+              String(updates.subject || task.subject || "")
+            )
+        : await validateLearningRightIds(
+            body.learningRightIds,
+            task.gradeLevel,
+            teacher.schoolId,
+            auth.userId,
+            String(updates.subject || task.subject || "")
+          );
+    if (learningRightIds === null) {
+      return res.status(400).json({ message: "Los DBA deben existir y corresponder al grado" });
+    }
 
-    if (Object.keys(updates).length === 0) return res.json(task);
+    if (Object.keys(updates).length === 0 && learningRightIds === undefined) return res.json(task);
 
     try {
       const enrollmentRows = await prisma.taskScore.findMany({
@@ -1478,6 +1950,18 @@ router.patch(
           where: { id: task.id },
           data: updates,
         });
+
+        if (learningRightIds !== undefined) {
+          await tx.taskLearningRight.deleteMany({ where: { taskId: task.id } });
+          if (learningRightIds.length) {
+            await tx.taskLearningRight.createMany({
+              data: learningRightIds.map((learningRightId: string) => ({
+                taskId: task.id,
+                learningRightId,
+              })),
+            });
+          }
+        }
 
         if (enrollmentIds.length > 0) {
           const gradeWhere: any = {

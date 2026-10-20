@@ -13,6 +13,14 @@ const ASPECTS = [
   { value: "PERSONAL", label: "Personal" },
   { value: "SOCIAL", label: "Social" },
 ];
+const TASK_DBA_AREAS = [
+  "CIENCIAS_NATURALES",
+  "CIENCIAS_SOCIALES",
+  "LENGUAJE",
+  "MATEMATICAS",
+  "INGLES",
+  "TRANSICION",
+];
 const GRADE_ORDER: Record<string, number> = {
   PRE_JARDIN: 1,
   JARDIN: 2,
@@ -56,10 +64,35 @@ type EnrollmentRow = {
 type TaskRow = {
   id: string;
   title: string;
+  subject?: string | null;
   aspect: string;
   maxScore: number;
   period: string;
   createdAt?: string;
+  learningRights?: Array<{
+    learningRight: {
+      id: string;
+      code: string;
+      statement: string;
+      source: { area: string };
+    };
+  }>;
+};
+
+type LearningRightOption = {
+  id: string;
+  code: string;
+  statement: string;
+  source: { area: string };
+};
+
+type TeacherPlanOption = {
+  id: string;
+  title: string;
+  gradeLevel: string;
+  group: string | null;
+  subject: string;
+  learningRights: Array<{ learningRightId: string }>;
 };
 
 type ScoreRow = {
@@ -77,10 +110,20 @@ export default function TeacherTasks() {
   const [group, setGroup] = useState("");
   const [period, setPeriod] = useState("P1");
   const [tasks, setTasks] = useState<TaskRow[]>([]);
+  const [lessonPlans, setLessonPlans] = useState<TeacherPlanOption[]>([]);
   const [students, setStudents] = useState<EnrollmentRow[]>([]);
   const [scores, setScores] = useState<Record<string, Record<string, string>>>({});
   const [dirtyScores, setDirtyScores] = useState<Record<string, boolean>>({});
-  const [taskForm, setTaskForm] = useState({ title: "", aspect: "COGNITIVE", maxScore: "5" });
+  const [taskForm, setTaskForm] = useState({
+    title: "",
+    subject: "",
+    lessonPlanId: "",
+    aspect: "COGNITIVE",
+    maxScore: "5",
+  });
+  const [taskDbaArea, setTaskDbaArea] = useState("");
+  const [taskDbaOptions, setTaskDbaOptions] = useState<LearningRightOption[]>([]);
+  const [taskLearningRightIds, setTaskLearningRightIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -109,10 +152,15 @@ export default function TeacherTasks() {
     Number(weights.socialWeight || 0);
 
   useEffect(() => {
-    Promise.all([apiGet("/teacher/enrollments"), apiGet("/teacher/profile")])
-      .then(([enrollmentsRes, profileRes]) => {
+    Promise.all([
+      apiGet("/teacher/enrollments"),
+      apiGet("/teacher/profile"),
+      apiGet<TeacherPlanOption[]>("/teacher/curriculum/plans"),
+    ])
+      .then(([enrollmentsRes, profileRes, plansRes]) => {
         const list = Array.isArray(enrollmentsRes) ? enrollmentsRes : [];
         setEnrollments(list);
+        setLessonPlans(Array.isArray(plansRes) ? plansRes : []);
         const grades = Array.from(
           new Set(
             list
@@ -129,6 +177,30 @@ export default function TeacherTasks() {
       })
       .catch(() => setEnrollments([]));
   }, []);
+
+  useEffect(() => {
+    if (!gradeLevel) {
+      setTaskDbaOptions([]);
+      return;
+    }
+    const query = new URLSearchParams({ gradeLevel });
+    if (taskDbaArea) query.set("area", taskDbaArea);
+    apiGet<LearningRightOption[]>(`/teacher/curriculum/rights?${query.toString()}`)
+      .then((response) => setTaskDbaOptions(Array.isArray(response) ? response : []))
+      .catch((requestError: unknown) => {
+        setError(
+          requestError instanceof Error
+            ? requestError.message
+            : "No se pudo cargar el catalogo DBA."
+        );
+        setTaskDbaOptions([]);
+      });
+  }, [gradeLevel, taskDbaArea]);
+
+  useEffect(() => {
+    setTaskLearningRightIds([]);
+    setTaskForm((current) => ({ ...current, lessonPlanId: "" }));
+  }, [gradeLevel]);
 
   useEffect(() => {
     if (!gradeLevel) {
@@ -267,10 +339,14 @@ export default function TeacherTasks() {
         group: group || "SIN_GRUPO",
         period,
         title: taskForm.title.trim(),
+        subject: taskForm.subject.trim() || undefined,
+        lessonPlanId: taskForm.lessonPlanId || undefined,
         aspect: taskForm.aspect,
         maxScore,
+        learningRightIds: taskLearningRightIds,
       });
-      setTaskForm((prev) => ({ ...prev, title: "" }));
+      setTaskForm((prev) => ({ ...prev, title: "", subject: "", lessonPlanId: "" }));
+      setTaskLearningRightIds([]);
       setMessage("Tarea creada. Se enviaron notificaciones a los padres.");
       loadBoard();
     } catch (err: any) {
@@ -496,6 +572,47 @@ export default function TeacherTasks() {
               />
             </label>
             <label>
+              Asignatura (opcional)
+              <input
+                className="input"
+                value={taskForm.subject}
+                onChange={(e) => setTaskForm((prev) => ({ ...prev, subject: e.target.value }))}
+              />
+            </label>
+            <label>
+              Planeacion vinculada (opcional)
+              <select
+                className="input"
+                value={taskForm.lessonPlanId}
+                onChange={(event) => {
+                  const selectedPlanId = event.target.value;
+                  const selectedPlan = lessonPlans.find((plan) => plan.id === selectedPlanId);
+                  setTaskForm((current) => ({
+                    ...current,
+                    lessonPlanId: selectedPlanId,
+                    subject: selectedPlan?.subject || current.subject,
+                  }));
+                  setTaskDbaArea("");
+                  setTaskLearningRightIds(
+                    selectedPlan?.learningRights.map((link) => link.learningRightId) || []
+                  );
+                }}
+              >
+                <option value="">Sin planeacion</option>
+                {lessonPlans
+                  .filter(
+                    (plan) =>
+                      plan.gradeLevel === gradeLevel &&
+                      (!plan.group || plan.group.toUpperCase() === group.toUpperCase())
+                  )
+                  .map((plan) => (
+                    <option key={plan.id} value={plan.id}>
+                      {plan.title} ({plan.subject})
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <label>
               Aspecto
               <select
                 className="input"
@@ -526,6 +643,52 @@ export default function TeacherTasks() {
               </div>
             </label>
           </div>
+          <div className="grid grid-2" style={{ marginTop: 10 }}>
+            <label>
+              Area para filtrar DBA
+              <select
+                className="input"
+                value={taskDbaArea}
+                onChange={(event) => {
+                  setTaskDbaArea(event.target.value);
+                  setTaskLearningRightIds([]);
+                }}
+              >
+                <option value="">Todas las areas</option>
+                {TASK_DBA_AREAS.map((area) => (
+                  <option key={area} value={area}>
+                    {area.replace(/_/g, " ")}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="help-card">
+              DBA asociados: {taskLearningRightIds.length}. La relacion no afecta la calificacion.
+            </div>
+          </div>
+          {taskDbaOptions.length > 0 && (
+            <fieldset className="card" style={{ display: "grid", gap: 8, marginTop: 10 }}>
+              <legend>Derechos Basicos de Aprendizaje</legend>
+              {taskDbaOptions.map((right) => (
+                <label key={right.id} style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+                  <input
+                    type="checkbox"
+                    checked={taskLearningRightIds.includes(right.id)}
+                    onChange={() =>
+                      setTaskLearningRightIds((current) =>
+                        current.includes(right.id)
+                          ? current.filter((id) => id !== right.id)
+                          : [...current, right.id]
+                      )
+                    }
+                  />
+                  <span>
+                    <strong>{right.code}</strong> · {right.statement}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          )}
           <div style={{ color: "#64748b", marginTop: 8 }}>
             Ponderacion aplicada: <strong>{getAspectWeight(taskForm.aspect)}%</strong> · Nota maxima
             0–5
@@ -759,10 +922,17 @@ export default function TeacherTasks() {
                         }}
                       >
                         <div>{task.title}</div>
+                        {task.subject && <div style={{ color: "#64748b" }}>{task.subject}</div>}
                         <div style={{ color: "#94a3b8", fontSize: 12 }}>
                           {ASPECTS.find((a) => a.value === task.aspect)?.label || task.aspect} ·{" "}
                           {getAspectWeight(task.aspect)}% · {task.maxScore}/5
                         </div>
+                        {task.learningRights && task.learningRights.length > 0 && (
+                          <div style={{ color: "#64748b", fontSize: 12 }}>
+                            DBA:{" "}
+                            {task.learningRights.map((link) => link.learningRight.code).join(", ")}
+                          </div>
+                        )}
                         {task.createdAt && (
                           <div style={{ color: "#94a3b8", fontSize: 12 }}>
                             Creada: {formatTaskDate(task.createdAt)}
