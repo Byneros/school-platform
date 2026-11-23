@@ -1,7 +1,7 @@
 import { Router } from "express";
-import type { Prisma } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import prisma from "../utils/prisma.js";
-import { studentScope, withSchool } from "../utils/schoolDb.js";
+import { getSchoolId, studentScope, withSchool } from "../utils/schoolDb.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { validate } from "../utils/validate.js";
 import { createStudentSchema, updateStudentSchema } from "../schemas/students.js";
@@ -198,13 +198,33 @@ router.post(
           : "Para primaria/secundaria el grupo debe ser 1, 2 o 3",
       });
     }
-    const student = await prisma.student.create({
-      data: withSchool(req, {
-        ...body,
-        studentGroup: normalizedGroup,
-      }),
-    });
-    res.json(student);
+    if (body.documentType && body.documentNumber) {
+      const duplicate = await prisma.student.findFirst({
+        where: {
+          schoolId: getSchoolId(req),
+          documentType: body.documentType,
+          documentNumber: body.documentNumber,
+        },
+        select: { id: true },
+      });
+      if (duplicate) {
+        return res.status(409).json({ message: "El documento ya pertenece a otro estudiante" });
+      }
+    }
+    try {
+      const student = await prisma.student.create({
+        data: withSchool(req, {
+          ...body,
+          studentGroup: normalizedGroup,
+        }),
+      });
+      return res.json(student);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        return res.status(409).json({ message: "El documento ya pertenece a otro estudiante" });
+      }
+      throw error;
+    }
   }
 );
 
@@ -224,6 +244,8 @@ router.patch(
         id: true,
         gradeLevel: true,
         studentGroup: true,
+        documentType: true,
+        documentNumber: true,
       },
     });
     if (!current) return res.status(404).json({ message: "Estudiante no encontrado" });
@@ -239,17 +261,45 @@ router.patch(
       });
     }
 
-    const student = await prisma.student.update({
-      where: { id: params.id },
-      data: {
-        ...body,
-        ...(body.studentGroup !== undefined
-          ? { studentGroup: normalizeGroup(body.studentGroup) }
-          : {}),
-        ...(body.birthDate ? { birthDate: new Date(body.birthDate) } : {}),
-      },
-    });
-    res.json(student);
+    const nextDocumentType = body.documentType ?? current.documentType;
+    const nextDocumentNumber = body.documentNumber ?? current.documentNumber;
+    if (Boolean(nextDocumentType) !== Boolean(nextDocumentNumber)) {
+      return res.status(400).json({
+        message: "El tipo y el número de documento deben indicarse juntos",
+      });
+    }
+    if (nextDocumentType && nextDocumentNumber) {
+      const duplicate = await prisma.student.findFirst({
+        where: {
+          schoolId: getSchoolId(req),
+          documentType: nextDocumentType,
+          documentNumber: nextDocumentNumber,
+          id: { not: current.id },
+        },
+        select: { id: true },
+      });
+      if (duplicate) {
+        return res.status(409).json({ message: "El documento ya pertenece a otro estudiante" });
+      }
+    }
+    try {
+      const student = await prisma.student.update({
+        where: { id: params.id },
+        data: {
+          ...body,
+          ...(body.studentGroup !== undefined
+            ? { studentGroup: normalizeGroup(body.studentGroup) }
+            : {}),
+          ...(body.birthDate ? { birthDate: new Date(body.birthDate) } : {}),
+        },
+      });
+      return res.json(student);
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        return res.status(409).json({ message: "El documento ya pertenece a otro estudiante" });
+      }
+      throw error;
+    }
   }
 );
 

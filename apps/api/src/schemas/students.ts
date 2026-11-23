@@ -3,6 +3,8 @@ import { z } from "zod";
 export const createStudentSchema = z.object({
   body: z.object({
     fullName: z.string().min(1),
+    documentType: z.string().trim().min(1).optional(),
+    documentNumber: z.string().trim().min(1).optional(),
     gradeLevel: z.enum([
       "PRE_JARDIN",
       "JARDIN",
@@ -23,6 +25,14 @@ export const createStudentSchema = z.object({
     birthDate: z.string().datetime().optional(),
     isActive: z.boolean().optional(),
   }),
+}).superRefine(({ body }, ctx) => {
+  if (Boolean(body.documentType) !== Boolean(body.documentNumber)) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["body", "documentType"],
+      message: "El tipo y el número de documento deben indicarse juntos",
+    });
+  }
 });
 
 export const updateStudentSchema = z.object({
@@ -31,6 +41,8 @@ export const updateStudentSchema = z.object({
   }),
   body: z.object({
     fullName: z.string().min(1).optional(),
+    documentType: z.string().trim().min(1).optional(),
+    documentNumber: z.string().trim().min(1).optional(),
     gradeLevel: z
       .enum([
         "PRE_JARDIN",

@@ -6,8 +6,11 @@ export const createTaskSchema = z.object({
     group: z.string().optional(),
     period: z.string().min(1),
     title: z.string().min(1),
+    subject: z.string().trim().min(1).max(100).optional(),
+    lessonPlanId: z.string().min(1).optional(),
     aspect: z.enum(["COGNITIVE", "PERSONAL", "SOCIAL"]).default("COGNITIVE"),
     maxScore: z.number().min(0).max(5),
+    learningRightIds: z.array(z.string().min(1)).max(100).default([]),
   }),
 });
 
@@ -26,9 +29,12 @@ export const updateTaskSchema = z
     }),
     body: z.object({
       title: z.string().min(1).optional(),
+      subject: z.string().trim().min(1).max(100).optional(),
+      lessonPlanId: z.string().min(1).nullable().optional(),
       aspect: z.enum(["COGNITIVE", "PERSONAL", "SOCIAL"]).optional(),
       maxScore: z.number().min(0).max(5).optional(),
       period: z.string().min(1).optional(),
+      learningRightIds: z.array(z.string().min(1)).max(100).optional(),
     }),
   })
   .refine((data) => Object.keys(data.body || {}).length > 0, {

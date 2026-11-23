@@ -69,6 +69,8 @@ jobs:
 
       - name: Run tenant isolation tests
         run: npm --workspace apps/api run test:tenant
+        env:
+          REDIS_URL: ""
 
       - name: Build API and Web
         run: npm run build

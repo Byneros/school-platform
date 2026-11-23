@@ -21,14 +21,16 @@ router.get("/children", requireAuth, requireRole(["PARENT"]), async (req, res) =
   if (!parent) return res.json([]);
 
   let guardians = await prisma.guardian.findMany({
-    where: { parentId: parent.id },
+    where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
     include: { student: true },
   });
 
   const parentEmail = String(parent.user?.email || "").trim();
-  if (parentEmail) {
+  if (parentEmail && parent.schoolId) {
     const enrollments = await prisma.enrollment.findMany({
       where: {
+        schoolId: parent.schoolId,
+        student: { schoolId: parent.schoolId },
         contactEmail: { equals: parentEmail, mode: "insensitive" as const },
       },
       select: { studentId: true, guardianRelation: true },
@@ -53,7 +55,7 @@ router.get("/children", requireAuth, requireRole(["PARENT"]), async (req, res) =
         )
       );
       guardians = await prisma.guardian.findMany({
-        where: { parentId: parent.id },
+        where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
         include: { student: true },
       });
     }
@@ -68,7 +70,7 @@ router.get("/boletines", requireAuth, requireRole(["PARENT"]), async (req, res) 
   if (!parent) return res.json([]);
 
   const guardians = await prisma.guardian.findMany({
-    where: { parentId: parent.id },
+    where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
     select: { studentId: true },
   });
   const studentIds = guardians.map((g) => g.studentId);
@@ -79,7 +81,10 @@ router.get("/boletines", requireAuth, requireRole(["PARENT"]), async (req, res) 
   const studentId = String(req.query.studentId || "").trim();
   const grades = await prisma.grade.findMany({
     where: {
-      enrollment: { studentId: { in: studentIds }, ...(studentId ? { studentId } : {}) },
+      enrollment: {
+        schoolId: parent.schoolId,
+        studentId: { in: studentIds, ...(studentId ? { equals: studentId } : {}) },
+      },
       ...(period ? { period } : {}),
     },
     include: { enrollment: { include: { student: true, class: true } } },
@@ -177,7 +182,7 @@ router.get("/invoices", requireAuth, requireRole(["PARENT"]), async (req, res) =
   if (!parent) return res.json([]);
 
   const guardians = await prisma.guardian.findMany({
-    where: { parentId: parent.id },
+    where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
     select: { studentId: true },
   });
   const studentIds = guardians.map((g) => g.studentId);
@@ -190,6 +195,7 @@ router.get("/invoices", requireAuth, requireRole(["PARENT"]), async (req, res) =
     prisma.invoice.findMany({
       where: {
         studentId: { in: studentIds },
+        student: { schoolId: parent.schoolId },
         ...(studentId ? { studentId } : {}),
         ...(status ? { status: status as any } : {}),
       },
@@ -199,7 +205,12 @@ router.get("/invoices", requireAuth, requireRole(["PARENT"]), async (req, res) =
       take: pageSize,
     }),
     prisma.invoice.count({
-      where: { studentId: { in: studentIds }, ...(status ? { status: status as any } : {}) },
+      where: {
+        studentId: { in: studentIds },
+        student: { schoolId: parent.schoolId },
+        ...(studentId ? { studentId } : {}),
+        ...(status ? { status: status as any } : {}),
+      },
     }),
   ]);
 
@@ -218,7 +229,7 @@ router.get("/notifications", requireAuth, requireRole(["PARENT"]), async (req, r
     prisma.notificationRecipient.findMany({
       where: {
         parentId: parent.id,
-        ...(status ? { notification: { status: status as any } } : {}),
+        notification: { schoolId: parent.schoolId, ...(status ? { status: status as any } : {}) },
       },
       include: { notification: true },
       orderBy: { notification: { createdAt: "desc" } },
@@ -228,7 +239,7 @@ router.get("/notifications", requireAuth, requireRole(["PARENT"]), async (req, r
     prisma.notificationRecipient.count({
       where: {
         parentId: parent.id,
-        ...(status ? { notification: { status: status as any } } : {}),
+        notification: { schoolId: parent.schoolId, ...(status ? { status: status as any } : {}) },
       },
     }),
   ]);
@@ -262,6 +273,7 @@ router.post("/association-request", requireAuth, requireRole(["PARENT"]), async 
   const existing = await prisma.notification.count({
     where: {
       createdById: auth.userId,
+      schoolId: parent.schoolId,
       title: "Solicitud de asociacion de acudiente",
       status: "PENDING",
       createdAt: { gte: recentWindow },
@@ -277,7 +289,7 @@ router.post("/association-request", requireAuth, requireRole(["PARENT"]), async 
   }
 
   const guardians = await prisma.guardian.findMany({
-    where: { parentId: parent.id },
+    where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
     include: { student: { select: { fullName: true, gradeLevel: true, studentGroup: true } } },
   });
 
@@ -304,6 +316,7 @@ router.post("/association-request", requireAuth, requireRole(["PARENT"]), async 
       title: "Solicitud de asociacion de acudiente",
       body: composeNotificationBodyWithMeta(bodyLines.join("\n"), "ADMINS", null),
       status: "PENDING",
+      schoolId: parent.schoolId,
       createdById: auth.userId,
     },
   });

@@ -2560,6 +2560,17 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
   // Cache de estudiantes para la importación
   const studentCacheByDocument = new Map<string, any>();
   const studentCacheById = new Map<string, any>();
+  const cacheStudentByDocument = (student: {
+    documentType?: string | null;
+    documentNumber?: string | null;
+  }) => {
+    if (student.documentType && student.documentNumber) {
+      studentCacheByDocument.set(
+        JSON.stringify([student.documentType, student.documentNumber]),
+        student
+      );
+    }
+  };
 
   const digitsOnly = (value: any) => String(value || "").replace(/\D+/g, "");
   const slugify = (value: any) =>
@@ -3055,17 +3066,15 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
   const resolveStudent = async (row: Record<string, any>, classEntity: any, rowNumber: number) => {
     const internalId = normalizeText(row.studentId);
 
-    const documentNumber = normalizeText(
-      row.studentDocNumber || row.documentNumber || row.studentId
-    );
-    // ======================================================
-    // Buscar primero en la cache por documento
-    // ======================================================
-    if (documentNumber && studentCacheByDocument.has(documentNumber)) {
-      return studentCacheByDocument.get(documentNumber);
-    }
-
+    const documentNumber = normalizeText(row.studentDocNumber || row.documentNumber || row.studentId);
     const documentType = normalizeText(row.studentDocType || row.documentType);
+    const documentCacheKey =
+      documentType && documentNumber
+        ? JSON.stringify([documentType, documentNumber])
+        : null;
+    if (documentCacheKey && studentCacheByDocument.has(documentCacheKey)) {
+      return studentCacheByDocument.get(documentCacheKey);
+    }
 
     const fullName = normalizeText(row.studentFullName || row.fullName || row.studentName);
 
@@ -3120,9 +3129,7 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       if (byId?.schoolId === importSchoolId) {
         studentCacheById.set(byId.id, byId);
 
-        if (byId.documentNumber) {
-          studentCacheByDocument.set(byId.documentNumber, byId);
-        }
+        cacheStudentByDocument(byId);
 
         return byId;
       }
@@ -3137,34 +3144,37 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       }
     }
 
+    if (Boolean(documentType) !== Boolean(documentNumber)) {
+      addError(
+        classEntity ? "MATRICULAS" : "ESTUDIANTES",
+        rowNumber,
+        "Debe indicar juntos el tipo y el numero de documento del estudiante.",
+        { field: documentType ? "studentDocNumber" : "studentDocType", value: documentNumber || documentType }
+      );
+      return null;
+    }
+
     //-------------------------------------------------------
     // 2. Buscar por documento (NUEVO)
     //-------------------------------------------------------
 
     if (documentNumber) {
-      const cached = studentCacheByDocument.get(documentNumber);
+      const cached = studentCacheByDocument.get(documentCacheKey!);
       if (cached) {
         return cached;
       }
       if (classEntity) {
         console.log("Buscando estudiante por documento:", documentNumber);
       }
-      const byDocument = await db.student.findUnique({
+      const byDocument = await db.student.findFirst({
         where: {
+          schoolId: importSchoolId,
+          documentType,
           documentNumber,
         },
       });
 
       if (byDocument) {
-        if (byDocument.schoolId !== importSchoolId) {
-          addError(
-            classEntity ? "MATRICULAS" : "ESTUDIANTES",
-            rowNumber,
-            "El documento ya esta asociado a un estudiante de otro colegio.",
-            { field: "studentDocNumber", value: documentNumber }
-          );
-          return null;
-        }
         if (classEntity) {
           console.log("✅ Estudiante encontrado:", byDocument.id);
         }
@@ -3188,9 +3198,7 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
         // Guardar el registro actualizado en caché
         studentCacheById.set(updatedStudent.id, updatedStudent);
 
-        if (updatedStudent.documentNumber) {
-          studentCacheByDocument.set(updatedStudent.documentNumber, updatedStudent);
-        }
+        cacheStudentByDocument(updatedStudent);
 
         return updatedStudent;
       }
@@ -3204,6 +3212,7 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       const oldEnrollment = await db.enrollment.findFirst({
         where: {
           schoolId: importSchoolId,
+          studentDocType: documentType,
           studentDocNumber: documentNumber,
         },
         include: {
@@ -3255,9 +3264,7 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
         // Guardar el registro actualizado en caché
         studentCacheById.set(updatedStudent.id, updatedStudent);
 
-        if (updatedStudent.documentNumber) {
-          studentCacheByDocument.set(updatedStudent.documentNumber, updatedStudent);
-        }
+        cacheStudentByDocument(updatedStudent);
 
         return updatedStudent;
       }
@@ -3307,8 +3314,10 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       console.error("BUSCANDO NUEVAMENTE EL DOCUMENTO...");
 
       const duplicate = documentNumber
-        ? await db.student.findUnique({
+        ? await db.student.findFirst({
             where: {
+              schoolId: importSchoolId,
+              documentType,
               documentNumber,
             },
           })
@@ -3335,27 +3344,18 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       // Si otro proceso ya creó el estudiante,
       // volver a buscarlo por documento.
       if (error?.code === "P2002" && documentNumber) {
-        const existing = await db.student.findUnique({
+        const existing = await db.student.findFirst({
           where: {
+            schoolId: importSchoolId,
+            documentType,
             documentNumber,
           },
         });
 
         if (existing) {
-          if (existing.schoolId !== importSchoolId) {
-            addError(
-              classEntity ? "MATRICULAS" : "ESTUDIANTES",
-              rowNumber,
-              "El documento ya esta asociado a un estudiante de otro colegio.",
-              { field: "studentDocNumber", value: documentNumber }
-            );
-            return null;
-          }
           studentCacheById.set(existing.id, existing);
 
-          if (existing.documentNumber) {
-            studentCacheByDocument.set(existing.documentNumber, existing);
-          }
+          cacheStudentByDocument(existing);
 
           return existing;
         }
@@ -3367,9 +3367,7 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
     // Guardar en cache
     studentCacheById.set(created.id, created);
 
-    if (created.documentNumber) {
-      studentCacheByDocument.set(created.documentNumber, created);
-    }
+    cacheStudentByDocument(created);
 
     result.created.students++;
 

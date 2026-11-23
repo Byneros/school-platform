@@ -209,6 +209,7 @@ export default function AppShell() {
                   </NavLink>
                   <NavLink to="/admin/cierre-academico">Cierre academico</NavLink>
                   <NavLink to="/admin/horas-docentes">Horas docentes</NavLink>
+                  <NavLink to="/admin/curriculum/revisores">Revisores curriculares</NavLink>
                   <NavLink to="/admin/finanzas">Finanzas</NavLink>
                   <NavLink to="/admin/notificaciones">
                     <span
@@ -242,6 +243,7 @@ export default function AppShell() {
                   <NavLink to="/teacher">Dashboard</NavLink>
                   <NavLink to="/teacher/asistencia">Asistencia por grado</NavLink>
                   <NavLink to="/teacher/tareas-calificaciones">Tareas y Calificaciones</NavLink>
+                  <NavLink to="/teacher/planeacion-curricular">Planeacion curricular y DBA</NavLink>
                   <NavLink to="/teacher/observador">Observador</NavLink>
                   <NavLink to="/teacher/comunicaciones">Comunicaciones</NavLink>
                   <NavLink to="/teacher/sesiones">Sesiones</NavLink>

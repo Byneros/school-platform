@@ -1,4 +1,5 @@
 import { Router } from "express";
+import type { Request } from "express";
 import type { Prisma } from "@prisma/client";
 import prisma from "../utils/prisma.js";
 import { enqueueNotification } from "../services/notificationQueue.js";
@@ -13,6 +14,7 @@ import {
   type NotificationLegalReference,
 } from "../utils/notificationMeta.js";
 import { isDeveloperRole } from "../utils/rbac.js";
+import { canAccessAllSchools, schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -298,6 +300,7 @@ async function triggerCoexistenceNotification(params: {
   student: {
     id: string;
     fullName: string;
+    schoolId?: string | null;
     gradeLevel?: string | null;
     studentGroup?: string | null;
   };
@@ -350,6 +353,7 @@ async function triggerCoexistenceNotification(params: {
         approvedById: params.createdById,
         approvedAt: new Date(),
         studentId: params.student.id,
+        schoolId: params.student.schoolId,
       },
     }),
     prisma.notification.create({
@@ -361,6 +365,7 @@ async function triggerCoexistenceNotification(params: {
         approvedById: params.createdById,
         approvedAt: new Date(),
         studentId: params.student.id,
+        schoolId: params.student.schoolId,
       },
     }),
   ];
@@ -386,6 +391,7 @@ async function triggerCoexistenceNotification(params: {
           approvedAt: new Date(),
           studentId: params.student.id,
           targetUserId: params.createdById,
+          schoolId: params.student.schoolId,
         },
       })
     );
@@ -403,6 +409,7 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
   student: {
     id: string;
     fullName: string;
+    schoolId?: string | null;
     gradeLevel?: string | null;
     studentGroup?: string | null;
   };
@@ -497,6 +504,7 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
         approvedById: params.createdById,
         approvedAt: new Date(),
         studentId: params.student.id,
+        schoolId: params.student.schoolId,
       },
     });
     notifications.push(adminNotification);
@@ -513,6 +521,7 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
           approvedById: params.createdById,
           approvedAt: new Date(),
           studentId: params.student.id,
+          schoolId: params.student.schoolId,
         },
       });
       notifications.push(parentNotification);
@@ -529,6 +538,7 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
           approvedAt: new Date(),
           studentId: params.student.id,
           targetUserId: params.createdById,
+          schoolId: params.student.schoolId,
         },
       });
       notifications.push(teacherNotification);
@@ -540,18 +550,26 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
   }
 }
 
-async function resolveAllowedStudentIdsByRole(auth: { userId: string; role: string }) {
-  if (auth.role === "ADMIN" || isDeveloperRole(auth.role)) return null;
+async function resolveAllowedStudentIdsByRole(
+  req: Request,
+  auth: { userId: string; role: string }
+) {
+  if (auth.role === "ADMIN" || canAccessAllSchools(req)) return null;
   if (auth.role === "TEACHER") {
+    const teacher = await prisma.teacher.findFirst({
+      where: { userId: auth.userId, ...schoolScope(req) },
+      select: { id: true, schoolId: true, subjectSchedules: true },
+    });
+    if (!teacher?.schoolId) return [];
+
     const classRows = await prisma.enrollment.findMany({
-      where: { class: { teacher: { userId: auth.userId } } },
+      where: {
+        schoolId: teacher.schoolId,
+        class: { teacherId: teacher.id, schoolId: teacher.schoolId },
+      },
       select: { studentId: true },
     });
-    const teacher = await prisma.teacher.findUnique({
-      where: { userId: auth.userId },
-      select: { subjectSchedules: true },
-    });
-    const schedulePairs = teacher ? extractTeacherGradeGroups(teacher.subjectSchedules) : [];
+    const schedulePairs = extractTeacherGradeGroups(teacher.subjectSchedules);
     const uniqueSchedulePairs = Array.from(
       new Set(
         schedulePairs.map(
@@ -567,12 +585,13 @@ async function resolveAllowedStudentIdsByRole(auth: { userId: string; role: stri
     if (uniqueSchedulePairs.length > 0) {
       scheduleRows = await prisma.enrollment.findMany({
         where: {
+          schoolId: teacher.schoolId,
           OR: uniqueSchedulePairs.map((pair) => {
             const normalizedGroup = normalizeGroupKey(pair.group || "");
             const hasGroup =
               normalizedGroup && normalizedGroup !== "-" && normalizedGroup !== "SIN_GRUPO";
             return {
-              class: { gradeLevel: pair.gradeLevel as any },
+              class: { gradeLevel: pair.gradeLevel as any, schoolId: teacher.schoolId },
               ...(hasGroup
                 ? {
                     student: { studentGroup: { equals: pair.group, mode: "insensitive" as const } },
@@ -589,19 +608,21 @@ async function resolveAllowedStudentIdsByRole(auth: { userId: string; role: stri
       new Set([...classRows.map((r) => r.studentId), ...scheduleRows.map((r) => r.studentId)])
     );
   }
-  const parent = await prisma.parent.findUnique({
-    where: { userId: auth.userId },
-    select: { id: true, user: { select: { email: true } } },
+  const parent = await prisma.parent.findFirst({
+    where: { userId: auth.userId, ...schoolScope(req) },
+    select: { id: true, schoolId: true, user: { select: { email: true } } },
   });
   if (!parent) return [];
   let guardians = await prisma.guardian.findMany({
-    where: { parentId: parent.id },
+    where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
     select: { studentId: true },
   });
   const parentEmail = String(parent.user?.email || "").trim();
-  if (parentEmail) {
+  if (parentEmail && parent.schoolId) {
     const enrollments = await prisma.enrollment.findMany({
       where: {
+        schoolId: parent.schoolId,
+        student: { schoolId: parent.schoolId },
         contactEmail: { equals: parentEmail, mode: "insensitive" as const },
       },
       select: { studentId: true, guardianRelation: true },
@@ -626,7 +647,7 @@ async function resolveAllowedStudentIdsByRole(auth: { userId: string; role: stri
         )
       );
       guardians = await prisma.guardian.findMany({
-        where: { parentId: parent.id },
+        where: { parentId: parent.id, student: { schoolId: parent.schoolId } },
         select: { studentId: true },
       });
     }
@@ -643,7 +664,7 @@ router.get("/", requireAuth, requireRole(["ADMIN", "TEACHER", "PARENT"]), async 
   const fromDate = String(req.query.fromDate || "").trim();
   const toDate = String(req.query.toDate || "").trim();
 
-  const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+  const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
   if (allowedStudentIds && allowedStudentIds.length === 0) {
     return res.json({ data: [], total: 0, page, pageSize });
   }
@@ -656,6 +677,7 @@ router.get("/", requireAuth, requireRole(["ADMIN", "TEACHER", "PARENT"]), async 
   const dateLte = normalizeDateEnd(toDate);
 
   const where: Prisma.StudentObservationWhereInput = {
+    student: { is: schoolScope(req) },
     ...(studentId ? { studentId } : {}),
     ...(type ? { type: type as any } : {}),
     ...(dateGte || dateLte
@@ -695,7 +717,7 @@ router.get("/follow-ups", requireAuth, requireRole(["ADMIN", "TEACHER"]), async 
   const studentId = String(req.query.studentId || "").trim();
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 20)));
 
-  const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+  const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
   if (allowedStudentIds && allowedStudentIds.length === 0) {
     return res.json({ data: [] });
   }
@@ -711,6 +733,7 @@ router.get("/follow-ups", requireAuth, requireRole(["ADMIN", "TEACHER"]), async 
   endDate.setHours(23, 59, 59, 999);
 
   const where: Prisma.StudentObservationWhereInput = {
+    student: { is: schoolScope(req) },
     followUpDate: { not: null, ...(status === "PENDING" ? { lte: endDate } : {}) },
     ...(status === "DONE" ? { followUpCompleted: true } : { followUpCompleted: false }),
     ...(studentId ? { studentId } : {}),
@@ -740,12 +763,13 @@ router.get(
     const studentId = String(req.query.studentId || "").trim();
     if (!studentId) return res.status(400).json({ message: "studentId requerido" });
 
-    const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+    const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
     if (allowedStudentIds && !allowedStudentIds.includes(studentId)) {
       return res.status(403).json({ message: "No tienes permisos para consultar este estudiante" });
     }
 
     const baseWhere: Prisma.StudentObservationWhereInput = {
+      student: { is: schoolScope(req) },
       studentId,
       ...(allowedStudentIds ? { studentId: { in: allowedStudentIds } } : {}),
     };
@@ -769,13 +793,16 @@ router.get(
   requireRole(["ADMIN", "TEACHER"]),
   async (req, res) => {
     const auth = (req as any).auth as { userId: string; role: "ADMIN" | "TEACHER" | "PARENT" };
-    const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+    const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
     if (allowedStudentIds && allowedStudentIds.length === 0) {
       return res.json([]);
     }
 
     const students = await prisma.student.findMany({
-      where: allowedStudentIds ? { id: { in: allowedStudentIds } } : undefined,
+      where: {
+        ...schoolScope(req),
+        ...(allowedStudentIds ? { id: { in: allowedStudentIds } } : {}),
+      },
       select: {
         id: true,
         fullName: true,
@@ -811,12 +838,17 @@ router.post(
     const auth = (req as any).auth as { userId: string; role: "ADMIN" | "TEACHER" | "PARENT" };
     const { body } = (req as any).validated;
 
-    const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+    const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
     if (allowedStudentIds && !allowedStudentIds.includes(body.studentId)) {
       return res
         .status(403)
         .json({ message: "No tienes permisos para registrar observaciones para este estudiante" });
     }
+    const targetStudent = await prisma.student.findFirst({
+      where: { id: body.studentId, ...schoolScope(req) },
+      select: { id: true },
+    });
+    if (!targetStudent) return res.status(404).json({ message: "Estudiante no encontrado" });
 
     const date = body.date ? new Date(body.date) : new Date();
     if (Number.isNaN(date.getTime())) {
@@ -861,7 +893,9 @@ router.post(
         detail,
       },
       include: {
-        student: { select: { id: true, fullName: true, gradeLevel: true, studentGroup: true } },
+        student: {
+          select: { id: true, fullName: true, schoolId: true, gradeLevel: true, studentGroup: true },
+        },
         createdBy: { select: { id: true, fullName: true, role: true } },
       },
     });
@@ -896,8 +930,8 @@ router.patch(
     const auth = (req as any).auth as { userId: string; role: "ADMIN" | "TEACHER" | "PARENT" };
     const { params, body } = (req as any).validated;
 
-    const current = await prisma.studentObservation.findUnique({
-      where: { id: params.id },
+    const current = await prisma.studentObservation.findFirst({
+      where: { id: params.id, student: { is: schoolScope(req) } },
       select: { id: true, createdById: true, studentId: true },
     });
     if (!current) return res.status(404).json({ message: "Observacion no encontrada" });
@@ -911,7 +945,7 @@ router.patch(
     }
 
     if (auth.role === "TEACHER") {
-      const allowedStudentIds = await resolveAllowedStudentIdsByRole(auth);
+      const allowedStudentIds = await resolveAllowedStudentIdsByRole(req, auth);
       if (allowedStudentIds && !allowedStudentIds.includes(current.studentId)) {
         return res
           .status(403)
@@ -969,7 +1003,13 @@ router.delete("/:id", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const id = String(req.params.id || "");
   if (!id) return res.status(400).json({ message: "Observacion invalida" });
 
-  await prisma.studentObservation.delete({ where: { id } });
+  const current = await prisma.studentObservation.findFirst({
+    where: { id, student: { is: schoolScope(req) } },
+    select: { id: true },
+  });
+  if (!current) return res.status(404).json({ message: "Observacion no encontrada" });
+
+  await prisma.studentObservation.delete({ where: { id: current.id } });
   res.json({ ok: true });
 });
 
