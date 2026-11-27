@@ -113,7 +113,8 @@ function getTokenScope(req: express.Request): TokenScope {
 
 function cacheScopeForPath(req: express.Request) {
   const scope = getTokenScope(req);
-  const path = req.path || "";
+  // The middleware is mounted on /api, so req.path omits the mount prefix.
+  const path = req.originalUrl.split("?")[0] || req.path || "";
   if (path.startsWith("/api/parent") || path.startsWith("/api/teacher")) {
     return scope.userId ? `${scope.role}:${scope.userId}` : scope.role;
   }
