@@ -196,9 +196,15 @@ async function linkParentToStudent(
   if (!isEmailLike(email)) return;
   const user = await tx.user.findUnique({
     where: { email },
-    select: { id: true, role: true },
+    select: { id: true, role: true, schoolId: true },
   });
-  if (!user || user.role !== "PARENT") return;
+  if (!user || user.role !== "PARENT" || user.schoolId !== params.schoolId) return;
+
+  const currentParent = await tx.parent.findUnique({
+    where: { userId: user.id },
+    select: { schoolId: true },
+  });
+  if (currentParent?.schoolId && currentParent.schoolId !== params.schoolId) return;
 
   const parent = await tx.parent.upsert({
     where: { userId: user.id },

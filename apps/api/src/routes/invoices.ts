@@ -4,6 +4,7 @@ import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { validate } from "../utils/validate.js";
 import { createInvoiceSchema, updateInvoiceSchema } from "../schemas/invoices.js";
+import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -13,8 +14,13 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const status = String(req.query.status || "").trim();
   const search = String(req.query.search || "").trim();
   const where: Prisma.InvoiceWhereInput = {
+    student: {
+      is: {
+        ...schoolScope(req),
+        ...(search ? { fullName: { contains: search, mode: "insensitive" } } : {}),
+      },
+    },
     ...(status ? { status: status as any } : {}),
-    ...(search ? { student: { is: { fullName: { contains: search, mode: "insensitive" } } } } : {}),
   };
   const [data, total] = await Promise.all([
     prisma.invoice.findMany({
@@ -36,6 +42,12 @@ router.post(
   validate(createInvoiceSchema),
   async (req, res) => {
     const { body } = (req as any).validated;
+    const student = await prisma.student.findFirst({
+      where: { id: body.studentId, ...schoolScope(req) },
+      select: { id: true },
+    });
+    if (!student) return res.status(404).json({ message: "Estudiante no encontrado" });
+
     const invoice = await prisma.invoice.create({
       data: {
         studentId: body.studentId,
@@ -55,6 +67,12 @@ router.patch(
   validate(updateInvoiceSchema),
   async (req, res) => {
     const { params, body } = (req as any).validated;
+    const current = await prisma.invoice.findFirst({
+      where: { id: params.id, student: { is: schoolScope(req) } },
+      select: { id: true },
+    });
+    if (!current) return res.status(404).json({ message: "Factura no encontrada" });
+
     const invoice = await prisma.invoice.update({
       where: { id: params.id },
       data: {

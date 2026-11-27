@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -32,6 +32,9 @@ import StudentFollowup from "./pages/StudentFollowup";
 import SessionsPage from "./pages/SessionsPage";
 import TeacherGrades from "./pages/TeacherGrades";
 import SuperAdminSchools from "./pages/SuperAdminSchools";
+
+const AdminCurriculumReviewers = lazy(() => import("./pages/AdminCurriculumReviewers"));
+const TeacherCurriculum = lazy(() => import("./pages/TeacherCurriculum"));
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -69,6 +72,18 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               element={
                 <ProtectedRoute roles={["ADMIN"]}>
                   <AdminUsers />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="admin/curriculum/revisores"
+              element={
+                <ProtectedRoute roles={["ADMIN"]}>
+                  <Suspense
+                    fallback={<div className="card">Cargando revisores curriculares...</div>}
+                  >
+                    <AdminCurriculumReviewers />
+                  </Suspense>
                 </ProtectedRoute>
               }
             />
@@ -197,6 +212,18 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               element={
                 <ProtectedRoute roles={["TEACHER"]}>
                   <TeacherTasks />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="teacher/planeacion-curricular"
+              element={
+                <ProtectedRoute roles={["TEACHER"]}>
+                  <Suspense
+                    fallback={<div className="card">Cargando planeacion curricular...</div>}
+                  >
+                    <TeacherCurriculum />
+                  </Suspense>
                 </ProtectedRoute>
               }
             />
