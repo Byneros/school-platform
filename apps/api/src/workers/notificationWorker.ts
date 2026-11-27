@@ -22,6 +22,10 @@ export function startNotificationWorker() {
         include: { createdBy: { include: { teacher: true } } },
       });
       if (!notification) return;
+      const effectiveSchoolId = notification.schoolId ?? notification.createdBy.schoolId ?? null;
+      const creatorRole = String(notification.createdBy.role || "").toUpperCase();
+      const canFanOutGlobally =
+        !effectiveSchoolId && (creatorRole === "SUPER_ADMIN" || creatorRole === "DEVELOPER");
       const audience = extractNotificationAudience(notification.body);
       const plainBody = stripNotificationMeta(notification.body);
       const sendToParents =
@@ -34,7 +38,10 @@ export function startNotificationWorker() {
       let parents: { id: string }[] = [];
       if (sendToParents && notification.studentId) {
         const guardians = await prisma.guardian.findMany({
-          where: { studentId: notification.studentId },
+          where: {
+            studentId: notification.studentId,
+            ...(effectiveSchoolId ? { parent: { schoolId: effectiveSchoolId } } : {}),
+          },
           select: { parentId: true },
         });
         parents = guardians.map((g) => ({ id: g.parentId }));
@@ -44,19 +51,28 @@ export function startNotificationWorker() {
         notification.createdBy.teacher
       ) {
         const enrollments = await prisma.enrollment.findMany({
-          where: { class: { teacherId: notification.createdBy.teacher.id } },
+          where: {
+            ...(effectiveSchoolId ? { schoolId: effectiveSchoolId } : {}),
+            class: { teacherId: notification.createdBy.teacher.id },
+          },
           select: { studentId: true },
         });
         const studentIds = Array.from(new Set(enrollments.map((e) => e.studentId)));
         if (studentIds.length > 0) {
           const guardians = await prisma.guardian.findMany({
-            where: { studentId: { in: studentIds } },
+            where: {
+              studentId: { in: studentIds },
+              ...(effectiveSchoolId ? { parent: { schoolId: effectiveSchoolId } } : {}),
+            },
             select: { parentId: true },
           });
           parents = guardians.map((g) => ({ id: g.parentId }));
         }
-      } else if (sendToParents) {
-        parents = await prisma.parent.findMany({ select: { id: true } });
+      } else if (sendToParents && (effectiveSchoolId || canFanOutGlobally)) {
+        parents = await prisma.parent.findMany({
+          where: effectiveSchoolId ? { schoolId: effectiveSchoolId } : {},
+          select: { id: true },
+        });
       }
 
       if (parents.length > 0) {
@@ -74,13 +90,24 @@ export function startNotificationWorker() {
       const teacherEmails = sendToTeachers
         ? notification.targetUserId
           ? await prisma.user.findMany({
-              where: { id: notification.targetUserId, role: "TEACHER", isActive: true },
+              where: {
+                id: notification.targetUserId,
+                role: "TEACHER",
+                isActive: true,
+                ...(effectiveSchoolId ? { schoolId: effectiveSchoolId } : {}),
+              },
               select: { email: true },
             })
-          : await prisma.user.findMany({
-              where: { role: "TEACHER", isActive: true },
-              select: { email: true },
-            })
+          : effectiveSchoolId || canFanOutGlobally
+            ? await prisma.user.findMany({
+                where: {
+                  role: "TEACHER",
+                  isActive: true,
+                  ...(effectiveSchoolId ? { schoolId: effectiveSchoolId } : {}),
+                },
+                select: { email: true },
+              })
+            : []
         : [];
 
       await prisma.notification.update({

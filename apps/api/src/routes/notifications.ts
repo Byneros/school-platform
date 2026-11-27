@@ -2,6 +2,7 @@ import { Router } from "express";
 import prisma from "../utils/prisma.js";
 import { enqueueNotification } from "../services/notificationQueue.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
+import { schoolScope } from "../utils/schoolDb.js";
 import { validate } from "../utils/validate.js";
 import {
   createAdminNotificationSchema,
@@ -15,11 +16,13 @@ import {
   extractNotificationLegalReference,
   stripNotificationMeta,
 } from "../utils/notificationMeta.js";
-import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
-async function ensureParentRecipientsForNotification(notificationId: string, schoolId?: string) {
+async function ensureParentRecipientsForNotification(
+  notificationId: string,
+  schoolId: string | null
+) {
   const parents = await prisma.parent.findMany({
     where: schoolId ? { schoolId } : {},
     select: { id: true },
@@ -44,17 +47,18 @@ router.post(
   async (req, res) => {
     const auth = (req as any).auth;
     const { body } = (req as any).validated;
-    const teacher = await prisma.teacher.findFirst({
-      where: { userId: auth.userId, ...schoolScope(req) },
-    });
-    if (!teacher) return res.status(403).json({ error: "Forbidden" });
-
+    let teacher: { id: string; schoolId: string | null } | null = null;
     if (body.studentId) {
+      teacher = await prisma.teacher.findFirst({
+        where: { userId: auth.userId, ...schoolScope(req) },
+        select: { id: true, schoolId: true },
+      });
+      if (!teacher) return res.status(403).json({ error: "Forbidden" });
       const enrollment = await prisma.enrollment.findFirst({
         where: {
           studentId: body.studentId,
-          schoolId: teacher.schoolId,
-          class: { teacherId: teacher.id, schoolId: teacher.schoolId },
+          ...schoolScope(req),
+          class: { teacherId: teacher.id },
         },
       });
       if (!enrollment) return res.status(403).json({ error: "Student not assigned to teacher" });
@@ -64,9 +68,9 @@ router.post(
         title: body.title,
         body: composeNotificationBodyWithMeta(body.body, "PARENTS", body.legalReference),
         studentId: body.studentId,
-        schoolId: teacher.schoolId,
         status: "PENDING",
         createdById: auth.userId,
+        schoolId: teacher?.schoolId ?? auth.schoolId ?? null,
       },
     });
     res.json({
@@ -100,24 +104,28 @@ router.post(
         .json({ message: "targetUserId solo aplica para audiencia de docentes" });
     }
 
+    let studentSchoolId: string | null = null;
     if (studentId) {
       const student = await prisma.student.findFirst({
         where: { id: studentId, ...schoolScope(req) },
-        select: { id: true },
+        select: { id: true, schoolId: true },
       });
-      if (!student) {
-        return res.status(404).json({ message: "Estudiante no encontrado" });
-      }
+      if (!student) return res.status(404).json({ message: "Estudiante no encontrado" });
+      studentSchoolId = student.schoolId;
     }
+    let targetSchoolId: string | null = null;
     if (targetUserId) {
       const target = await prisma.user.findFirst({
-        where: { id: targetUserId, role: "TEACHER", ...schoolScope(req) },
-        select: { id: true, role: true },
+        where: { id: targetUserId, ...schoolScope(req) },
+        select: { id: true, role: true, schoolId: true },
       });
       if (!target || target.role !== "TEACHER") {
         return res.status(400).json({ message: "Docente no valido para notificacion individual" });
       }
+      targetSchoolId = target.schoolId;
     }
+
+    const notificationSchoolId = auth.schoolId ?? studentSchoolId ?? targetSchoolId ?? null;
 
     const notification = await prisma.notification.create({
       data: {
@@ -130,13 +138,14 @@ router.post(
         schoolId: req.schoolId ?? null,
         ...(studentId ? { studentId } : {}),
         ...(targetUserId ? { targetUserId } : {}),
+        ...(notificationSchoolId ? { schoolId: notificationSchoolId } : {}),
       },
     });
     let parentRecipients = 0;
     if (body.audience === "PARENTS" || body.audience === "BOTH") {
       parentRecipients = await ensureParentRecipientsForNotification(
         notification.id,
-        req.schoolId ?? undefined
+        notificationSchoolId
       );
     }
     const queueResult = await enqueueNotification(notification.id);
@@ -242,7 +251,10 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const pageSize = Number(req.query.pageSize || 10);
   const status = String(req.query.status || "").trim();
 
-  const where = { ...schoolScope(req), ...(status ? { status: status as any } : {}) };
+  const where = {
+    ...schoolScope(req),
+    ...(status ? { status: status as any } : {}),
+  };
   const [data, total] = await Promise.all([
     prisma.notification.findMany({
       where,

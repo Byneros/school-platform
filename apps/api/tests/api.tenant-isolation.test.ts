@@ -6,7 +6,8 @@ import writeXlsxFile from "write-excel-file/node";
 import type { SheetData } from "write-excel-file/node";
 import { withServer } from "./helpers/testServer.js";
 import { authToken } from "./helpers/auth.js";
-import { apiDelete, apiGet, apiPatch, apiPost } from "./helpers/request.js";
+import { apiDelete, apiGet, apiPatch, apiPost, apiPut } from "./helpers/request.js";
+import { deletePromotionSettings } from "../src/utils/academicClosureSettings.js";
 
 after(async () => {
   await prisma.$disconnect();
@@ -477,11 +478,7 @@ test("financial and parent routes cannot access another school's records", async
       assert.equal(closurePreviewBody.total, 0);
       assert.equal(closurePreviewBody.data.length, 0);
 
-      const suggestionsResponse = await apiGet(
-        baseUrl,
-        adminToken,
-        "/api/suggestions?type=global"
-      );
+      const suggestionsResponse = await apiGet(baseUrl, adminToken, "/api/suggestions?type=global");
       assert.equal(suggestionsResponse.status, 200);
       const suggestions = (await suggestionsResponse.json()) as Array<{ value?: string }>;
       assert.equal(
@@ -496,7 +493,10 @@ test("financial and parent routes cannot access another school's records", async
       const notificationsBody = (await notificationsResponse.json()) as {
         data: Array<{ id: string }>;
       };
-      assert.equal(notificationsBody.data.some((item) => item.id === notification.id), false);
+      assert.equal(
+        notificationsBody.data.some((item) => item.id === notification.id),
+        false
+      );
 
       const observationsResponse = await apiGet(baseUrl, adminToken, "/api/student-observations");
       assert.equal(observationsResponse.status, 200);
@@ -505,7 +505,10 @@ test("financial and parent routes cannot access another school's records", async
         total: number;
       };
       assert.equal(observationsBody.total, 0);
-      assert.equal(observationsBody.data.some((item) => item.id === observation.id), false);
+      assert.equal(
+        observationsBody.data.some((item) => item.id === observation.id),
+        false
+      );
 
       const allowedStudentsResponse = await apiGet(
         baseUrl,
@@ -644,7 +647,465 @@ test("financial and parent routes cannot access another school's records", async
     await prisma.student.deleteMany({ where: { id: student.id } });
     await prisma.parent.deleteMany({ where: { id: parent.id } });
     await prisma.teacher.deleteMany({ where: { id: teacher.id } });
-    await prisma.user.deleteMany({ where: { id: { in: [admin.id, parentUser.id, teacherUser.id] } } });
+    await prisma.user.deleteMany({
+      where: { id: { in: [admin.id, parentUser.id, teacherUser.id] } },
+    });
     await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
+  }
+});
+
+test("invoices and payments are scoped to the administrator's school", async () => {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const schoolA = await prisma.school.create({
+    data: { code: `BILL-A-${suffix}`, name: "Billing A" },
+  });
+  const schoolB = await prisma.school.create({
+    data: { code: `BILL-B-${suffix}`, name: "Billing B" },
+  });
+  const admin = await prisma.user.create({
+    data: {
+      email: `billing-admin-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Billing Admin",
+      role: "ADMIN",
+      schoolId: schoolA.id,
+    },
+  });
+  const studentA = await prisma.student.create({
+    data: { fullName: "Billing Student A", gradeLevel: "PRIMERO", schoolId: schoolA.id },
+  });
+  const studentB = await prisma.student.create({
+    data: { fullName: "Billing Student B", gradeLevel: "PRIMERO", schoolId: schoolB.id },
+  });
+  const invoiceA = await prisma.invoice.create({
+    data: {
+      studentId: studentA.id,
+      amount: 100,
+      dueDate: new Date("2026-12-01T00:00:00.000Z"),
+      status: "PENDING",
+    },
+  });
+  const invoiceB = await prisma.invoice.create({
+    data: {
+      studentId: studentB.id,
+      amount: 200,
+      dueDate: new Date("2026-12-01T00:00:00.000Z"),
+      status: "PENDING",
+    },
+  });
+  const paymentA = await prisma.payment.create({
+    data: {
+      invoiceId: invoiceA.id,
+      amount: 25,
+      paidAt: new Date("2026-11-01T00:00:00.000Z"),
+      method: "CASH",
+    },
+  });
+  const paymentB = await prisma.payment.create({
+    data: {
+      invoiceId: invoiceB.id,
+      amount: 50,
+      paidAt: new Date("2026-11-01T00:00:00.000Z"),
+      method: "CASH",
+    },
+  });
+  const invoiceIds = [invoiceA.id, invoiceB.id];
+
+  try {
+    await withServer(async (baseUrl) => {
+      const token = authToken("ADMIN", admin.id, schoolA.id);
+
+      const invoicesResponse = await apiGet(baseUrl, token, "/api/invoices");
+      assert.equal(invoicesResponse.status, 200);
+      const invoicesBody = (await invoicesResponse.json()) as { data: Array<{ id: string }> };
+      assert.ok(invoicesBody.data.some((invoice) => invoice.id === invoiceA.id));
+      assert.equal(
+        invoicesBody.data.some((invoice) => invoice.id === invoiceB.id),
+        false
+      );
+
+      const paymentsResponse = await apiGet(baseUrl, token, "/api/payments");
+      assert.equal(paymentsResponse.status, 200);
+      const paymentsBody = (await paymentsResponse.json()) as { data: Array<{ id: string }> };
+      assert.ok(paymentsBody.data.some((payment) => payment.id === paymentA.id));
+      assert.equal(
+        paymentsBody.data.some((payment) => payment.id === paymentB.id),
+        false
+      );
+
+      const createForOther = await apiPost(baseUrl, token, "/api/invoices", {
+        studentId: studentB.id,
+        amount: 50,
+        dueDate: "2026-12-15T00:00:00.000Z",
+      });
+      assert.equal(createForOther.status, 404);
+
+      const paymentForOther = await apiPost(baseUrl, token, "/api/payments", {
+        invoiceId: invoiceB.id,
+        amount: 10,
+        paidAt: "2026-11-20T00:00:00.000Z",
+        method: "CASH",
+      });
+      assert.equal(paymentForOther.status, 404);
+
+      const patchOther = await apiPatch(baseUrl, token, `/api/invoices/${invoiceB.id}`, {
+        status: "PAID",
+      });
+      assert.equal(patchOther.status, 404);
+
+      const createOwn = await apiPost(baseUrl, token, "/api/invoices", {
+        studentId: studentA.id,
+        amount: 75,
+        dueDate: "2026-12-20T00:00:00.000Z",
+      });
+      assert.equal(createOwn.status, 200);
+      const ownInvoice = (await createOwn.json()) as { id: string };
+      invoiceIds.push(ownInvoice.id);
+
+      const paymentForOwn = await apiPost(baseUrl, token, "/api/payments", {
+        invoiceId: ownInvoice.id,
+        amount: 75,
+        paidAt: "2026-11-21T00:00:00.000Z",
+        method: "CASH",
+      });
+      assert.equal(paymentForOwn.status, 200);
+    });
+
+    assert.equal(
+      (await prisma.invoice.findUnique({ where: { id: invoiceB.id } }))?.status,
+      "PENDING"
+    );
+    assert.equal(await prisma.payment.count({ where: { invoiceId: invoiceB.id } }), 1);
+  } finally {
+    await prisma.payment.deleteMany({ where: { invoiceId: { in: invoiceIds } } });
+    await prisma.invoice.deleteMany({ where: { id: { in: invoiceIds } } });
+    await prisma.student.deleteMany({ where: { id: { in: [studentA.id, studentB.id] } } });
+    await prisma.user.deleteMany({ where: { id: admin.id } });
+    await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
+  }
+});
+
+test("notification recipients and admin actions are scoped to the school", async () => {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const schoolA = await prisma.school.create({
+    data: { code: `NOTIF-A-${suffix}`, name: "Notification A" },
+  });
+  const schoolB = await prisma.school.create({
+    data: { code: `NOTIF-B-${suffix}`, name: "Notification B" },
+  });
+  const adminA = await prisma.user.create({
+    data: {
+      email: `notif-admin-a-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Notification Admin A",
+      role: "ADMIN",
+      schoolId: schoolA.id,
+    },
+  });
+  const adminB = await prisma.user.create({
+    data: {
+      email: `notif-admin-b-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Notification Admin B",
+      role: "ADMIN",
+      schoolId: schoolB.id,
+    },
+  });
+  const parentUserA = await prisma.user.create({
+    data: {
+      email: `notif-parent-a-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Parent A",
+      role: "PARENT",
+      schoolId: schoolA.id,
+    },
+  });
+  const parentUserB = await prisma.user.create({
+    data: {
+      email: `notif-parent-b-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Parent B",
+      role: "PARENT",
+      schoolId: schoolB.id,
+    },
+  });
+  const parentA = await prisma.parent.create({
+    data: { userId: parentUserA.id, schoolId: schoolA.id },
+  });
+  const parentB = await prisma.parent.create({
+    data: { userId: parentUserB.id, schoolId: schoolB.id },
+  });
+  const notificationB = await prisma.notification.create({
+    data: {
+      title: "Other school notification",
+      body: "Body",
+      status: "PENDING",
+      createdById: adminB.id,
+      schoolId: schoolB.id,
+    },
+  });
+  let createdNotificationId = "";
+
+  try {
+    await withServer(async (baseUrl) => {
+      const token = authToken("ADMIN", adminA.id, schoolA.id);
+
+      const createResponse = await apiPost(baseUrl, token, "/api/notifications/admin", {
+        title: "Aviso interno",
+        body: "Contenido",
+        audience: "PARENTS",
+      });
+      assert.equal(createResponse.status, 200);
+      const created = (await createResponse.json()) as {
+        id: string;
+        schoolId: string | null;
+        parentRecipients: number;
+      };
+      createdNotificationId = created.id;
+      assert.equal(created.schoolId, schoolA.id);
+      assert.equal(created.parentRecipients, 1);
+
+      const recipients = await prisma.notificationRecipient.findMany({
+        where: { notificationId: created.id },
+        select: { parentId: true },
+      });
+      assert.deepEqual(
+        recipients.map((recipient) => recipient.parentId),
+        [parentA.id]
+      );
+
+      const listResponse = await apiGet(baseUrl, token, "/api/notifications");
+      assert.equal(listResponse.status, 200);
+      const listBody = (await listResponse.json()) as { data: Array<{ id: string }> };
+      assert.ok(listBody.data.some((notification) => notification.id === created.id));
+      assert.equal(
+        listBody.data.some((notification) => notification.id === notificationB.id),
+        false
+      );
+
+      const approveOther = await apiPost(
+        baseUrl,
+        token,
+        `/api/notifications/${notificationB.id}/approve`,
+        {}
+      );
+      assert.equal(approveOther.status, 404);
+
+      const patchOther = await apiPatch(baseUrl, token, `/api/notifications/${notificationB.id}`, {
+        title: "Changed",
+      });
+      assert.equal(patchOther.status, 404);
+    });
+
+    assert.equal(
+      (await prisma.notification.findUnique({ where: { id: notificationB.id } }))?.status,
+      "PENDING"
+    );
+  } finally {
+    const notificationIds = [
+      notificationB.id,
+      ...(createdNotificationId ? [createdNotificationId] : []),
+    ];
+    await prisma.notificationRecipient.deleteMany({
+      where: { notificationId: { in: notificationIds } },
+    });
+    await prisma.notification.deleteMany({ where: { id: { in: notificationIds } } });
+    await prisma.parent.deleteMany({ where: { id: { in: [parentA.id, parentB.id] } } });
+    await prisma.user.deleteMany({
+      where: { id: { in: [adminA.id, adminB.id, parentUserA.id, parentUserB.id] } },
+    });
+    await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
+  }
+});
+
+test("academic closure settings and results are school scoped", async () => {
+  const suffix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const year = 2030;
+  const schoolA = await prisma.school.create({
+    data: { code: `CLOSURE-A-${suffix}`, name: "Closure A" },
+  });
+  const schoolB = await prisma.school.create({
+    data: { code: `CLOSURE-B-${suffix}`, name: "Closure B" },
+  });
+  const adminA = await prisma.user.create({
+    data: {
+      email: `closure-admin-a-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Closure Admin A",
+      role: "ADMIN",
+      schoolId: schoolA.id,
+    },
+  });
+  const adminB = await prisma.user.create({
+    data: {
+      email: `closure-admin-b-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Closure Admin B",
+      role: "ADMIN",
+      schoolId: schoolB.id,
+    },
+  });
+  const teacherUserA = await prisma.user.create({
+    data: {
+      email: `closure-teacher-a-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Closure Teacher A",
+      role: "TEACHER",
+      schoolId: schoolA.id,
+    },
+  });
+  const teacherUserB = await prisma.user.create({
+    data: {
+      email: `closure-teacher-b-${suffix}@example.test`,
+      passwordHash: "test",
+      fullName: "Closure Teacher B",
+      role: "TEACHER",
+      schoolId: schoolB.id,
+    },
+  });
+  const teacherA = await prisma.teacher.create({
+    data: { userId: teacherUserA.id, schoolId: schoolA.id },
+  });
+  const teacherB = await prisma.teacher.create({
+    data: { userId: teacherUserB.id, schoolId: schoolB.id },
+  });
+  const studentA = await prisma.student.create({
+    data: { fullName: "Closure Student A", gradeLevel: "PRIMERO", schoolId: schoolA.id },
+  });
+  const studentB = await prisma.student.create({
+    data: { fullName: "Closure Student B", gradeLevel: "PRIMERO", schoolId: schoolB.id },
+  });
+  const classA = await prisma.class.create({
+    data: {
+      teacherId: teacherA.id,
+      gradeLevel: "PRIMERO",
+      studentGroup: "1",
+      academicYear: year,
+      schoolId: schoolA.id,
+    },
+  });
+  const classB = await prisma.class.create({
+    data: {
+      teacherId: teacherB.id,
+      gradeLevel: "PRIMERO",
+      studentGroup: "1",
+      academicYear: year,
+      schoolId: schoolB.id,
+    },
+  });
+  const enrollmentA = await prisma.enrollment.create({
+    data: {
+      studentId: studentA.id,
+      classId: classA.id,
+      year,
+      status: "ACTIVE",
+      studentGradeLevel: "PRIMERO",
+      guardianFullName: "Acudiente A",
+      guardianDocNumber: `DOC-A-${suffix}`,
+      guardianRelation: "Acudiente",
+      contactPhone: "0000000000",
+      schoolId: schoolA.id,
+    },
+  });
+  const enrollmentB = await prisma.enrollment.create({
+    data: {
+      studentId: studentB.id,
+      classId: classB.id,
+      year,
+      status: "ACTIVE",
+      studentGradeLevel: "PRIMERO",
+      guardianFullName: "Acudiente B",
+      guardianDocNumber: `DOC-B-${suffix}`,
+      guardianRelation: "Acudiente",
+      contactPhone: "0000000000",
+      schoolId: schoolB.id,
+    },
+  });
+  await prisma.grade.create({
+    data: {
+      enrollmentId: enrollmentA.id,
+      period: "1",
+      name: "Matematicas",
+      score: 90,
+      maxScore: 100,
+    },
+  });
+  await prisma.grade.create({
+    data: {
+      enrollmentId: enrollmentB.id,
+      period: "1",
+      name: "Matematicas",
+      score: 90,
+      maxScore: 100,
+    },
+  });
+
+  try {
+    await withServer(async (baseUrl) => {
+      const tokenA = authToken("ADMIN", adminA.id, schoolA.id);
+      const tokenB = authToken("ADMIN", adminB.id, schoolB.id);
+
+      const settingsA = await apiPut(baseUrl, tokenA, "/api/academic-closure/settings", {
+        minAverage: 81,
+        maxFailedSubjects: 1,
+      });
+      assert.equal(settingsA.status, 200);
+
+      const settingsB = await apiPut(baseUrl, tokenB, "/api/academic-closure/settings", {
+        minAverage: 70,
+        maxFailedSubjects: 3,
+      });
+      assert.equal(settingsB.status, 200);
+
+      const readA = (await (
+        await apiGet(baseUrl, tokenA, "/api/academic-closure/settings")
+      ).json()) as { minAverage: number; maxFailedSubjects: number };
+      const readB = (await (
+        await apiGet(baseUrl, tokenB, "/api/academic-closure/settings")
+      ).json()) as { minAverage: number; maxFailedSubjects: number };
+      assert.deepEqual(readA, { minAverage: 81, maxFailedSubjects: 1 });
+      assert.deepEqual(readB, { minAverage: 70, maxFailedSubjects: 3 });
+
+      const runA = await apiPost(baseUrl, tokenA, "/api/academic-closure/run", { year });
+      assert.equal(runA.status, 200);
+      const runBody = (await runA.json()) as { processed: number };
+      assert.equal(runBody.processed, 1);
+
+      const listA = (await (
+        await apiGet(baseUrl, tokenA, `/api/academic-closure?year=${year}`)
+      ).json()) as { data: Array<{ enrollmentId: string }> };
+      assert.ok(listA.data.some((row) => row.enrollmentId === enrollmentA.id));
+
+      const listB = (await (
+        await apiGet(baseUrl, tokenB, `/api/academic-closure?year=${year}`)
+      ).json()) as { data: Array<{ enrollmentId: string }> };
+      assert.equal(
+        listB.data.some((row) => row.enrollmentId === enrollmentA.id),
+        false
+      );
+      assert.equal(
+        listB.data.some((row) => row.enrollmentId === enrollmentB.id),
+        false
+      );
+    });
+  } finally {
+    await prisma.academicClosureResult.deleteMany({
+      where: { enrollmentId: { in: [enrollmentA.id, enrollmentB.id] } },
+    });
+    await prisma.grade.deleteMany({
+      where: { enrollmentId: { in: [enrollmentA.id, enrollmentB.id] } },
+    });
+    await prisma.enrollment.deleteMany({
+      where: { id: { in: [enrollmentA.id, enrollmentB.id] } },
+    });
+    await prisma.class.deleteMany({ where: { id: { in: [classA.id, classB.id] } } });
+    await prisma.student.deleteMany({ where: { id: { in: [studentA.id, studentB.id] } } });
+    await prisma.teacher.deleteMany({ where: { id: { in: [teacherA.id, teacherB.id] } } });
+    await prisma.user.deleteMany({
+      where: { id: { in: [adminA.id, adminB.id, teacherUserA.id, teacherUserB.id] } },
+    });
+    await prisma.school.deleteMany({ where: { id: { in: [schoolA.id, schoolB.id] } } });
+    await deletePromotionSettings(schoolA.id);
+    await deletePromotionSettings(schoolB.id);
   }
 });

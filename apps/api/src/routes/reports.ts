@@ -2056,7 +2056,7 @@ router.post(
     });
     const studentInfo = await prisma.student.findFirst({
       where: { id: studentId, ...schoolScope(req) },
-      select: { fullName: true, gradeLevel: true, studentGroup: true },
+      select: { fullName: true, gradeLevel: true, studentGroup: true, schoolId: true },
     });
 
     await prisma.notification.create({
@@ -2077,7 +2077,7 @@ router.post(
         ),
         status: "PENDING",
         createdById: auth.userId,
-        schoolId: req.schoolId,
+        schoolId: req.schoolId ?? studentInfo?.schoolId ?? null,
       },
     });
 
@@ -2863,14 +2863,16 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       const email = normalizeEmail(row.userEmail);
       if (email && !userRoles.has(email)) {
         relationChecks.push(
-          prisma.user.findFirst({
-            where: { email, schoolId: importSchoolId },
-            select: { role: true },
-          }).then((user) => {
-            if (!user) addError("DOCENTES", index + 2, `No existe el usuario ${email}.`);
-            else if (user.role !== "TEACHER")
-              addError("DOCENTES", index + 2, `${email} no tiene rol TEACHER.`);
-          })
+          prisma.user
+            .findFirst({
+              where: { email, schoolId: importSchoolId },
+              select: { role: true },
+            })
+            .then((user) => {
+              if (!user) addError("DOCENTES", index + 2, `No existe el usuario ${email}.`);
+              else if (user.role !== "TEACHER")
+                addError("DOCENTES", index + 2, `${email} no tiene rol TEACHER.`);
+            })
         );
       }
     }
@@ -2878,14 +2880,16 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
       const email = normalizeEmail(row.teacherEmail);
       if (email && !userRoles.has(email)) {
         relationChecks.push(
-          prisma.user.findFirst({
-            where: { email, schoolId: importSchoolId },
-            select: { role: true },
-          }).then((user) => {
-            if (!user) addError("CLASES", index + 2, `No existe el docente ${email}.`);
-            else if (user.role !== "TEACHER")
-              addError("CLASES", index + 2, `${email} no tiene rol TEACHER.`);
-          })
+          prisma.user
+            .findFirst({
+              where: { email, schoolId: importSchoolId },
+              select: { role: true },
+            })
+            .then((user) => {
+              if (!user) addError("CLASES", index + 2, `No existe el docente ${email}.`);
+              else if (user.role !== "TEACHER")
+                addError("CLASES", index + 2, `${email} no tiene rol TEACHER.`);
+            })
         );
       }
     }
@@ -3066,12 +3070,12 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
   const resolveStudent = async (row: Record<string, any>, classEntity: any, rowNumber: number) => {
     const internalId = normalizeText(row.studentId);
 
-    const documentNumber = normalizeText(row.studentDocNumber || row.documentNumber || row.studentId);
+    const documentNumber = normalizeText(
+      row.studentDocNumber || row.documentNumber || row.studentId
+    );
     const documentType = normalizeText(row.studentDocType || row.documentType);
     const documentCacheKey =
-      documentType && documentNumber
-        ? JSON.stringify([documentType, documentNumber])
-        : null;
+      documentType && documentNumber ? JSON.stringify([documentType, documentNumber]) : null;
     if (documentCacheKey && studentCacheByDocument.has(documentCacheKey)) {
       return studentCacheByDocument.get(documentCacheKey);
     }
@@ -3149,7 +3153,10 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
         classEntity ? "MATRICULAS" : "ESTUDIANTES",
         rowNumber,
         "Debe indicar juntos el tipo y el numero de documento del estudiante.",
-        { field: documentType ? "studentDocNumber" : "studentDocType", value: documentNumber || documentType }
+        {
+          field: documentType ? "studentDocNumber" : "studentDocType",
+          value: documentNumber || documentType,
+        }
       );
       return null;
     }
@@ -3556,10 +3563,15 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
         if (modeIsImport) {
           const existing = await db.user.findUnique({ where: { email } });
           if (existing && existing.schoolId !== importSchoolId) {
-            addError("USUARIOS", i + 2, "El correo ya esta asociado a un usuario de otro colegio.", {
-              field: "email",
-              value: email,
-            });
+            addError(
+              "USUARIOS",
+              i + 2,
+              "El correo ya esta asociado a un usuario de otro colegio.",
+              {
+                field: "email",
+                value: email,
+              }
+            );
             result.skipped += 1;
             continue;
           }
@@ -4018,10 +4030,15 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
           }
           let user = await db.user.findUnique({ where: { email: parentEmail } });
           if (user && user.schoolId !== importSchoolId) {
-            addError("ACUDIENTES", i + 2, "El correo ya esta asociado a un usuario de otro colegio.", {
-              field: "parentEmail",
-              value: parentEmail,
-            });
+            addError(
+              "ACUDIENTES",
+              i + 2,
+              "El correo ya esta asociado a un usuario de otro colegio.",
+              {
+                field: "parentEmail",
+                value: parentEmail,
+              }
+            );
             result.skipped += 1;
             continue;
           }
@@ -4280,12 +4297,19 @@ router.post("/import-template/import", requireAuth, requireRole(["ADMIN"]), asyn
   const status =
     result.errors.length > 0 ? "FAILED" : result.warnings.length > 0 ? "WARNING" : "OK";
   const knownFields = Array.from(
-    new Set(Object.values(expectedSheets).flatMap((config) => [...config.required, ...(config.optional || [])]))
+    new Set(
+      Object.values(expectedSheets).flatMap((config) => [
+        ...config.required,
+        ...(config.optional || []),
+      ])
+    )
   ).sort((a, b) => b.length - a.length);
   result.errors = result.errors.map((issue) => {
     const field =
       issue.field ||
-      knownFields.find((candidate) => issue.message.toLowerCase().includes(candidate.toLowerCase())) ||
+      knownFields.find((candidate) =>
+        issue.message.toLowerCase().includes(candidate.toLowerCase())
+      ) ||
       "general";
     const row = issue.row > 1 ? sheetRows(issue.sheet).rows[issue.row - 2] : undefined;
     const rawValue = issue.value ?? (row?.[field] === undefined ? "" : String(row[field] ?? ""));

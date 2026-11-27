@@ -390,8 +390,8 @@ async function triggerCoexistenceNotification(params: {
           approvedById: params.createdById,
           approvedAt: new Date(),
           studentId: params.student.id,
+          schoolId: params.student.schoolId ?? null,
           targetUserId: params.createdById,
-          schoolId: params.student.schoolId,
         },
       })
     );
@@ -486,6 +486,7 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
     (await prisma.notification.count({
       where: {
         studentId: params.student.id,
+        schoolId: params.student.schoolId ?? null,
         title: "Activacion de debido proceso disciplinario",
         createdAt: { gte: yearStart, lte: yearEnd },
         AND: [{ body: { contains: reason } }, { body: { contains: `[[audience:${audience}]]` } }],
@@ -537,8 +538,8 @@ async function notifyDisciplinaryProcessIfNeeded(params: {
           approvedById: params.createdById,
           approvedAt: new Date(),
           studentId: params.student.id,
+          schoolId: params.student.schoolId ?? null,
           targetUserId: params.createdById,
-          schoolId: params.student.schoolId,
         },
       });
       notifications.push(teacherNotification);
@@ -894,7 +895,13 @@ router.post(
       },
       include: {
         student: {
-          select: { id: true, fullName: true, schoolId: true, gradeLevel: true, studentGroup: true },
+          select: {
+            id: true,
+            fullName: true,
+            gradeLevel: true,
+            studentGroup: true,
+            schoolId: true,
+          },
         },
         createdBy: { select: { id: true, fullName: true, role: true } },
       },

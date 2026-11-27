@@ -1,9 +1,10 @@
 ﻿import { Router } from "express";
+import type { Prisma } from "@prisma/client";
 import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
+import { schoolScope } from "../utils/schoolDb.js";
 import { validate } from "../utils/validate.js";
 import { createPaymentSchema } from "../schemas/payments.js";
-import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -13,7 +14,7 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (_req, res) => {
   const search = String(_req.query.search || "").trim();
   const status = String(_req.query.status || "").trim();
 
-  const finalWhere = {
+  const finalWhere: Prisma.PaymentWhereInput = {
     invoice: {
       is: {
         student: { is: schoolScope(_req) },
@@ -56,14 +57,10 @@ router.post(
   async (req, res) => {
     const { body } = (req as any).validated;
     const invoice = await prisma.invoice.findFirst({
-      where: {
-        id: body.invoiceId,
-        student: { is: schoolScope(req) },
-      },
+      where: { id: body.invoiceId, student: { is: schoolScope(req) } },
       select: { id: true },
     });
     if (!invoice) return res.status(404).json({ message: "Factura no encontrada" });
-
     const payment = await prisma.payment.create({
       data: {
         invoiceId: body.invoiceId,

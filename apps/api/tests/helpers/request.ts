@@ -18,6 +18,17 @@ export async function apiPost(baseUrl: string, token: string, path: string, body
   });
 }
 
+export async function apiPut(baseUrl: string, token: string, path: string, body: unknown) {
+  return fetch(`${baseUrl}${path}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+}
+
 export async function apiPatch(baseUrl: string, token: string, path: string, body: unknown) {
   return fetch(`${baseUrl}${path}`, {
     method: "PATCH",

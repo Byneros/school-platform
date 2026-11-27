@@ -2,9 +2,9 @@ import { Router } from "express";
 import type { Prisma } from "@prisma/client";
 import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
+import { schoolScope } from "../utils/schoolDb.js";
 import { validate } from "../utils/validate.js";
 import { createInvoiceSchema, updateInvoiceSchema } from "../schemas/invoices.js";
-import { schoolScope } from "../utils/schoolDb.js";
 
 const router = Router();
 
@@ -72,9 +72,8 @@ router.patch(
       select: { id: true },
     });
     if (!current) return res.status(404).json({ message: "Factura no encontrada" });
-
     const invoice = await prisma.invoice.update({
-      where: { id: params.id },
+      where: { id: current.id },
       data: {
         ...(body.amount !== undefined ? { amount: body.amount } : {}),
         ...(body.dueDate ? { dueDate: new Date(body.dueDate) } : {}),

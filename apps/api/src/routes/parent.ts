@@ -316,8 +316,8 @@ router.post("/association-request", requireAuth, requireRole(["PARENT"]), async 
       title: "Solicitud de asociacion de acudiente",
       body: composeNotificationBodyWithMeta(bodyLines.join("\n"), "ADMINS", null),
       status: "PENDING",
-      schoolId: parent.schoolId,
       createdById: auth.userId,
+      schoolId: parent.schoolId ?? auth.schoolId ?? null,
     },
   });
 

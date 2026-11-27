@@ -4,10 +4,19 @@ import { randomUUID } from "crypto";
 import prisma from "../utils/prisma.js";
 import { requireAuth, requireRole } from "../middlewares/auth.js";
 import { buildXlsxReportBuffer, sendTabularPdf } from "../utils/reportExport.js";
-import { getBrandingSettings, saveBrandingSettings } from "../utils/brandingSettings.js";
-import { schoolScope } from "../utils/schoolDb.js";
+import { getBrandingSettings } from "../utils/brandingSettings.js";
+import { getPromotionSettings, savePromotionSettings } from "../utils/academicClosureSettings.js";
 
 const router = Router();
+
+function requireClosureSchool(req: any, res: any): string | null {
+  const schoolId = String(req.schoolId || "").trim();
+  if (!schoolId) {
+    res.status(403).json({ message: "School context not found." });
+    return null;
+  }
+  return schoolId;
+}
 
 function toPercent(score: number, maxScore: number) {
   if (!maxScore || maxScore <= 0) return 0;
@@ -24,10 +33,10 @@ async function computeResultsForYear(
     minAverage: number;
     maxFailedSubjects: number;
   },
-  scope: { schoolId?: string }
+  schoolId: string
 ) {
   const enrollments = await prisma.enrollment.findMany({
-    where: { year, ...scope },
+    where: { year, schoolId },
     include: {
       class: { select: { gradeLevel: true } },
       student: { select: { fullName: true, studentGroup: true } },
@@ -86,20 +95,20 @@ async function computeResultsForYear(
   });
 }
 
-router.get("/settings", requireAuth, requireRole(["ADMIN"]), async (_req, res) => {
-  const branding = await getBrandingSettings();
-  const minAverage = Number(branding.promotionRules?.minAverage ?? 60);
-  const maxFailedSubjects = Number(branding.promotionRules?.maxFailedSubjects ?? 2);
-  res.json({ minAverage, maxFailedSubjects });
+router.get("/settings", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const settings = await getPromotionSettings(schoolId);
+  res.json(settings.promotionRules);
 });
 
 router.get("/settings/history", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const page = Number(req.query.page || 1);
   const pageSize = Number(req.query.pageSize || 20);
-  const branding = await getBrandingSettings();
-  const history = Array.isArray(branding.promotionRulesHistory)
-    ? branding.promotionRulesHistory
-    : [];
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const settings = await getPromotionSettings(schoolId);
+  const history = settings.promotionRulesHistory;
   const total = history.length;
   const start = Math.max(0, (page - 1) * pageSize);
   const data = history.slice(start, start + pageSize).map((item: any) => {
@@ -133,11 +142,10 @@ router.put("/settings", requireAuth, requireRole(["ADMIN"]), async (req, res) =>
       .status(400)
       .json({ message: "Las asignaturas reprobadas maximas deben ser un entero entre 0 y 20" });
   }
-  const current = await getBrandingSettings();
-  const currentRules = {
-    minAverage: Number(current.promotionRules?.minAverage ?? 60),
-    maxFailedSubjects: Number(current.promotionRules?.maxFailedSubjects ?? 2),
-  };
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const current = await getPromotionSettings(schoolId);
+  const currentRules = current.promotionRules;
   const user = await prisma.user.findUnique({
     where: { id: auth.userId },
     select: { fullName: true },
@@ -156,19 +164,17 @@ router.put("/settings", requireAuth, requireRole(["ADMIN"]), async (req, res) =>
           previous: currentRules,
           next: { minAverage, maxFailedSubjects },
         },
-        ...(Array.isArray(current.promotionRulesHistory) ? current.promotionRulesHistory : []),
+        ...current.promotionRulesHistory,
       ].slice(0, 200)
-    : Array.isArray(current.promotionRulesHistory)
-      ? current.promotionRulesHistory
-      : [];
+    : current.promotionRulesHistory;
 
-  const updated = await saveBrandingSettings({
+  const updated = await savePromotionSettings(schoolId, {
     promotionRules: {
       minAverage,
       maxFailedSubjects,
     },
     promotionRulesHistory: nextHistory,
-  } as any);
+  });
   res.json(updated.promotionRules);
 });
 
@@ -177,15 +183,14 @@ router.post("/settings/restore", requireAuth, requireRole(["ADMIN"]), async (req
   const versionId = String(req.body?.id || "").trim();
   if (!versionId) return res.status(400).json({ message: "Version invalida" });
 
-  const current = await getBrandingSettings();
-  const history = Array.isArray(current.promotionRulesHistory) ? current.promotionRulesHistory : [];
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const current = await getPromotionSettings(schoolId);
+  const history = current.promotionRulesHistory;
   const target = history.find((h) => h.id === versionId);
   if (!target) return res.status(404).json({ message: "Version no encontrada" });
 
-  const currentRules = {
-    minAverage: Number(current.promotionRules?.minAverage ?? 60),
-    maxFailedSubjects: Number(current.promotionRules?.maxFailedSubjects ?? 2),
-  };
+  const currentRules = current.promotionRules;
   const nextRules = {
     minAverage: Number(target.next?.minAverage ?? 60),
     maxFailedSubjects: Number(target.next?.maxFailedSubjects ?? 2),
@@ -209,10 +214,10 @@ router.post("/settings/restore", requireAuth, requireRole(["ADMIN"]), async (req
     ...history,
   ].slice(0, 200);
 
-  const updated = await saveBrandingSettings({
+  const updated = await savePromotionSettings(schoolId, {
     promotionRules: nextRules,
     promotionRulesHistory: restoredHistory,
-  } as any);
+  });
 
   res.json({
     ok: true,
@@ -226,11 +231,10 @@ router.get("/preview", requireAuth, requireRole(["ADMIN"]), async (req, res) => 
   if (!Number.isInteger(year) || year < 2000 || year > 2100) {
     return res.status(400).json({ message: "Ano invalido" });
   }
-  const branding = await getBrandingSettings();
-  const data = await computeResultsForYear(year, {
-    minAverage: Number(branding.promotionRules?.minAverage ?? 60),
-    maxFailedSubjects: Number(branding.promotionRules?.maxFailedSubjects ?? 2),
-  }, schoolScope(req));
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const settings = await getPromotionSettings(schoolId);
+  const data = await computeResultsForYear(year, settings.promotionRules, schoolId);
   res.json({ year, data, total: data.length });
 });
 
@@ -241,12 +245,11 @@ router.post("/run", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
     return res.status(400).json({ message: "Ano invalido" });
   }
 
-  const branding = await getBrandingSettings();
-  const rules = {
-    minAverage: Number(branding.promotionRules?.minAverage ?? 60),
-    maxFailedSubjects: Number(branding.promotionRules?.maxFailedSubjects ?? 2),
-  };
-  const computed = await computeResultsForYear(year, rules, schoolScope(req));
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
+  const settings = await getPromotionSettings(schoolId);
+  const rules = settings.promotionRules;
+  const computed = await computeResultsForYear(year, rules, schoolId);
   const result = await prisma.$transaction(async (tx) => {
     for (const row of computed) {
       await tx.academicClosureResult.upsert({
@@ -287,11 +290,13 @@ router.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const group = String(req.query.group || "").trim();
   const search = String(req.query.search || "").trim();
 
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
   const where: Prisma.AcademicClosureResultWhereInput = {
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
-      ...schoolScope(req),
+      schoolId,
       ...(search
         ? {
             OR: [
@@ -327,11 +332,13 @@ router.get("/export/excel", requireAuth, requireRole(["ADMIN"]), async (req, res
   const gradeLevel = String(req.query.gradeLevel || "").trim();
   const group = String(req.query.group || "").trim();
   const search = String(req.query.search || "").trim();
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
   const where: Prisma.AcademicClosureResultWhereInput = {
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
-      ...schoolScope(req),
+      schoolId,
       ...(search
         ? {
             OR: [
@@ -393,11 +400,13 @@ router.get("/export/pdf", requireAuth, requireRole(["ADMIN"]), async (req, res) 
   const gradeLevel = String(req.query.gradeLevel || "").trim();
   const group = String(req.query.group || "").trim();
   const search = String(req.query.search || "").trim();
+  const schoolId = requireClosureSchool(req, res);
+  if (!schoolId) return;
   const where: Prisma.AcademicClosureResultWhereInput = {
     year,
     ...(status ? { status: status as any } : {}),
     enrollment: {
-      ...schoolScope(req),
+      schoolId,
       ...(search
         ? {
             OR: [

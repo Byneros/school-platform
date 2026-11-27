@@ -7,6 +7,9 @@ coverage
 # Logs
 *.log
 
+# Local runtime generated per-school settings
+apps/api/.runtime/academic-closure-settings.json
+
 # Local editor/project scratch
 .vscode/
 lint.txt

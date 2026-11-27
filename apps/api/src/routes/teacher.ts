@@ -1739,7 +1739,7 @@ router.post(
                 approvedById: auth.userId,
                 approvedAt: new Date(),
                 studentId: e.studentId,
-                schoolId: teacher.schoolId,
+                schoolId: teacher.schoolId ?? auth.schoolId ?? null,
               },
             })
           )
