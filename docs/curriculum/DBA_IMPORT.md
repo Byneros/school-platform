@@ -73,6 +73,16 @@ npm --workspace apps/api run dba:import -- --input .\ruta\al\archivo.json --appl
 
 El proceso se conecta a la base configurada en `DATABASE_URL`; confirma que es el entorno local/de pruebas adecuado antes de ejecutar `--apply`. No ejecutes este importador contra staging como parte de esta funcionalidad.
 
+## Plantilla de fuentes
+
+`docs/curriculum/dba-sources.template.json` reune las seis fuentes oficiales de la coleccion con los campos que deben completarse. La plantilla **no es importable** mientras conserves los marcadores `<...>`: falta calcular el SHA-256 del documento descargado, registrar la verificacion y transcribir los derechos. Para comprobar el estado sin escribir nada:
+
+```powershell
+npm --workspace apps/api run dba:import -- --input .\docs\curriculum\dba-sources.template.json
+```
+
+Un `rejected` mayor que cero indica campos pendientes; corrige el archivo y repite la simulacion antes de usar `--apply`. La plantilla no reemplaza la revision humana exigida arriba.
+
 ## Uso dentro del producto
 
 Los DBA oficiales se importan como referencias globales aprobadas e inmutables. Los DBA personalizados se guardan bajo una institucion y comienzan como borrador; el docente autor puede editar y enviar a revision desde Planeacion curricular y DBA. Un administrador institucional o un docente designado como revisor puede aprobar, devolver con comentario o archivar. El sistema conserva versiones y eventos de auditoria. Los docentes consultan referencias oficiales, registros institucionales aprobados y sus propios borradores; los revisores ven solicitudes pendientes de su institucion. La asignacion de revisor se administra en `/admin/curriculum/revisores` o mediante `/api/admin/curriculum/reviewers`.

@@ -1,0 +1,144 @@
+{
+  "_instructions": "PLANTILLA NO IMPORTABLE. Complete cada valor entre <> con datos verificados contra el documento oficial y borre este campo. Requiere: descargar el documento, calcular su SHA-256, verificar edicion, fecha, atribucion y condiciones de uso, y transcribir literalmente cada DBA con su localizador. Ver DBA_IMPORT.md.",
+  "formatVersion": 1,
+  "sources": [
+    {
+      "area": "CIENCIAS_NATURALES",
+      "title": "Derechos Basicos de Aprendizaje - Ciencias Naturales",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-ciencias-naturales",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "PRIMERO",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    },
+    {
+      "area": "CIENCIAS_SOCIALES",
+      "title": "Derechos Basicos de Aprendizaje - Ciencias Sociales",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-ciencias-sociales",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    },
+    {
+      "area": "LENGUAJE",
+      "title": "Derechos Basicos de Aprendizaje - Lenguaje",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-lenguaje",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Lenguaje",
+          "gradeLevel": "PRIMERO",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    },
+    {
+      "area": "MATEMATICAS",
+      "title": "Derechos Basicos de Aprendizaje - Matematicas",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-matematicas",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    },
+    {
+      "area": "INGLES",
+      "title": "Derechos Basicos de Aprendizaje - Ingles (primaria)",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-ingles-primaria",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    },
+    {
+      "area": "TRANSICION",
+      "title": "Derechos Basicos de Aprendizaje - Transicion",
+      "authority": "Ministerio de Educacion Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/recurso-coleccion/derechos-basicos-de-aprendizaje-dba-transicion",
+      "sourceDocumentSha256": "<SHA256_DEL_PDF_OFICIAL_DESCARGADO>",
+      "verifiedBy": "<NOMBRE_DE_QUIEN_VERIFICA>",
+      "edition": "<EDICION_O_VERSION_VERIFICADA>",
+      "publishedAt": "<AAAA-MM-DD>",
+      "verifiedAt": "<AAAA-MM-DD>",
+      "attribution": "<ATRIBUCION_REQUERIDA_POR_EL_DOCUMENTO>",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "<RESUMEN_DE_PERMISOS_Y_REVISION_DE_USO>",
+      "rights": [
+        {
+          "code": "<CODIGO_OFICIAL_DEL_DBA>",
+          "subject": "Transicion",
+          "gradeLevel": "TRANSICION",
+          "statement": "<TEXTO_TRANSCRITO_LITERALMENTE_DEL_DOCUMENTO>",
+          "sourceLocator": "<PAGINA_O_SECCION>"
+        }
+      ]
+    }
+  ]
+}
