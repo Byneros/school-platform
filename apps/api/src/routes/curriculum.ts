@@ -17,6 +17,7 @@ import prisma from "../utils/prisma.js";
 
 const teacherRouter = Router();
 const adminRouter = Router();
+const adminCatalogRouter = Router();
 
 function normalized(value: unknown) {
   return String(value || "")
@@ -646,6 +647,16 @@ teacherRouter.get(
   }
 );
 
+adminCatalogRouter.get("/summary", requireAuth, requireRole(["ADMIN"]), async (_req, res) => {
+  const [officialRights, sources] = await Promise.all([
+    prisma.basicLearningRight.count({
+      where: { sourceId: { not: null }, contentOrigin: "OFFICIAL", status: "APPROVED" },
+    }),
+    prisma.curriculumSource.count(),
+  ]);
+  res.json({ officialRights, sources });
+});
+
 adminRouter.get("/", requireAuth, requireRole(["ADMIN"]), async (req, res) => {
   const schoolId = schoolContext(req, res);
   if (!schoolId) return;
@@ -710,4 +721,8 @@ adminRouter.delete(
   }
 );
 
-export { teacherRouter as teacherCurriculumRoutes, adminRouter as adminCurriculumReviewerRoutes };
+export {
+  teacherRouter as teacherCurriculumRoutes,
+  adminRouter as adminCurriculumReviewerRoutes,
+  adminCatalogRouter as adminCurriculumCatalogRoutes,
+};

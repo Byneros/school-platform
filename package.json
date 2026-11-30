@@ -37,7 +37,7 @@
     "preprod:verify": "node ./scripts/preprod-verify.mjs",
     "ops:health": "node ./scripts/health-check.mjs",
     "render:api:build": "npm --workspace apps/api run build",
-    "render:api:start": "npm --workspace apps/api run prisma:migrate:deploy && npm --workspace apps/api run start",
+    "render:api:start": "npm --workspace apps/api run prisma:migrate:deploy && npm --workspace apps/api run dba:seed:official && npm --workspace apps/api run start",
     "render:web:build": "npm --workspace apps/web run build",
     "nginx:generate:multi": "node ./scripts/generate-nginx-multi.mjs",
     "certbot:multi:plan": "node ./scripts/certbot-multi.mjs --mode issue --email admin@tudominio.com",

@@ -20,9 +20,12 @@ type ReviewerGrant = {
 
 type UserListResponse = { data: TeacherUser[]; total: number };
 
+type CatalogSummary = { officialRights: number; sources: number };
+
 export default function AdminCurriculumReviewers() {
   const [teachers, setTeachers] = useState<TeacherUser[]>([]);
   const [reviewers, setReviewers] = useState<ReviewerGrant[]>([]);
+  const [catalog, setCatalog] = useState<CatalogSummary | null>(null);
   const [selectedUserId, setSelectedUserId] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -41,12 +44,14 @@ export default function AdminCurriculumReviewers() {
   const load = async () => {
     setError("");
     try {
-      const [userResponse, reviewerResponse] = await Promise.all([
+      const [userResponse, reviewerResponse, catalogResponse] = await Promise.all([
         apiGet<UserListResponse>("/users?page=1&pageSize=500&role=TEACHER"),
         apiGet<ReviewerGrant[]>("/admin/curriculum/reviewers"),
+        apiGet<CatalogSummary>("/admin/curriculum/summary").catch(() => null),
       ]);
       setTeachers(userResponse?.data || []);
       setReviewers(Array.isArray(reviewerResponse) ? reviewerResponse : []);
+      setCatalog(catalogResponse ?? null);
     } catch (requestError: unknown) {
       setError(
         requestError instanceof Error
@@ -108,6 +113,21 @@ export default function AdminCurriculumReviewers() {
 
   return (
     <div className="grid" style={{ gap: 20 }}>
+      <Section title="Catálogo DBA">
+        <div className="card">
+          {catalog ? (
+            <>
+              <strong style={{ fontSize: 28 }}>{catalog.officialRights}</strong>
+              <div>
+                derechos oficiales aprobados, importados desde {catalog.sources} fuentes del MEN.
+              </div>
+            </>
+          ) : (
+            "No se pudo cargar el conteo del catálogo DBA."
+          )}
+        </div>
+      </Section>
+
       <Section title="Revisores curriculares">
         <div className="help-card">
           Asigna docentes activos de esta institucion para revisar DBA personalizados. Los permisos

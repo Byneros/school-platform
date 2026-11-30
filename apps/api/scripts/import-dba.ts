@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { PrismaClient } from "@prisma/client";
 
 import { curriculumImportFileSchema } from "../src/schemas/curriculum.js";
 
-const prisma = new PrismaClient();
+export const prisma = new PrismaClient();
 
 function parseArgs(args: string[]) {
   let input: string | undefined;
@@ -24,9 +25,7 @@ function parseArgs(args: string[]) {
   return { input, apply };
 }
 
-async function main() {
-  const { input, apply } = parseArgs(process.argv.slice(2));
-  const inputPath = path.resolve(process.cwd(), input);
+export async function runDbaImport(inputPath: string, apply: boolean) {
   const raw = await readFile(inputPath, "utf8");
   const inputHash = createHash("sha256").update(raw).digest("hex");
   let parsedJson: unknown;
@@ -38,26 +37,22 @@ async function main() {
 
   const parsed = curriculumImportFileSchema.safeParse(parsedJson);
   if (!parsed.success) {
-    console.error(
-      JSON.stringify(
-        {
-          mode: apply ? "apply" : "dry-run",
-          input: path.basename(inputPath),
-          inputHash,
-          valid: 0,
-          skipped: 0,
-          rejected: parsed.error.issues.length,
-          issues: parsed.error.issues.map((issue) => ({
-            path: issue.path.join("."),
-            message: issue.message,
-          })),
-        },
-        null,
-        2
-      )
-    );
-    process.exitCode = 1;
-    return;
+    return {
+      rejected: parsed.error.issues.length,
+      report: {
+        mode: apply ? "apply" : "dry-run",
+        input: path.basename(inputPath),
+        inputHash,
+        valid: 0,
+        skipped: 0,
+        rejected: parsed.error.issues.length,
+        applied: 0,
+        issues: parsed.error.issues.map((issue) => ({
+          path: issue.path.join("."),
+          message: issue.message,
+        })),
+      },
+    };
   }
 
   const sourceKeys = new Set<string>();
@@ -229,15 +224,27 @@ async function main() {
     applied: apply && rejected === 0 ? valid : 0,
     issues,
   };
+  return { report, rejected };
+}
+
+async function main() {
+  const { input, apply } = parseArgs(process.argv.slice(2));
+  const inputPath = path.resolve(process.cwd(), input);
+  const { report, rejected } = await runDbaImport(inputPath, apply);
   console.log(JSON.stringify(report, null, 2));
   if (rejected > 0) process.exitCode = 1;
 }
 
-main()
-  .catch((error) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+const isDirectRun =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main()
+    .catch((error) => {
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      await prisma.$disconnect();
+    });
+}

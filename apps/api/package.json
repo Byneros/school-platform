@@ -23,6 +23,7 @@
     "prisma:reset:credentials": "tsx prisma/resetDefaultCredentials.ts",
     "prisma:reset:user": "tsx prisma/resetUserPassword.ts",
     "dba:import": "tsx scripts/import-dba.ts",
+    "dba:seed:official": "tsx scripts/seed-official-dba.ts",
     "prisma:report:attendance-teacher-issues": "tsx prisma/reportAttendanceTeacherAssignmentIssues.ts",
     "prisma:migrate:full": "prisma migrate deploy && npm run prisma:backfill",
     "prisma:seed": "prisma db seed",

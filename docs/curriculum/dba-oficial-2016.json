@@ -1,0 +1,2685 @@
+{
+  "formatVersion": 1,
+  "sources": [
+    {
+      "area": "MATEMATICAS",
+      "title": "Derechos Básicos de Aprendizaje - Matemáticas",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-06/dba_matematicas-min.pdf",
+      "sourceDocumentSha256": "72f23359840f31d59b15057b8022a7872ef0b1cd9b50e3aa98d70a29b30d56ca",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.2 (2016)",
+      "verifiedAt": "2026-11-27",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA elaborados con la Universidad de Antioquia.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "Documento oficial del MEN publicado en Colombia Aprende. El PDF no declara una licencia explícita de redistribución; se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "MAT-1-01",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Identifica los usos de los números (como código, cardinal, medida, ordinal) y las operaciones (suma y resta) en contextos de juego, familiares, económicos, entre otros.",
+          "sourceLocator": "DBA 1, PDF pág. 8"
+        },
+        {
+          "code": "MAT-1-02",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Utiliza diferentes estrategias para contar, realizar operaciones (suma y resta ) y resolver problemas aditivos.",
+          "sourceLocator": "DBA 2, PDF pág. 8"
+        },
+        {
+          "code": "MAT-1-03",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Utiliza las características posicionales del Sistema de Numeración Decimal (SND) para establecer relaciones entre cantidades y comparar números.",
+          "sourceLocator": "DBA 3, PDF pág. 9"
+        },
+        {
+          "code": "MAT-1-04",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce y compara atributos que pueden ser medidos en objetos y eventos (longitud, duración, rapidez, masa, peso, capacidad, cantidad de elementos de una colección, entre otros).",
+          "sourceLocator": "DBA 4, PDF pág. 10"
+        },
+        {
+          "code": "MAT-1-05",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Realiza medición de longitudes, capacidades, peso, masa, entre otros, para ello utiliza instrumentos y unidades no estandarizadas y estandarizadas.",
+          "sourceLocator": "DBA 5, PDF pág. 10"
+        },
+        {
+          "code": "MAT-1-06",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Compara objetos del entorno y establece semejanzas y diferencias empleando características geométricas de las formas bidimensionales y tridimensionales (Curvo o recto, abierto o cerrado, plano o sólido, número de lados, número de caras, entre otros).",
+          "sourceLocator": "DBA 6, PDF pág. 11"
+        },
+        {
+          "code": "MAT-1-07",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Describe y representa trayectorias y posiciones de objetos y personas para orientar a otros o a sí mismo en el espacio circundante.",
+          "sourceLocator": "DBA 7, PDF pág. 11"
+        },
+        {
+          "code": "MAT-1-08",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Describe cualitativamente situaciones para identificar el cambio y la variación usando gestos, dibujos, diagramas, medios gráficos y simbólicos.",
+          "sourceLocator": "DBA 8, PDF pág. 12"
+        },
+        {
+          "code": "MAT-1-09",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce el signo igual como una equivalencia entre expresiones con sumas y restas.",
+          "sourceLocator": "DBA 9, PDF pág. 13"
+        },
+        {
+          "code": "MAT-1-10",
+          "subject": "Matematicas",
+          "gradeLevel": "PRIMERO",
+          "statement": "Clasifica y organiza datos, los representa utilizando tablas de conteo y pictogramas sin escalas, y comunica los resultados obtenidos para responder preguntas sencillas.",
+          "sourceLocator": "DBA 10, PDF pág. 13"
+        },
+        {
+          "code": "MAT-2-01",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Interpreta, propone y resuelve problemas aditivos (de composición, transformación y relación) que involucren la cantidad en una colección, la medida de magnitudes (longitud, peso, capacidad y duración de eventos) y problemas multiplicativos sencillos.",
+          "sourceLocator": "DBA 1, PDF pág. 15"
+        },
+        {
+          "code": "MAT-2-02",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Utiliza diferentes estrategias para calcular (agrupar, representar elementos en colecciones, etc.) o estimar el resultado de una suma y resta, multiplicación o reparto equitativo.",
+          "sourceLocator": "DBA 2, PDF pág. 15"
+        },
+        {
+          "code": "MAT-2-03",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Utiliza el Sistema de Numeración Decimal para comparar, ordenar y establecer diferentes relaciones entre dos o más secuencias de números con ayuda de diferentes recursos.",
+          "sourceLocator": "DBA 3, PDF pág. 16"
+        },
+        {
+          "code": "MAT-2-04",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Compara y explica características que se pueden medir, en el proceso de resolución de problemas relativos a longitud, superficie, velocidad, peso o duración de los eventos, entre otros.",
+          "sourceLocator": "DBA 4, PDF pág. 17"
+        },
+        {
+          "code": "MAT-2-05",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Utiliza patrones, unidades e instrumentos convencionales y no convencionales en procesos de medición, cálculo y estimación de magnitudes como longitud, peso, capacidad y tiempo.",
+          "sourceLocator": "DBA 5, PDF pág. 17"
+        },
+        {
+          "code": "MAT-2-06",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Clasifica, describe y representa objetos del entorno a partir de sus propiedades geométricas para establecer relaciones entre las formas bidimensionales y tridimensionales.",
+          "sourceLocator": "DBA 6, PDF pág. 18"
+        },
+        {
+          "code": "MAT-2-07",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Describe desplazamientos y referencia la posición de un objeto mediante nociones de horizontalidad, verticalidad, paralelismo y perpendicularidad en la solución de problemas.",
+          "sourceLocator": "DBA 7, PDF pág. 19"
+        },
+        {
+          "code": "MAT-2-08",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Propone e identifica patrones y utiliza propiedades de los números y de las operaciones para calcular valores desconocidos en expresiones aritméticas.",
+          "sourceLocator": "DBA 8, PDF pág. 19"
+        },
+        {
+          "code": "MAT-2-09",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Opera sobre secuencias numéricas para encontrar números u operaciones faltantes y utiliza las propiedades de las operaciones en contextos escolares o extraescolares.",
+          "sourceLocator": "DBA 9, PDF pág. 20"
+        },
+        {
+          "code": "MAT-2-10",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Clasifica y organiza datos, los representa utilizando tablas de conteo, pictogramas con escalas y gráficos de puntos, comunica los resultados obtenidos para responder preguntas sencillas.",
+          "sourceLocator": "DBA 10, PDF pág. 20"
+        },
+        {
+          "code": "MAT-2-11",
+          "subject": "Matematicas",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Explica, a partir de la experiencia, la posibilidad de ocurrencia o no de un evento cotidiano y el resultado lo utiliza para predecir la ocurrencia de otros eventos.",
+          "sourceLocator": "DBA 11, PDF pág. 21"
+        },
+        {
+          "code": "MAT-3-01",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Interpreta, formula y resuelve problemas aditivos de composición, transformación y comparación en diferentes contextos; y multiplicativos, directos e inversos, en diferentes contextos.",
+          "sourceLocator": "DBA 1, PDF pág. 22"
+        },
+        {
+          "code": "MAT-3-02",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Propone, desarrolla y justifica estrategias para hacer estimaciones y cálculos con operaciones básicas en la solución de problemas.",
+          "sourceLocator": "DBA 2, PDF pág. 22"
+        },
+        {
+          "code": "MAT-3-03",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Establece comparaciones entre cantidades y expresiones que involucran operaciones y relaciones aditivas y multiplicativas y sus representaciones numéricas.",
+          "sourceLocator": "DBA 3, PDF pág. 23"
+        },
+        {
+          "code": "MAT-3-04",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Describe y argumenta posibles relaciones entre los valores del área y el perímetro de figuras planas (especialmente cuadriláteros).",
+          "sourceLocator": "DBA 4, PDF pág. 24"
+        },
+        {
+          "code": "MAT-3-05",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Realiza estimaciones y mediciones de volumen, capacidad, longitud, área, peso de objetos o la duración de eventos como parte del proceso para resolver diferentes problemas.",
+          "sourceLocator": "DBA 5, PDF pág. 25"
+        },
+        {
+          "code": "MAT-3-06",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Describe y representa formas bidimensionales y tridimensionales de acuerdo con las propiedades geométricas.",
+          "sourceLocator": "DBA 6, PDF pág. 25"
+        },
+        {
+          "code": "MAT-3-07",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Formula y resuelve problemas que se relacionan con la posición, la dirección y el movimiento de objetos en el entorno.",
+          "sourceLocator": "DBA 7, PDF pág. 26"
+        },
+        {
+          "code": "MAT-3-08",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Describe y representa los aspectos que cambian y permanecen constantes en secuencias y en otras situaciones de variación.",
+          "sourceLocator": "DBA 8, PDF pág. 27"
+        },
+        {
+          "code": "MAT-3-09",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Argumenta sobre situaciones numéricas, geométricas y enunciados verbales en los que aparecen datos desconocidos para definir sus posibles valores según el contexto.",
+          "sourceLocator": "DBA 9, PDF pág. 27"
+        },
+        {
+          "code": "MAT-3-10",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Lee e interpreta información contenida en tablas de frecuencia, gráficos de barras y/o pictogramas con escala, para formular y resolver preguntas de situaciones de su entorno.",
+          "sourceLocator": "DBA 10, PDF pág. 28"
+        },
+        {
+          "code": "MAT-3-11",
+          "subject": "Matematicas",
+          "gradeLevel": "TERCERO",
+          "statement": "Plantea y resuelve preguntas sobre la posibilidad de ocurrencia de situaciones aleatorias cotidianas y cuantifica la posibilidad de ocurrencia de eventos simples en una escala cualitativa (mayor, menor e igual).",
+          "sourceLocator": "DBA 11, PDF pág. 29"
+        },
+        {
+          "code": "MAT-4-01",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Interpreta las fracciones como razón, relación parte todo, cociente y operador en diferentes contextos.",
+          "sourceLocator": "DBA 1, PDF pág. 30"
+        },
+        {
+          "code": "MAT-4-02",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Describe y justifica diferentes estrategias para representar, operar y hacer estimaciones con números naturales y números racionales (fraccionarios)1, expresados como fracción o como decimal",
+          "sourceLocator": "DBA 2, PDF pág. 30"
+        },
+        {
+          "code": "MAT-4-03",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Establece relaciones mayor que, menor que, igual que y relaciones multiplicativas entre números racionales en sus formas de fracción o decimal.",
+          "sourceLocator": "DBA 3, PDF pág. 31"
+        },
+        {
+          "code": "MAT-4-04",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Caracteriza y compara atributos medibles de los objetos (densidad, dureza, viscosidad, masa, capacidad de los recipientes, temperatura) con respecto a procedimientos, instrumentos y unidades de medición; y con respecto a las necesidades a las que responden.",
+          "sourceLocator": "DBA 4, PDF pág. 32"
+        },
+        {
+          "code": "MAT-4-05",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Elige instrumentos y unidades estandarizadas y no estandarizadas para estimar y medir longitud, área, volumen, capacidad, peso y masa, duración, rapidez, temperatura, y a partir de ellos hace los cálculos necesarios para resolver problemas.",
+          "sourceLocator": "DBA 5, PDF pág. 33"
+        },
+        {
+          "code": "MAT-4-06",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Identifica, describe y representa figuras bidimensionales y tridimensionales, y establece relaciones entre ellas.",
+          "sourceLocator": "DBA 6, PDF pág. 33"
+        },
+        {
+          "code": "MAT-4-07",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Identifica los movimientos realizados a una figura en el plano respecto a una posición o eje (rotación, traslación y simetría) y las modificaciones que pueden sufrir las formas (ampliación- reducción).",
+          "sourceLocator": "DBA 7, PDF pág. 34"
+        },
+        {
+          "code": "MAT-4-08",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Identifica, documenta e interpreta variaciones de dependencia entre cantidades en diferentes fenómenos (en las matemáticas y en otras ciencias) y los representa por medio de gráficas.",
+          "sourceLocator": "DBA 8, PDF pág. 35"
+        },
+        {
+          "code": "MAT-4-09",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Identifica patrones en secuencias (aditivas o multiplicativas) y los utiliza para establecer generalizaciones aritméticas o algebraicas.",
+          "sourceLocator": "DBA 9, PDF pág. 35"
+        },
+        {
+          "code": "MAT-4-10",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Recopila y organiza datos en tablas de doble entrada y los representa en gráficos de barras agrupadas o gráficos de líneas, para dar respuesta a una pregunta planteada. Interpreta la información y comunica sus conclusiones.",
+          "sourceLocator": "DBA 10, PDF pág. 36"
+        },
+        {
+          "code": "MAT-4-11",
+          "subject": "Matematicas",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende y explica, usando vocabulario adecuado, la diferencia entre una situación aleatoria y una determinística y predice, en una situación de la vida cotidiana, la presencia o no del azar",
+          "sourceLocator": "DBA 11, PDF pág. 36"
+        },
+        {
+          "code": "MAT-5-01",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Interpreta y utiliza los números naturales y racionales en su representación fraccionaria para formular y resolver problemas aditivos, multiplicativos y que involucren operaciones de potenciación.",
+          "sourceLocator": "DBA 1, PDF pág. 37"
+        },
+        {
+          "code": "MAT-5-02",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Describe y desarrolla estrategias (algoritmos, propiedades de las operaciones básicas y sus relaciones) para hacer estimaciones y cálculos al solucionar problemas de potenciación.",
+          "sourceLocator": "DBA 2, PDF pág. 37"
+        },
+        {
+          "code": "MAT-5-03",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Compara y ordena números fraccionarios a través de diversas interpretaciones, recursos y representaciones.",
+          "sourceLocator": "DBA 3, PDF pág. 38"
+        },
+        {
+          "code": "MAT-5-04",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Justifica relaciones entre superficie y volumen, respecto a dimensiones de figuras y sólidos, y elige las unidades apropiadas según el tipo de medición (directa e indirecta), los instrumentos y los procedimientos.",
+          "sourceLocator": "DBA 4, PDF pág. 39"
+        },
+        {
+          "code": "MAT-5-05",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Explica las relaciones entre el perímetro y el área de diferentes figuras (variaciones en el perímetro no implican variaciones en el área y viceversa) a partir de mediciones, superposición de figuras, cálculo, entre otras.",
+          "sourceLocator": "DBA 5, PDF pág. 39"
+        },
+        {
+          "code": "MAT-5-06",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Identifica y describe propiedades que caracterizan un cuerpo en términos de la bidimensionalidad y la tridimensionalidad y resuelve problemas en relación con la composición y descomposición de las formas.",
+          "sourceLocator": "DBA 6, PDF pág. 40"
+        },
+        {
+          "code": "MAT-5-07",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Resuelve y propone situaciones en las que es necesario describir y localizar la posición y la trayectoria de un objeto con referencia al plano cartesiano.",
+          "sourceLocator": "DBA 7, PDF pág. 41"
+        },
+        {
+          "code": "MAT-5-08",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Describe e interpreta variaciones de dependencia entre cantidades y las representa por medio de gráficas.",
+          "sourceLocator": "DBA 8, PDF pág. 41"
+        },
+        {
+          "code": "MAT-5-09",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Utiliza operaciones no convencionales, encuentra propiedades y resuelve ecuaciones en donde están involucradas.",
+          "sourceLocator": "DBA 9, PDF pág. 42"
+        },
+        {
+          "code": "MAT-5-10",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Formula preguntas que requieren comparar dos grupos de datos, para lo cual recolecta, organiza y usa tablas de frecuencia, gráficos de barras, circulares, de línea, entre otros. Analiza la información presentada y comunica los resultados.",
+          "sourceLocator": "DBA 10, PDF pág. 42"
+        },
+        {
+          "code": "MAT-5-11",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Utiliza la media y la mediana para resolver problemas en los que se requiere presentar o resumir el comportamiento de un conjunto de datos.",
+          "sourceLocator": "DBA 11, PDF pág. 43"
+        },
+        {
+          "code": "MAT-5-12",
+          "subject": "Matematicas",
+          "gradeLevel": "QUINTO",
+          "statement": "Predice la posibilidad de ocurrencia de un evento simple a partir de la relación entre los elementos del espacio muestral y los elementos del evento definido.",
+          "sourceLocator": "DBA 12, PDF pág. 43"
+        },
+        {
+          "code": "MAT-6-01",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Interpreta los números enteros y racionales (en sus representaciones de fracción y de decimal) con sus operaciones, en diferentes contextos, al resolver problemas de variación, repartos, particiones, estimaciones, etc. Reconoce y establece diferentes relaciones (de orden y equivalencia y las utiliza para argumentar procedimientos).",
+          "sourceLocator": "DBA 1, PDF pág. 45"
+        },
+        {
+          "code": "MAT-6-02",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Utiliza las propiedades de los números enteros y racionales y las propiedades de sus operaciones para proponer estrategias y procedimientos de cálculo en la solución de problemas.",
+          "sourceLocator": "DBA 2, PDF pág. 45"
+        },
+        {
+          "code": "MAT-6-03",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Reconoce y establece diferentes relaciones (orden y equivalencia) entre elementos de diversos dominios numéricos y los utiliza para argumentar procedimientos sencillos.",
+          "sourceLocator": "DBA 3, PDF pág. 46"
+        },
+        {
+          "code": "MAT-6-04",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Utiliza y explica diferentes estrategias (desarrollo de la forma o plantillas) e instrumentos (regla, compás o software) para la construcción de figuras planas y cuerpos.",
+          "sourceLocator": "DBA 4, PDF pág. 46"
+        },
+        {
+          "code": "MAT-6-05",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Propone y desarrolla estrategias de estimación, medición y cálculo de diferentes cantidades (ángulos, longitudes, áreas, volúmenes, etc.) para resolver problemas.",
+          "sourceLocator": "DBA 5, PDF pág. 47"
+        },
+        {
+          "code": "MAT-6-06",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Representa y construye formas bidimensionales y tridimensionales con el apoyo en instrumentos de medida apropiados.",
+          "sourceLocator": "DBA 6, PDF pág. 48"
+        },
+        {
+          "code": "MAT-6-07",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Reconoce el plano cartesiano como un sistema bidimensional que permite ubicar puntos como sistema de referencia gráfico o geográfico.",
+          "sourceLocator": "DBA 7, PDF pág. 48"
+        },
+        {
+          "code": "MAT-6-08",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Identifica y analiza propiedades de covariación directa e inversa entre variables, en contextos numéricos, geométricos y cotidianos y las representa mediante gráficas (cartesianas de puntos, continuas, formadas por segmentos, etc.).",
+          "sourceLocator": "DBA 8, PDF pág. 49"
+        },
+        {
+          "code": "MAT-6-09",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Opera sobre números desconocidos y encuentra las operaciones apropiadas al contexto para resolver problemas.",
+          "sourceLocator": "DBA 9, PDF pág. 50"
+        },
+        {
+          "code": "MAT-6-10",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Interpreta información estadística presentada en diversas fuentes de información, la analiza y la usa para plantear y resolver preguntas que sean de su interés.",
+          "sourceLocator": "DBA 10, PDF pág. 50"
+        },
+        {
+          "code": "MAT-6-11",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "Compara características compartidas por dos o más poblaciones o características diferentes dentro de una misma población para lo cual seleccionan muestras, utiliza representaciones gráficas adecuadas y analiza los resultados obtenidos usando conjuntamente las medidas de tendencia central y el rango.",
+          "sourceLocator": "DBA 11, PDF pág. 51"
+        },
+        {
+          "code": "MAT-6-12",
+          "subject": "Matematicas",
+          "gradeLevel": "SEXTO",
+          "statement": "A partir de la información previamente obtenida en repeticiones de experimentos aleatorios sencillos, compara las frecuencias esperadas con las frecuencias observadas.",
+          "sourceLocator": "DBA 12, PDF pág. 52"
+        },
+        {
+          "code": "MAT-7-01",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende y resuelve problemas, que involucran los números racionales con las operaciones (suma, resta, multiplicación, división, potenciación, radicación) en contextos escolares y extraescolares.",
+          "sourceLocator": "DBA 1, PDF pág. 53"
+        },
+        {
+          "code": "MAT-7-02",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Describe y utiliza diferentes algoritmos, convencionales y no convencionales, al realizar operaciones entre números racionales en sus diferentes representaciones (fracciones y decimales) y los emplea con sentido en la solución de problemas.",
+          "sourceLocator": "DBA 2, PDF pág. 53"
+        },
+        {
+          "code": "MAT-7-03",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Utiliza diferentes relaciones, operaciones y representaciones en los números racionales para argumentar y solucionar problemas en los que aparecen cantidades desconocidas.",
+          "sourceLocator": "DBA 3, PDF pág. 54"
+        },
+        {
+          "code": "MAT-7-04",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Utiliza escalas apropiadas para representar e interpretar planos, mapas y maquetas con diferentes unidades.",
+          "sourceLocator": "DBA 4, PDF pág. 55"
+        },
+        {
+          "code": "MAT-7-05",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Observa objetos tridimensionales desde diferentes puntos de vista, los representa según su ubicación y los reconoce cuando se transforman mediante rotaciones, traslaciones y reflexiones.",
+          "sourceLocator": "DBA 5, PDF pág. 55"
+        },
+        {
+          "code": "MAT-7-06",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Representa en el plano cartesiano la variación de magnitudes (áreas y perímetro) y con base en la variación explica el comportamiento de situaciones y fenómenos de la vida diaria.",
+          "sourceLocator": "DBA 6, PDF pág. 56"
+        },
+        {
+          "code": "MAT-7-07",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Plantea y resuelve ecuaciones, las describe verbalmente y representa situaciones de variación de manera numérica, simbólica o gráfica.",
+          "sourceLocator": "DBA 7, PDF pág. 56"
+        },
+        {
+          "code": "MAT-7-08",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Plantea preguntas para realizar estudios estadísticos en los que representa información mediante histogramas, polígonos de frecuencia, gráficos de línea entre otros; identifica variaciones, relaciones o tendencias para dar respuesta a las preguntas planteadas.",
+          "sourceLocator": "DBA 8, PDF pág. 57"
+        },
+        {
+          "code": "MAT-7-09",
+          "subject": "Matematicas",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Usa el principio multiplicativo en situaciones aleatorias sencillas y lo representa con tablas o diagramas de árbol. Asigna probabilidades a eventos compuestos y los interpreta a partir de propiedades básicas de la probabilidad.",
+          "sourceLocator": "DBA 9, PDF pág. 57"
+        },
+        {
+          "code": "MAT-8-01",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Reconoce la existencia de los números irracionales como números no racionales y los describe de acuerdo con sus características y propiedades.",
+          "sourceLocator": "DBA 1, PDF pág. 59"
+        },
+        {
+          "code": "MAT-8-02",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Construye representaciones, argumentos y ejemplos de propiedades de los números racionales y no racionales.",
+          "sourceLocator": "DBA 2, PDF pág. 59"
+        },
+        {
+          "code": "MAT-8-03",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Reconoce los diferentes usos y significados de las operaciones (convencionales y no convencionales) y del signo igual (relación de equivalencia e igualdad condicionada) y los utiliza para argumentar equivalencias entre expresiones algebraicas y resolver sistemas de ecuaciones.",
+          "sourceLocator": "DBA 3, PDF pág. 60"
+        },
+        {
+          "code": "MAT-8-04",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Describe atributos medibles de diferentes sólidos y explica relaciones entre ellos por medio del lenguaje algebraico.",
+          "sourceLocator": "DBA 4, PDF pág. 60"
+        },
+        {
+          "code": "MAT-8-05",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Utiliza y explica diferentes estrategias para encontrar el volumen de objetos regulares e irregulares en la solución de problemas en las matemáticas y en otras ciencias.",
+          "sourceLocator": "DBA 5, PDF pág. 61"
+        },
+        {
+          "code": "MAT-8-06",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Identifica relaciones de congruencia y semejanza entre las formas geométricas que configuran el diseño de un objeto.",
+          "sourceLocator": "DBA 6, PDF pág. 62"
+        },
+        {
+          "code": "MAT-8-07",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Identifica regularidades y argumenta propiedades de figuras geométricas a partir de teoremas y las aplica en situaciones reales.",
+          "sourceLocator": "DBA 7, PDF pág. 62"
+        },
+        {
+          "code": "MAT-8-08",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Identifica y analiza relaciones entre propiedades de las gráficas y propiedades de expresiones algebraicas y relaciona la variación y covariación con los comportamientos gráficos, numéricos y características de las expresiones algebraicas en situaciones de modelación.",
+          "sourceLocator": "DBA 8, PDF pág. 63"
+        },
+        {
+          "code": "MAT-8-09",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Propone, compara y usa procedimientos inductivos y lenguaje algebraico para formular y poner a prueba conjeturas en diversas situaciones o contextos.",
+          "sourceLocator": "DBA 9, PDF pág. 63"
+        },
+        {
+          "code": "MAT-8-10",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Propone relaciones o modelos funcionales entre variables e identifica y analiza propiedades de covariación entre variables, en contextos numéricos, geométricos y cotidianos y las representa mediante gráficas (cartesianas de puntos, continuas, formadas por segmentos, etc.).",
+          "sourceLocator": "DBA 10, PDF pág. 64"
+        },
+        {
+          "code": "MAT-8-11",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Interpreta información presentada en tablas de frecuencia y gráficos cuyos datos están agrupados en intervalos y decide cuál es la medida de tendencia central que mejor representa el comportamiento de dicho conjunto.",
+          "sourceLocator": "DBA 11, PDF pág. 64"
+        },
+        {
+          "code": "MAT-8-12",
+          "subject": "Matematicas",
+          "gradeLevel": "OCTAVO",
+          "statement": "Hace predicciones sobre la posibilidad de ocurrencia de un evento compuesto e interpreta la predicción a partir del uso de propiedades básicas de la probabilidad.",
+          "sourceLocator": "DBA 12, PDF pág. 65"
+        },
+        {
+          "code": "MAT-9-01",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Utiliza los números reales (sus operaciones, relaciones y propiedades) para resolver problemas con expresiones polinómicas.",
+          "sourceLocator": "DBA 1, PDF pág. 66"
+        },
+        {
+          "code": "MAT-9-02",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Propone y desarrolla expresiones algebraicas en el conjunto de los números reales y utiliza las propiedades de la igualdad y de orden para determinar el conjunto solución de relaciones entre tales expresiones.",
+          "sourceLocator": "DBA 2, PDF pág. 66"
+        },
+        {
+          "code": "MAT-9-03",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Utiliza los números reales, sus operaciones, relaciones y representaciones para analizar procesos infinitos y resolver problemas.",
+          "sourceLocator": "DBA 3, PDF pág. 67"
+        },
+        {
+          "code": "MAT-9-04",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Identifica y utiliza relaciones entre el volumen y la capacidad de algunos cuerpos redondos (cilindro, cono y esfera) con referencia a las situaciones escolares y extraescolares.",
+          "sourceLocator": "DBA 4, PDF pág. 68"
+        },
+        {
+          "code": "MAT-9-05",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Utiliza teoremas, propiedades y relaciones geométricas (teorema de Thales y el teorema de Pitágoras) para proponer y justificar estrategias de medición y cálculo de longitudes.",
+          "sourceLocator": "DBA 5, PDF pág. 68"
+        },
+        {
+          "code": "MAT-9-06",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Conjetura acerca de las regularidades de las formas bidimensionales y tridimensionales y realiza inferencias a partir de los criterios de semejanza, congruencia y teoremas básicos.",
+          "sourceLocator": "DBA 6, PDF pág. 69"
+        },
+        {
+          "code": "MAT-9-07",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Interpreta el espacio de manera analítica a partir de relaciones geométricas que se establecen en las trayectorias y desplazamientos de los cuerpos en diferentes situaciones.",
+          "sourceLocator": "DBA 7, PDF pág. 70"
+        },
+        {
+          "code": "MAT-9-08",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Utiliza expresiones numéricas, algebraicas o gráficas para hacer descripciones de situaciones concretas y tomar decisiones con base en su interpretación.",
+          "sourceLocator": "DBA 8, PDF pág. 70"
+        },
+        {
+          "code": "MAT-9-09",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Utiliza procesos inductivos y lenguaje simbólico o algebraico para formular, proponer y resolver conjeturas en la solución de problemas numéricos, geométricos, métricos, en situaciones cotidianas y no cotidianas.",
+          "sourceLocator": "DBA 9, PDF pág. 71"
+        },
+        {
+          "code": "MAT-9-10",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Propone un diseño estadístico adecuado para resolver una pregunta que indaga por la comparación sobre las distribuciones de dos grupos de datos, para lo cual usa comprensivamente diagramas de caja, medidas de tendencia central, de variación y de localización.",
+          "sourceLocator": "DBA 10, PDF pág. 72"
+        },
+        {
+          "code": "MAT-9-11",
+          "subject": "Matematicas",
+          "gradeLevel": "NOVENO",
+          "statement": "Encuentra el número de posibles resultados de experimentos aleatorios, con reemplazo y sin reemplazo, usando técnicas de conteo adecuadas, y argumenta la selección realizada en el contexto de la situación abordada. Encuentra la probabilidad de eventos aleatorios compuestos.",
+          "sourceLocator": "DBA 11, PDF pág. 73"
+        },
+        {
+          "code": "MAT-10-01",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Utiliza las propiedades de los números reales para justificar procedimientos y diferentes representaciones de subconjuntos de ellos.",
+          "sourceLocator": "DBA 1, PDF pág. 74"
+        },
+        {
+          "code": "MAT-10-02",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Utiliza las propiedades algebraicas de equivalencia y de orden de los números reales para comprender y crear estrategias que permitan compararlos y comparar subconjuntos de ellos (por ejemplo, intervalos).",
+          "sourceLocator": "DBA 2, PDF pág. 74"
+        },
+        {
+          "code": "MAT-10-03",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Resuelve problemas que involucran el significado de medidas de magnitudes relacionales (velocidad media, aceleración media) a partir de tablas, gráficas y expresiones algebraicas.",
+          "sourceLocator": "DBA 3, PDF pág. 75"
+        },
+        {
+          "code": "MAT-10-04",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende y utiliza funciones para modelar fenómenos periódicos y justifica las soluciones.",
+          "sourceLocator": "DBA 4, PDF pág. 76"
+        },
+        {
+          "code": "MAT-10-05",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Explora y describe las propiedades de los lugares geométricos y de sus transformaciones a partir de diferentes representaciones.",
+          "sourceLocator": "DBA 5, PDF pág. 76"
+        },
+        {
+          "code": "MAT-10-06",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende y usa el concepto de razón de cambio para estudiar el cambio promedio y el cambio alrededor de un punto y lo reconoce en representaciones gráficas, numéricas y algebraicas.",
+          "sourceLocator": "DBA 6, PDF pág. 77"
+        },
+        {
+          "code": "MAT-10-07",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Resuelve problemas mediante el uso de las propiedades de las funciones y usa representaciones tabulares, gráficas y algebraicas para estudiar la variación, la tendencia numérica y las razones de cambio entre magnitudes.",
+          "sourceLocator": "DBA 7, PDF pág. 77"
+        },
+        {
+          "code": "MAT-10-08",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Selecciona muestras aleatorias en poblaciones grandes para inferir el comportamiento de las variables en estudio. Interpreta, valora y analiza críticamente los resultados y las inferencias presentadas en estudios estadísticos.",
+          "sourceLocator": "DBA 8, PDF pág. 78"
+        },
+        {
+          "code": "MAT-10-09",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende y explica el carácter relativo de las medidas de tendencias central y de dispersión, junto con algunas de sus propiedades, y la necesidad de complementar una medida con otra para obtener mejores lecturas de los datos.",
+          "sourceLocator": "DBA 9, PDF pág. 79"
+        },
+        {
+          "code": "MAT-10-10",
+          "subject": "Matematicas",
+          "gradeLevel": "DECIMO",
+          "statement": "Propone y realiza experimentos aleatorios en contextos de las ciencias naturales o sociales y predice la ocurrencia de eventos, en casos para los cuales el espacio muestral es indeterminado.",
+          "sourceLocator": "DBA 10, PDF pág. 79"
+        },
+        {
+          "code": "MAT-11-01",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Utiliza las propiedades de los números (naturales, enteros, racionales y reales) y sus relaciones y operaciones para construir y comparar los distintos sistemas numéricos.",
+          "sourceLocator": "DBA 1, PDF pág. 81"
+        },
+        {
+          "code": "MAT-11-02",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Justifica la validez de las propiedades de orden de los números reales y las utiliza para resolver problemas analíticos que se modelen con inecuaciones.",
+          "sourceLocator": "DBA 2, PDF pág. 81"
+        },
+        {
+          "code": "MAT-11-03",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Utiliza instrumentos, unidades de medida, sus relaciones y la noción de derivada como razón de cambio, para resolver problemas, estimar cantidades y juzgar la pertinencia de las soluciones de acuerdo al contexto.",
+          "sourceLocator": "DBA 3, PDF pág. 82"
+        },
+        {
+          "code": "MAT-11-04",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Interpreta y diseña técnicas para hacer mediciones con niveles crecientes de precisión (uso de diferentes instrumentos para la misma medición, revisión de escalas y rangos de medida, estimaciones, verificaciones a través de mediciones indirectas).",
+          "sourceLocator": "DBA 4, PDF pág. 83"
+        },
+        {
+          "code": "MAT-11-05",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Interpreta la noción de derivada como razón de cambio y como valor de la pendiente de la tangente a una curva y desarrolla métodos para hallar las derivadas de algunas funciones básicas en contextos matemáticos y no matemáticos.",
+          "sourceLocator": "DBA 5, PDF pág. 84"
+        },
+        {
+          "code": "MAT-11-06",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Modela objetos geométricos en diversos sistemas de coordenadas (cartesiano, polar, esférico) y realiza comparaciones y toma decisiones con respecto a los modelos.",
+          "sourceLocator": "DBA 6, PDF pág. 84"
+        },
+        {
+          "code": "MAT-11-07",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Usa propiedades y modelos funcionales para analizar situaciones y para establecer relaciones funcionales entre variables que permiten estudiar la variación en situaciones intraescolares y extraescolares.",
+          "sourceLocator": "DBA 7, PDF pág. 85"
+        },
+        {
+          "code": "MAT-11-08",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Encuentra derivadas de funciones, reconoce sus propiedades y las utiliza para resolver problemas.",
+          "sourceLocator": "DBA 8, PDF pág. 85"
+        },
+        {
+          "code": "MAT-11-09",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Plantea y resuelve situaciones problemáticas del contexto real y/o matemático que implican la exploración de posibles asociaciones o correlaciones entre las variables estudiadas.",
+          "sourceLocator": "DBA 9, PDF pág. 86"
+        },
+        {
+          "code": "MAT-11-10",
+          "subject": "Matematicas",
+          "gradeLevel": "ONCE",
+          "statement": "Plantea y resuelve problemas en los que se reconoce cuando dos eventos son o no independientes y usa la probabilidad condicional para comprobarlo.",
+          "sourceLocator": "DBA 10, PDF pág. 86"
+        }
+      ]
+    },
+    {
+      "area": "LENGUAJE",
+      "title": "Derechos Básicos de Aprendizaje - Lenguaje",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-05/dba_lenguaje-min.pdf",
+      "sourceDocumentSha256": "9918e0e7f44121d32efb652204e7a5f59a9d4b4abf86e47aec09bacf66946f44",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.2 (2016)",
+      "verifiedAt": "2026-11-27",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA elaborados con la Universidad de Antioquia.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "Documento oficial del MEN publicado en Colombia Aprende. El PDF no declara una licencia explícita de redistribución; se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "LEN-1-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Identifica los diferentes medios de comunicación como una posibilidad para informarse, participar y acceder al universo cultural que lo rodea.",
+          "sourceLocator": "DBA 1, PDF pág. 8"
+        },
+        {
+          "code": "LEN-1-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Relaciona códigos no verbales, como los movimientos corporales y los gestos de las manos o del rostro, con el significado que pueden tomar de acuerdo con el contexto.",
+          "sourceLocator": "DBA 2, PDF pág. 8"
+        },
+        {
+          "code": "LEN-1-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce en los textos literarios la posibilidad de desarrollar su capacidad creativa y lúdica.",
+          "sourceLocator": "DBA 3, PDF pág. 9"
+        },
+        {
+          "code": "LEN-1-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Interpreta textos literarios como parte de su iniciación en la comprensión de textos.",
+          "sourceLocator": "DBA 4, PDF pág. 9"
+        },
+        {
+          "code": "LEN-1-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce las temáticas presentes en los mensajes que escucha, a partir de la diferenciación de los sonidos que componen las palabras.",
+          "sourceLocator": "DBA 5, PDF pág. 10"
+        },
+        {
+          "code": "LEN-1-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Interpreta diversos textos a partir de la lectura de palabras sencillas y de las imágenes que contienen.",
+          "sourceLocator": "DBA 6, PDF pág. 10"
+        },
+        {
+          "code": "LEN-1-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Enuncia textos orales de diferente índole sobre temas de su interés o sugeridos por otros.",
+          "sourceLocator": "DBA 7, PDF pág. 11"
+        },
+        {
+          "code": "LEN-1-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "PRIMERO",
+          "statement": "Escribe palabras que le permiten comunicar sus ideas, preferencias y aprendizajes.",
+          "sourceLocator": "DBA 8, PDF pág. 11"
+        },
+        {
+          "code": "LEN-2-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Identifica las características de los medios de comunicación masiva a los que tiene acceso.",
+          "sourceLocator": "DBA 1, PDF pág. 12"
+        },
+        {
+          "code": "LEN-2-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Identifica la función que cumplen las señales y símbolos que aparecen en su entorno.",
+          "sourceLocator": "DBA 2, PDF pág. 12"
+        },
+        {
+          "code": "LEN-2-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Identifica algunos elementos constitutivos de textos literarios como personajes, espacios y acciones.",
+          "sourceLocator": "DBA 3, PDF pág. 13"
+        },
+        {
+          "code": "LEN-2-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende diversos textos literarios a partir de sus propias vivencias.",
+          "sourceLocator": "DBA 4, PDF pág. 13"
+        },
+        {
+          "code": "LEN-2-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Identifica las palabras relevantes de un mensaje y las agrupa en unidades significativas: sonidos en palabras y palabras en oraciones.",
+          "sourceLocator": "DBA 5, PDF pág. 14"
+        },
+        {
+          "code": "LEN-2-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Predice y analiza los contenidos y estructuras de diversos tipos de texto, a partir de sus conocimientos previos.",
+          "sourceLocator": "DBA 6, PDF pág. 14"
+        },
+        {
+          "code": "LEN-2-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Expresa sus ideas atendiendo a las características del contexto comunicativo en que las enuncia (interlocutores, temas, lugares).",
+          "sourceLocator": "DBA 7, PDF pág. 15"
+        },
+        {
+          "code": "LEN-2-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Produce diferentes tipos de textos para atender a un propósito comunicativo particular.",
+          "sourceLocator": "DBA 8, PDF pág. 15"
+        },
+        {
+          "code": "LEN-3-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende las funciones que cumplen los medios de comunicación propios de su contexto.",
+          "sourceLocator": "DBA 1, PDF pág. 16"
+        },
+        {
+          "code": "LEN-3-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende que algunos escritos y manifestaciones artísticas pueden estar compuestos por texto, sonido e imágenes.",
+          "sourceLocator": "DBA 2, PDF pág. 16"
+        },
+        {
+          "code": "LEN-3-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Reconoce algunas características de los textos narrativos, tales como el concepto de narrador y estructura narrativa, a partir de la recreación y disfrute de los mismos.",
+          "sourceLocator": "DBA 3, PDF pág. 17"
+        },
+        {
+          "code": "LEN-3-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Escribe textos literarios coherentes, atendiendo a las características textuales e integrando sus saberes e intereses.",
+          "sourceLocator": "DBA 4, PDF pág. 17"
+        },
+        {
+          "code": "LEN-3-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Identifica el papel del emisor y el receptor y sus propósitos comunicativos en una situación específica.",
+          "sourceLocator": "DBA 5, PDF pág. 18"
+        },
+        {
+          "code": "LEN-3-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Interpreta el contenido y la estructura del texto, respondiendo preguntas de orden inferencial y crítico.",
+          "sourceLocator": "DBA 6, PDF pág. 18"
+        },
+        {
+          "code": "LEN-3-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Produce textos orales breves de diferente tipo ajustando el volumen, el tono de la voz, los movimientos corporales y los gestos, al tema y a la situación comunicativa.",
+          "sourceLocator": "DBA 7, PDF pág. 19"
+        },
+        {
+          "code": "LEN-3-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "TERCERO",
+          "statement": "Produce textos verbales y no verbales en los que tiene en cuenta aspectos gramaticales y ortográficos.",
+          "sourceLocator": "DBA 8, PDF pág. 19"
+        },
+        {
+          "code": "LEN-4-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Analiza la información presentada por los diferentes medios de comunicación con los cuales interactúa.",
+          "sourceLocator": "DBA 1, PDF pág. 20"
+        },
+        {
+          "code": "LEN-4-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Escribe textos a partir de información dispuesta en imágenes, fotografías, manifestaciones artísticas o conversaciones cotidianas.",
+          "sourceLocator": "DBA 2, PDF pág. 20"
+        },
+        {
+          "code": "LEN-4-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Crea textos literarios en los que articula lecturas previas e impresiones sobre un tema o situación.",
+          "sourceLocator": "DBA 3, PDF pág. 21"
+        },
+        {
+          "code": "LEN-4-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Construye textos poéticos, empleando algunas figuras literarias.",
+          "sourceLocator": "DBA 4, PDF pág. 21"
+        },
+        {
+          "code": "LEN-4-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Interpreta el tono del discurso de su interlocutor, a partir de las características de la voz, del ritmo, de las pausas y de la entonación.",
+          "sourceLocator": "DBA 5, PDF pág. 22"
+        },
+        {
+          "code": "LEN-4-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Organiza la información que encuentra en los textos que lee, utilizando técnicas para el procesamiento de la información que le facilitan el proceso de compresión e interpretación textual.",
+          "sourceLocator": "DBA 6, PDF pág. 22"
+        },
+        {
+          "code": "LEN-4-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Participa en espacios de discusión en los que adapta sus emisiones a los requerimientos de la situación comunicativa.",
+          "sourceLocator": "DBA 7, PDF pág. 23"
+        },
+        {
+          "code": "LEN-4-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "CUARTO",
+          "statement": "Produce textos atiendo a elementos como el tipo de público al que va dirigido, el contexto de circulación, sus saberes previos y la diversidad de formatos de la que dispone para su presentación.",
+          "sourceLocator": "DBA 8, PDF pág. 23"
+        },
+        {
+          "code": "LEN-5-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Utiliza la información que recibe de los medios de comunicación para participar en espacios discursivos de opinión.",
+          "sourceLocator": "DBA 1, PDF pág. 24"
+        },
+        {
+          "code": "LEN-5-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Interpreta mensajes directos e indirectos en algunas imágenes, símbolos o gestos.",
+          "sourceLocator": "DBA 2, PDF pág. 24"
+        },
+        {
+          "code": "LEN-5-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende los roles que asumen los personajes en las obras literarias y su relación con la temática y la época en las que estas se desarrollan.",
+          "sourceLocator": "DBA 3, PDF pág. 25"
+        },
+        {
+          "code": "LEN-5-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Reconoce en la lectura de los distintos géneros literarios diferentes posibilidades de recrear y ampliar su visión de mundo.",
+          "sourceLocator": "DBA 4, PDF pág. 25"
+        },
+        {
+          "code": "LEN-5-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende el sentido global de los mensajes, a partir de la relación entre la información explícita e implícita.",
+          "sourceLocator": "DBA 5, PDF pág. 26"
+        },
+        {
+          "code": "LEN-5-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Identifica la intención comunicativa de los textos con los que interactúa a partir del análisis de su contenido y estructura.",
+          "sourceLocator": "DBA 6, PDF pág. 26"
+        },
+        {
+          "code": "LEN-5-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Construye textos orales atendiendo a los contextos de uso, a los posibles interlocutores y a las líneas temáticas pertinentes con el propósito comunicativo en el que se enmarca el discurso.",
+          "sourceLocator": "DBA 7, PDF pág. 27"
+        },
+        {
+          "code": "LEN-5-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "QUINTO",
+          "statement": "Produce textos verbales y no verbales a partir de los planes textuales que elabora según la tipología a desarrollar.",
+          "sourceLocator": "DBA 8, PDF pág. 27"
+        },
+        {
+          "code": "LEN-6-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Utiliza la información ofrecida por los medios de comunicación, teniendo en cuenta el mensaje, los interlocutores, la intencionalidad y el contexto de producción, para participar en los procesos comunicativos de su entorno.",
+          "sourceLocator": "DBA 1, PDF pág. 28"
+        },
+        {
+          "code": "LEN-6-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Crea organizadores gráficos en los que integra signos verbales y no verbales para dar cuenta de sus conocimientos.",
+          "sourceLocator": "DBA 2, PDF pág. 28"
+        },
+        {
+          "code": "LEN-6-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Reconoce las obras literarias como una posibilidad de circulación del conocimiento y de desarrollo de su imaginación.",
+          "sourceLocator": "DBA 3, PDF pág. 29"
+        },
+        {
+          "code": "LEN-6-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Identifica algunas expresiones de diferentes regiones y contextos en las obras literarias.",
+          "sourceLocator": "DBA 4, PDF pág. 29"
+        },
+        {
+          "code": "LEN-6-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Interpreta obras de la tradición popular propias de su entorno.",
+          "sourceLocator": "DBA 5, PDF pág. 30"
+        },
+        {
+          "code": "LEN-6-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende diversos tipos de texto, a partir del análisis de sus contenidos, características formales e intenciones comunicativas.",
+          "sourceLocator": "DBA 6, PDF pág. 30"
+        },
+        {
+          "code": "LEN-6-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Produce discursos orales y los adecúa a las circunstancias del contexto: el público, la intención comunicativa y el tema a desarrollar.",
+          "sourceLocator": "DBA 7, PDF pág. 31"
+        },
+        {
+          "code": "LEN-6-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEXTO",
+          "statement": "Produce diversos tipos de texto atendiendo a los destinatarios, al medio en que se escribirá y a los propósitos comunicativos.",
+          "sourceLocator": "DBA 8, PDF pág. 31"
+        },
+        {
+          "code": "LEN-7-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Clasifica la información que circula en los medios de comunicación con los que interactúa y la retoma como referente para sus producciones discursivas.",
+          "sourceLocator": "DBA 1, PDF pág. 32"
+        },
+        {
+          "code": "LEN-7-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Reconoce las diferencias y semejanzas entre sistemas verbales y no verbales para utilizarlos en contextos escolares y sociales.",
+          "sourceLocator": "DBA 2, PDF pág. 32"
+        },
+        {
+          "code": "LEN-7-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Establece conexiones entre los elementos presentes en la literatura y los hechos históricos, culturales y sociales en los que se han producido.",
+          "sourceLocator": "DBA 3, PDF pág. 33"
+        },
+        {
+          "code": "LEN-7-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Clasifica las producciones literarias a partir del análisis de su contenido y estructura en diferentes géneros literarios.",
+          "sourceLocator": "DBA 4, PDF pág. 33"
+        },
+        {
+          "code": "LEN-7-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende discursos orales producidos con un objetivo determinado en diversos contextos sociales y escolares.",
+          "sourceLocator": "DBA 5, PDF pág. 34"
+        },
+        {
+          "code": "LEN-7-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Interpreta textos informativos, expositivos, narrativos, líricos, argumentativos y descriptivos, y da cuenta de sus características formales y no formales.",
+          "sourceLocator": "DBA 6, PDF pág. 34"
+        },
+        {
+          "code": "LEN-7-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Construye narraciones orales, para lo cual retoma las características de los géneros que quiere relatar y los contextos de circulación de su discurso.",
+          "sourceLocator": "DBA 7, PDF pág. 35"
+        },
+        {
+          "code": "LEN-7-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Produce textos verbales y no verbales conforme a las características de una tipología seleccionada, a partir de un proceso de planificación textual.",
+          "sourceLocator": "DBA 8, PDF pág. 35"
+        },
+        {
+          "code": "LEN-8-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Caracteriza los discursos presentes en los medios de comunicación y otras fuentes de información, atendiendo al contenido, la intención comunicativa del autor y al contexto en que se producen.",
+          "sourceLocator": "DBA 1, PDF pág. 36"
+        },
+        {
+          "code": "LEN-8-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Relaciona las manifestaciones artísticas con las comunidades y culturas en las que se producen.",
+          "sourceLocator": "DBA 2, PDF pág. 36"
+        },
+        {
+          "code": "LEN-8-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Reconoce en las producciones literarias como cuentos, relatos cortos, fábulas y novelas, aspectos referidos a la estructura formal del género y a la identidad cultural que recrea.",
+          "sourceLocator": "DBA 3, PDF pág. 37"
+        },
+        {
+          "code": "LEN-8-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende que el género lírico es una construcción mediada por la musicalidad, la rima y el uso de figuras retóricas, que permiten recrear una idea, un sentimiento o una situación.",
+          "sourceLocator": "DBA 4, PDF pág. 37"
+        },
+        {
+          "code": "LEN-8-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Escucha con atención a sus compañeros en diálogos informales y predice los contenidos de la comunicación.",
+          "sourceLocator": "DBA 5, PDF pág. 38"
+        },
+        {
+          "code": "LEN-8-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Infiere múltiples sentidos en los textos que lee y los relaciona con los conceptos macro del texto y con sus contextos de producción y circulación.",
+          "sourceLocator": "DBA 6, PDF pág. 38"
+        },
+        {
+          "code": "LEN-8-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Reconstruye en sus intervenciones el sentido de los textos desde la relación existente entre la temática, los interlocutores y el contexto histórico-cultural.",
+          "sourceLocator": "DBA 7, PDF pág. 39"
+        },
+        {
+          "code": "LEN-8-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "OCTAVO",
+          "statement": "Compone diferentes tipos de texto atendiendo a las características de sus ámbitos de uso: privado/público o cotidiano/científico.",
+          "sourceLocator": "DBA 8, PDF pág. 39"
+        },
+        {
+          "code": "LEN-9-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Confronta los discursos provenientes de los medios de comunicación con los que interactúa en el medio para afianzar su punto de vista particular.",
+          "sourceLocator": "DBA 1, PDF pág. 40"
+        },
+        {
+          "code": "LEN-9-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Incorpora símbolos de orden deportivo, cívico, político, religioso, científico o publicitario en los discursos que produce, teniendo claro su uso dentro del contexto.",
+          "sourceLocator": "DBA 2, PDF pág. 40"
+        },
+        {
+          "code": "LEN-9-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza el lenguaje literario como una manifestación artística que permite crear ficciones y expresar pensamientos o emociones.",
+          "sourceLocator": "DBA 3, PDF pág. 41"
+        },
+        {
+          "code": "LEN-9-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Compara los formatos de obras literarias y de producciones audiovisuales con el propósito de analizar elementos propios de la narración.",
+          "sourceLocator": "DBA 4, PDF pág. 41"
+        },
+        {
+          "code": "LEN-9-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende y respeta las opiniones en debates sobre temas de actualidad social.",
+          "sourceLocator": "DBA 5, PDF pág. 42"
+        },
+        {
+          "code": "LEN-9-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Interpreta textos atendiendo al funcionamiento de la lengua en situaciones de comunicación, a partir del uso de estrategias de lectura.",
+          "sourceLocator": "DBA 6, PDF pág. 42"
+        },
+        {
+          "code": "LEN-9-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Produce textos orales, a partir del empleo de diversas estrategias para exponer sus argumentos.",
+          "sourceLocator": "DBA 7, PDF pág. 43"
+        },
+        {
+          "code": "LEN-9-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "NOVENO",
+          "statement": "Produce textos verbales y no verbales, a partir de los planes textuales que elabora, y siguiendo procedimientos sistemáticos de corrección lingüística.",
+          "sourceLocator": "DBA 8, PDF pág. 43"
+        },
+        {
+          "code": "LEN-10-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Asume una posición crítica y propositiva frente a los medios de comunicación masiva para analizar su influencia en la sociedad actual.",
+          "sourceLocator": "DBA 1, PDF pág. 44"
+        },
+        {
+          "code": "LEN-10-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Planea la producción de textos audiovisuales en los que articula elementos verbales y no verbales de la comunicación para desarrollar un tema o una historia.",
+          "sourceLocator": "DBA 2, PDF pág. 44"
+        },
+        {
+          "code": "LEN-10-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Caracteriza la literatura en un momento particular de la historia desde el acercamiento a sus principales exponentes, textos, temáticas y recursos estilísticos.",
+          "sourceLocator": "DBA 3, PDF pág. 45"
+        },
+        {
+          "code": "LEN-10-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Formula puntos de encuentro entre la literatura y las artes plásticas y visuales.",
+          "sourceLocator": "DBA 4, PDF pág. 45"
+        },
+        {
+          "code": "LEN-10-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Participa en discursos orales en los que evalúa aspectos relacionados con la progresión temática, manejo de la voz, tono, estilo y puntos de vista sobre temas sociales, culturales, políticos y científicos.",
+          "sourceLocator": "DBA 5, PDF pág. 46"
+        },
+        {
+          "code": "LEN-10-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende diversos tipos de texto, asumiendo una actitud crítica y argumentando sus puntos de vista frente a lo leído.",
+          "sourceLocator": "DBA 6, PDF pág. 46"
+        },
+        {
+          "code": "LEN-10-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Produce textos orales como ponencias, comentarios, relatorías o entrevistas, atendiendo a la progresión temática, a los interlocutores, al propósito y a la situación comunicativa.",
+          "sourceLocator": "DBA 7, PDF pág. 47"
+        },
+        {
+          "code": "LEN-10-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "DECIMO",
+          "statement": "Escribe textos que evidencian procedimientos sistemáticos de corrección lingüística y el uso de estrategias de producción textual.",
+          "sourceLocator": "DBA 8, PDF pág. 47"
+        },
+        {
+          "code": "LEN-11-01",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Participa en escenarios académicos, políticos y culturales; asumiendo una posición crítica y propositiva frente a los discursos que le presentan los distintos medios de comunicación y otras fuentes de información.",
+          "sourceLocator": "DBA 1, PDF pág. 48"
+        },
+        {
+          "code": "LEN-11-02",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Expresa, con sentido crítico, cómo se articulan los códigos verbales y no verbales en diversas manifestaciones humanas y da cuenta de sus implicaciones culturales, sociales e ideológicas.",
+          "sourceLocator": "DBA 2, PDF pág. 48"
+        },
+        {
+          "code": "LEN-11-03",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Determina los textos que desea leer y la manera en que abordará su comprensión, con base en sus experiencias de formación e inclinaciones literarias.",
+          "sourceLocator": "DBA 3, PDF pág. 49"
+        },
+        {
+          "code": "LEN-11-04",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Identifica, en las producciones literarias clásicas, diferentes temas que le permiten establecer comparaciones con las visiones de mundo de otras épocas.",
+          "sourceLocator": "DBA 4, PDF pág. 49"
+        },
+        {
+          "code": "LEN-11-05",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende que los argumentos de sus interlocutores involucran procesos de comprensión, crítica y proposición.",
+          "sourceLocator": "DBA 5, PDF pág. 50"
+        },
+        {
+          "code": "LEN-11-06",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Evaluación de la intervención oral de los participantes con base en criterios preestablecidos.",
+          "sourceLocator": "DBA 6, PDF pág. 50"
+        },
+        {
+          "code": "LEN-11-07",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Expresa por medio de producciones orales el dominio de un tema, un texto o la obra de un autor.",
+          "sourceLocator": "DBA 7, PDF pág. 51"
+        },
+        {
+          "code": "LEN-11-08",
+          "subject": "Lengua Castellana",
+          "gradeLevel": "ONCE",
+          "statement": "Produce textos académicos a partir de procedimientos sistemáticos de corrección lingüística, atendiendo al tipo de texto y al contexto comunicativo.",
+          "sourceLocator": "DBA 8, PDF pág. 52"
+        }
+      ]
+    },
+    {
+      "area": "CIENCIAS_NATURALES",
+      "title": "Derechos Básicos de Aprendizaje - Ciencias Naturales",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-05/dba_c.naturales-min.pdf",
+      "sourceDocumentSha256": "3156475f8a0cc988080dc71c49b722f9f125726591adafd66f45a78d5e8a3f4d",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.1 (2016)",
+      "verifiedAt": "2026-11-27",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA elaborados con la Universidad de Antioquia.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "Documento oficial del MEN publicado en Colombia Aprende. El PDF no declara una licencia explícita de redistribución; se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "CN-1-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende que los sentidos le permiten percibir algunas características de los objetos que nos rodean (temperatura, sabor, sonidos, olor, color, texturas y formas).",
+          "sourceLocator": "DBA 1, PDF pág. 8"
+        },
+        {
+          "code": "CN-1-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende que existe una gran variedad de materiales y que éstos se utilizan para distintos fines, según sus características (longitud, dureza, flexibilidad, permeabilidad al agua, solubilidad, ductilidad, maleabilidad, color, sabor, textura).",
+          "sourceLocator": "DBA 2, PDF pág. 8"
+        },
+        {
+          "code": "CN-1-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende que los seres vivos (plantas y animales) tienen características comunes (se alimentan, respiran, tienen un ciclo de vida, responden al entorno) y los diferencia de los objetos inertes.",
+          "sourceLocator": "DBA 3, PDF pág. 9"
+        },
+        {
+          "code": "CN-1-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende que su cuerpo experimenta constantes cambios a lo largo del tiempo y reconoce a partir de su comparación que tiene características similares y diferentes a las de sus padres y compañeros.",
+          "sourceLocator": "DBA 4, PDF pág. 9"
+        },
+        {
+          "code": "CN-2-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende que una acción mecánica (fuerza) puede producir distintas deformaciones en un objeto, y que este resiste a las fuerzas de diferente modo, de acuerdo con el material del que está hecho.",
+          "sourceLocator": "DBA 1, PDF pág. 10"
+        },
+        {
+          "code": "CN-2-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende que las sustancias pueden encontrarse en distintos estados (sólido, líquido y gaseoso).",
+          "sourceLocator": "DBA 2, PDF pág. 10"
+        },
+        {
+          "code": "CN-2-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende la relación entre las características físicas de plantas y animales con los ambientes en donde viven, teniendo en cuenta sus necesidades básicas (luz, agua, aire, suelo, nutrientes, desplazamiento y protección).",
+          "sourceLocator": "DBA 3, PDF pág. 11"
+        },
+        {
+          "code": "CN-2-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Explica los procesos de cambios físicos que ocurren en el ciclo de vida de plantas y animales de su entorno, en un período de tiempo determinado.",
+          "sourceLocator": "DBA 4, PDF pág. 11"
+        },
+        {
+          "code": "CN-3-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la forma en que se propaga la luz a través de diferentes materiales (opacos, transparentes como el aire, translúcidos como el papel y reflectivos como el espejo).",
+          "sourceLocator": "DBA 1, PDF pág. 12"
+        },
+        {
+          "code": "CN-3-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la forma en que se produce la sombra y la relación de su tamaño con las distancias entre la fuente de luz, el objeto interpuesto y el lugar donde se produce la sombra.",
+          "sourceLocator": "DBA 2, PDF pág. 12"
+        },
+        {
+          "code": "CN-3-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la naturaleza (fenómeno de la vibración) y las características del sonido (altura, timbre, intensidad) y que este se propaga en distintos medios (sólidos, líquidos, gaseosos).",
+          "sourceLocator": "DBA 3, PDF pág. 13"
+        },
+        {
+          "code": "CN-3-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la influencia de la variación de la temperatura en los cambios de estado de la materia, considerando como ejemplo el caso del agua.",
+          "sourceLocator": "DBA 4, PDF pág. 13"
+        },
+        {
+          "code": "CN-3-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Explica la influencia de los factores abióticos (luz, temperatura, suelo y aire) en el desarrollo de los factores bióticos (fauna y flora) de un ecosistema.",
+          "sourceLocator": "DBA 5, PDF pág. 14"
+        },
+        {
+          "code": "CN-3-06",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende las relaciones de los seres vivos con otros organismos de su entorno (intra e interespecíficas) y las explica como esenciales para su supervivencia en un ambiente determinado.",
+          "sourceLocator": "DBA 6, PDF pág. 14"
+        },
+        {
+          "code": "CN-4-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que la magnitud y la dirección en que se aplica una fuerza puede producir cambios en la forma como se mueve un objeto (dirección y rapidez).",
+          "sourceLocator": "DBA 1, PDF pág. 15"
+        },
+        {
+          "code": "CN-4-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende los efectos y las ventajas de utilizar máquinas simples en diferentes tareas que requieren la aplicación de una fuerza.",
+          "sourceLocator": "DBA 2, PDF pág. 15"
+        },
+        {
+          "code": "CN-4-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que el fenómeno del día y la noche se debe a que la Tierra rota sobre su eje y en consecuencia el sol sólo ilumina la mitad de su superficie.",
+          "sourceLocator": "DBA 3, PDF pág. 16"
+        },
+        {
+          "code": "CN-4-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que las fases de la Luna se deben a la posición relativa del Sol, la Luna y la Tierra a lo largo del mes.",
+          "sourceLocator": "DBA 4, PDF pág. 16"
+        },
+        {
+          "code": "CN-4-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que existen distintos tipos de mezclas (homogéneas y heterogéneas) que de acuerdo con los materiales que las componen pueden separarse mediante diferentes técnicas (filtración, tamizado, decantación, evaporación).",
+          "sourceLocator": "DBA 5, PDF pág. 16"
+        },
+        {
+          "code": "CN-4-06",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que los organismos cumplen distintas funciones en cada uno de los niveles tróficos y que las relaciones entre ellos pueden representarse en cadenas y redes alimenticias.",
+          "sourceLocator": "DBA 6, PDF pág. 17"
+        },
+        {
+          "code": "CN-4-07",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende que existen distintos tipos de ecosistemas (terrestres y acuáticos) y que sus características físicas (temperatura, humedad, tipos de suelo, altitud) permiten que habiten en ellos diferentes seres vivos.",
+          "sourceLocator": "DBA 7, PDF pág. 18"
+        },
+        {
+          "code": "CN-5-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que un circuito eléctrico básico está formado por un generador o fuente (pila), conductores (cables) y uno o más dispositivos (bombillos, motores, timbres), que deben estar conectados apropiadamente (por sus dos polos) para que funcionen y produzcan diferentes efectos.",
+          "sourceLocator": "DBA 1, PDF pág. 19"
+        },
+        {
+          "code": "CN-5-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que algunos materiales son buenos conductores de la corriente eléctrica y otros no (denominados aislantes) y que el paso de la corriente siempre genera calor.",
+          "sourceLocator": "DBA 2, PDF pág. 19"
+        },
+        {
+          "code": "CN-5-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que los sistemas del cuerpo humano están formados por órganos, tejidos y células y que la estructura de cada tipo de célula está relacionada con la función del tejido que forman.",
+          "sourceLocator": "DBA 3, PDF pág. 20"
+        },
+        {
+          "code": "CN-5-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que en los seres humanos (y en muchos otros animales) la nutrición involucra el funcionamiento integrado de un conjunto de sistemas de órganos: digestivo, respiratorio y circulatorio.",
+          "sourceLocator": "DBA 4, PDF pág. 20"
+        },
+        {
+          "code": "CN-6-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende cómo los cuerpos pueden ser cargados eléctricamente asociando esta carga a efectos de atracción y repulsión.",
+          "sourceLocator": "DBA 1, PDF pág. 21"
+        },
+        {
+          "code": "CN-6-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende que la temperatura (T) y la presión (P) influyen en algunas propiedades fisicoquímicas (solubilidad, viscosidad, densidad, puntos de ebullición y fusión) de las sustancias, y que estas pueden ser aprovechadas en las técnicas de separación de mezclas.",
+          "sourceLocator": "DBA 2, PDF pág. 21"
+        },
+        {
+          "code": "CN-6-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende la clasificación de los materiales a partir de grupos de sustancias (elementos y compuestos) y mezclas (homogéneas y heterogéneas).",
+          "sourceLocator": "DBA 3, PDF pág. 22"
+        },
+        {
+          "code": "CN-6-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende algunas de las funciones básicas de la célula (transporte de membrana, obtención de energía y división celular) a partir del análisis de su estructura.",
+          "sourceLocator": "DBA 4, PDF pág. 22"
+        },
+        {
+          "code": "CN-6-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende la clasificación de los organismos en grupos taxonómicos, de acuerdo con el tipo de células que poseen y reconoce la diversidad de especies que constituyen nuestro planeta y las relaciones de parentesco entre ellas.",
+          "sourceLocator": "DBA 5, PDF pág. 23"
+        },
+        {
+          "code": "CN-7-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende las formas y las transformaciones de energía en un sistema mecánico y la manera como, en los casos reales, la energía se disipa en el medio (calor, sonido).",
+          "sourceLocator": "DBA 1, PDF pág. 24"
+        },
+        {
+          "code": "CN-7-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Explica cómo las sustancias se forman a partir de la interacción de los elementos y que estos se encuentran agrupados en un sistema periódico.",
+          "sourceLocator": "DBA 2, PDF pág. 24"
+        },
+        {
+          "code": "CN-7-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende que en las cadenas y redes tróficas existen flujos de materia y energía, y los relaciona con procesos de nutrición, fotosíntesis y respiración celular.",
+          "sourceLocator": "DBA 3, PDF pág. 25"
+        },
+        {
+          "code": "CN-7-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende la relación entre los ciclos del carbono, el nitrógeno y del agua, explicando su importancia en el mantenimiento de los ecosistemas.",
+          "sourceLocator": "DBA 4, PDF pág. 25"
+        },
+        {
+          "code": "CN-8-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende el funcionamiento de máquinas térmicas (motores de combustión, refrigeración) por medio de las leyes de la termodinámica (primera y segunda ley).",
+          "sourceLocator": "DBA 1, PDF pág. 27"
+        },
+        {
+          "code": "CN-8-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende que en una reacción química se recombinan los átomos de las moléculas de los reactivos para generar productos nuevos, y que dichos productos se forman a partir de fuerzas intramoleculares (enlaces iónicos y covalentes).",
+          "sourceLocator": "DBA 2, PDF pág. 27"
+        },
+        {
+          "code": "CN-8-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende que el comportamiento de un gas ideal está determinado por las relaciones entre Temperatura (T), Presión (P), Volumen (V) y Cantidad de sustancia (n).",
+          "sourceLocator": "DBA 3, PDF pág. 28"
+        },
+        {
+          "code": "CN-8-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Analiza relaciones entre sistemas de órganos (excretor, inmune, nervioso, endocrino, óseo y muscular) con los procesos de regulación de las funciones en los seres vivos.",
+          "sourceLocator": "DBA 4, PDF pág. 28"
+        },
+        {
+          "code": "CN-8-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Analiza la reproducción (asexual, sexual) de distintos grupos de seres vivos y su importancia para la preservación de la vida en el planeta.",
+          "sourceLocator": "DBA 5, PDF pág. 29"
+        },
+        {
+          "code": "CN-9-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende que el movimiento de un cuerpo, en un marco de referencia inercial dado, se puede describir con gráficos y predecir por medio de expresiones matemáticas.",
+          "sourceLocator": "DBA 1, PDF pág. 30"
+        },
+        {
+          "code": "CN-9-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende que la acidez y la basicidad son propiedades químicas de algunas sustancias y las relaciona con su importancia biológica y su uso cotidiano e industrial.",
+          "sourceLocator": "DBA 2, PDF pág. 30"
+        },
+        {
+          "code": "CN-9-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza las relaciones cuantitativas entre solutos y solventes, así como los factores que afectan la formación de soluciones.",
+          "sourceLocator": "DBA 3, PDF pág. 31"
+        },
+        {
+          "code": "CN-9-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende la forma en que los principios genéticos mendelianos y post-mendelianos explican la herencia y el mejoramiento de las especies existentes.",
+          "sourceLocator": "DBA 4, PDF pág. 31"
+        },
+        {
+          "code": "CN-9-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Explica la forma como se expresa la información genética contenida en el –ADN–, relacionando su expresión con los fenotipos de los organismos y reconoce su capacidad de modificación a lo largo del tiempo (por mutaciones y otros cambios), como un factor determinante en la generación de diversidad del planeta y en la evolución de las especies.",
+          "sourceLocator": "DBA 5, PDF pág. 32"
+        },
+        {
+          "code": "CN-9-06",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza teorías científicas sobre el origen de las especies (selección natural y ancestro común) como modelos científicos que sustentan sus explicaciones desde diferentes evidencias y argumentaciones.",
+          "sourceLocator": "DBA 6, PDF pág. 33"
+        },
+        {
+          "code": "CN-10-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende, que el reposo o el movimiento rectilíneo uniforme, se presentan cuando las fuerzas aplicadas sobre el sistema se anulan entre ellas, y que en presencia de fuerzas resultantes no nulas se producen cambios de velocidad.",
+          "sourceLocator": "DBA 1, PDF pág. 34"
+        },
+        {
+          "code": "CN-10-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende la conservación de la energía mecánica como un principio que permite cuantificar y explicar diferentes fenómenos mecánicos: choques entre cuerpos, movimiento pendular, caída libre, deformación de un sistema masa-resorte.",
+          "sourceLocator": "DBA 2, PDF pág. 34"
+        },
+        {
+          "code": "CN-10-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende que los diferentes mecanismos de reacción química (oxido-reducción, descomposición, neutralización y precipitación) posibilitan la formación de compuestos inorgánicos.",
+          "sourceLocator": "DBA 3, PDF pág. 35"
+        },
+        {
+          "code": "CN-10-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende que la biotecnología conlleva el uso y manipulación de la información genética a través de distintas técnicas (fertilización asistida, clonación reproductiva y terapéutica, modificación genética, terapias génicas), y que tiene implicaciones sociales, bioéticas y ambientales.",
+          "sourceLocator": "DBA 4, PDF pág. 35"
+        },
+        {
+          "code": "CN-11-01",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende la naturaleza de la propagación del sonido y de la luz como fenómenos ondulatorios (ondas mecánicas y electromagnéticas, respectivamente).",
+          "sourceLocator": "DBA 1, PDF pág. 37"
+        },
+        {
+          "code": "CN-11-02",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende que la interacción de las cargas en reposo genera fuerzas eléctricas y que cuando las cargas están en movimiento genera fuerzas magnéticas.",
+          "sourceLocator": "DBA 2, PDF pág. 37"
+        },
+        {
+          "code": "CN-11-03",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende las relaciones entre corriente y voltaje en circuitos resistivos sencillos en serie, en paralelo y mixtos.",
+          "sourceLocator": "DBA 3, PDF pág. 38"
+        },
+        {
+          "code": "CN-11-04",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende que los diferentes mecanismos de reacción química (oxido-reducción, homólisis, heterólisis y pericíclicas) posibilitan la formación de distintos tipos de compuestos orgánicos.",
+          "sourceLocator": "DBA 4, PDF pág. 38"
+        },
+        {
+          "code": "CN-11-05",
+          "subject": "Ciencias Naturales",
+          "gradeLevel": "ONCE",
+          "statement": "Analiza cuestiones ambientales actuales, como el calentamiento global, contaminación, tala de bosques y minería, desde una visión sistémica (económico, social, ambiental y cultural).",
+          "sourceLocator": "DBA 5, PDF pág. 39"
+        }
+      ]
+    },
+    {
+      "area": "CIENCIAS_SOCIALES",
+      "title": "Derechos Básicos de Aprendizaje - Ciencias Sociales",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-05/dba_c.sociales-v2_0.pdf",
+      "sourceDocumentSha256": "f816ba011a0c6041fbe9e72644832fbaa217340748dcdcd29aad3e7a3188870e",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.1 (2016)",
+      "verifiedAt": "2026-11-27",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA elaborados con la Universidad de Antioquia.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "Documento oficial del MEN publicado en Colombia Aprende. El PDF no declara una licencia explícita de redistribución; se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "CS-1-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Se ubica en el espacio que habita teniendo como referencia su propio cuerpo y los puntos cardinales.",
+          "sourceLocator": "DBA 1, PDF pág. 8"
+        },
+        {
+          "code": "CS-1-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Describe las características del paisaje geográfico del barrio, vereda o lugar donde vive, sus componentes y formas.",
+          "sourceLocator": "DBA 2, PDF pág. 8"
+        },
+        {
+          "code": "CS-1-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Describe el tiempo personal y se sitúa en secuencias de eventos propios y sociales.",
+          "sourceLocator": "DBA 3, PDF pág. 8"
+        },
+        {
+          "code": "CS-1-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce la noción de cambio a partir de las transformaciones que ha vivido en los últimos años a nivel personal, de su familia y del entorno barrial, veredal o del lugar donde vive.",
+          "sourceLocator": "DBA 4, PDF pág. 9"
+        },
+        {
+          "code": "CS-1-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Reconoce su individualidad y su pertenencia a los diferentes grupos sociales.",
+          "sourceLocator": "DBA 5, PDF pág. 9"
+        },
+        {
+          "code": "CS-1-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende cambios en las formas de habitar de los grupos humanos, desde el reconocimiento de los tipos de vivienda que se encuentran en el contexto de su barrio, vereda o lugar donde vive.",
+          "sourceLocator": "DBA 6, PDF pág. 10"
+        },
+        {
+          "code": "CS-1-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Participa en la construcción de acuerdos básicos sobre normas para el logro de metas comunes en su contexto cercano (compañeros y familia) y se compromete con su cumplimiento.",
+          "sourceLocator": "DBA 7, PDF pág. 10"
+        },
+        {
+          "code": "CS-1-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "PRIMERO",
+          "statement": "Establece relaciones de convivencia desde el reconocimiento y el respeto de sí mismo y de los demás.",
+          "sourceLocator": "DBA 8, PDF pág. 11"
+        },
+        {
+          "code": "CS-2-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende que el paisaje que vemos es resultado de las acciones humanas que se realizan en un espacio geográfico y que por esta razón, dicho paisaje cambia.",
+          "sourceLocator": "DBA 1, PDF pág. 12"
+        },
+        {
+          "code": "CS-2-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Reconoce los puntos cardinales y los usa para orientarse en el desplazamiento de un lugar a otro.",
+          "sourceLocator": "DBA 2, PDF pág. 12"
+        },
+        {
+          "code": "CS-2-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende la importancia de las fuentes históricas para la construcción de la memoria individual, familiar y colectiva.",
+          "sourceLocator": "DBA 3, PDF pág. 12"
+        },
+        {
+          "code": "CS-2-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Explica cambios y continuidades en los medios empleados por las personas para transportarse en su municipio, vereda o lugar donde vive.",
+          "sourceLocator": "DBA 4, PDF pág. 13"
+        },
+        {
+          "code": "CS-2-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Analiza las actividades económicas de su entorno y el impacto de estas en la comunidad.",
+          "sourceLocator": "DBA 5, PDF pág. 13"
+        },
+        {
+          "code": "CS-2-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Compara las características de las viviendas de su municipio, vereda o lugar donde vive con las de otros lugares.",
+          "sourceLocator": "DBA 6, PDF pág. 14"
+        },
+        {
+          "code": "CS-2-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Reconoce la organización territorial en su municipio, desde: comunas, corregimientos, veredas, localidades y territorios indígenas.",
+          "sourceLocator": "DBA 7, PDF pág. 15"
+        },
+        {
+          "code": "CS-2-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Reconoce y rechaza situaciones de exclusión o discriminación en su familia, entre sus amigos y en los compañeros del salón de clase.",
+          "sourceLocator": "DBA 8, PDF pág. 16"
+        },
+        {
+          "code": "CS-3-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la importancia de los océanos y mares en la organización económica y social de los pueblos costeros en la actualidad.",
+          "sourceLocator": "DBA 1, PDF pág. 17"
+        },
+        {
+          "code": "CS-3-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Relaciona las características biogeográficas de su departamento, municipio, resguardo o lugar donde vive, con las actividades económicas que en ellos se realizan.",
+          "sourceLocator": "DBA 2, PDF pág. 17"
+        },
+        {
+          "code": "CS-3-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Explica las acciones humanas que han incidido en las transformaciones del territorio asociadas al número de habitantes e infraestructura, en su departamento, municipio, resguardo o lugar donde vive.",
+          "sourceLocator": "DBA 3, PDF pág. 18"
+        },
+        {
+          "code": "CS-3-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende el legado de los grupos humanos en la gastronomía, la música y el paisaje de la región, municipio, resguardo o lugar donde vive.",
+          "sourceLocator": "DBA 4, PDF pág. 18"
+        },
+        {
+          "code": "CS-3-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la importancia del tiempo en la organización de las actividades sociales, económicas y culturales en su comunidad.",
+          "sourceLocator": "DBA 5, PDF pág. 19"
+        },
+        {
+          "code": "CS-3-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Analiza las contribuciones de los grupos humanos que habitan en su departamento, municipio o lugar donde vive, a partir de sus características culturales: lengua, organización social, tipo de vivienda, cosmovisión y uso del suelo.",
+          "sourceLocator": "DBA 6, PDF pág. 19"
+        },
+        {
+          "code": "CS-3-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la importancia de participar en las decisiones de su comunidad cercana (institución educativa) mediante la elección del gobierno escolar.",
+          "sourceLocator": "DBA 7, PDF pág. 20"
+        },
+        {
+          "code": "CS-3-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende la estructura y el funcionamiento democrático a nivel del departamento como entidad política, administrativa y jurídica.",
+          "sourceLocator": "DBA 8, PDF pág. 20"
+        },
+        {
+          "code": "CS-4-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende la importancia de los límites geográficos y el establecimiento de las fronteras en la organización de los territorios.",
+          "sourceLocator": "DBA 1, PDF pág. 21"
+        },
+        {
+          "code": "CS-4-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Diferencia las características geográficas del medio urbano y el medio rural, mediante el reconocimiento de la concentración de la población y el uso del suelo, que se da en ellos.",
+          "sourceLocator": "DBA 2, PDF pág. 21"
+        },
+        {
+          "code": "CS-4-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende las razones de algunos cambios socioculturales en Colombia, motivados en los últimos años por el uso de la tecnología.",
+          "sourceLocator": "DBA 3, PDF pág. 22"
+        },
+        {
+          "code": "CS-4-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Analiza las características de las culturas ancestrales que a la llegada de los españoles, habitaban el territorio nacional.",
+          "sourceLocator": "DBA 4, PDF pág. 22"
+        },
+        {
+          "code": "CS-4-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Evalúa la diversidad étnica y cultural del pueblo colombiano desde el reconocimiento de los grupos humanos existentes en el país: afrodescendientes, raizales, mestizos, indígenas y blancos.",
+          "sourceLocator": "DBA 5, PDF pág. 23"
+        },
+        {
+          "code": "CS-4-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende la importancia de la división de poderes en una democracia y la forma como funciona en Colombia.",
+          "sourceLocator": "DBA 6, PDF pág. 23"
+        },
+        {
+          "code": "CS-4-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Analiza los derechos que protegen la niñez y los deberes que deben cumplirse en una sociedad democrática para el desarrollo de una sana convivencia.",
+          "sourceLocator": "DBA 7, PDF pág. 24"
+        },
+        {
+          "code": "CS-4-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "CUARTO",
+          "statement": "Evalúa la importancia de satisfacer las necesidades básicas para el bienestar individual, familiar y colectivo.",
+          "sourceLocator": "DBA 8, PDF pág. 24"
+        },
+        {
+          "code": "CS-5-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende la organización territorial existente en Colombia y las particularidades geográficas de las regiones.",
+          "sourceLocator": "DBA 1, PDF pág. 25"
+        },
+        {
+          "code": "CS-5-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende las ventajas que tiene para Colombia su posición geográfica y astronómica en relación con la economía nacional.",
+          "sourceLocator": "DBA 2, PDF pág. 25"
+        },
+        {
+          "code": "CS-5-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que los cambios en la comunicación originados por los avances tecnológicos han generado transformaciones en la forma como se relacionan las personas en la sociedad actual.",
+          "sourceLocator": "DBA 3, PDF pág. 26"
+        },
+        {
+          "code": "CS-5-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Analiza el periodo colonial en la Nueva Granada a partir de sus organizaciones políticas, económicas y sociales.",
+          "sourceLocator": "DBA 4, PDF pág. 26"
+        },
+        {
+          "code": "CS-5-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Analiza el origen y consolidación de Colombia como república y sus cambios políticos, económicos y sociales.",
+          "sourceLocator": "DBA 5, PDF pág. 27"
+        },
+        {
+          "code": "CS-5-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Analiza los cambios ocurridos en la sociedad colombiana en la primera mitad del siglo XX, asociados a la expansión de la industria y el establecimiento de nuevas redes de comunicación.",
+          "sourceLocator": "DBA 6, PDF pág. 27"
+        },
+        {
+          "code": "CS-5-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende que en la sociedad colombiana existen derechos, deberes, principios y acciones para orientar y regular la convivencia de las personas.",
+          "sourceLocator": "DBA 7, PDF pág. 28"
+        },
+        {
+          "code": "CS-5-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "QUINTO",
+          "statement": "Analiza el papel de las organizaciones sociales en la preservación y el reconocimiento de los Derechos Humanos.",
+          "sourceLocator": "DBA 8, PDF pág. 28"
+        },
+        {
+          "code": "CS-6-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende que existen diversas explicaciones y teorías sobre el origen del universo en nuestra búsqueda por entender que hacemos parte de un mundo más amplio.",
+          "sourceLocator": "DBA 1, PDF pág. 29"
+        },
+        {
+          "code": "CS-6-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende que la Tierra es un planeta en constante transformación cuyos cambios influyen en las formas del relieve terrestre y en la vida de las comunidades que la habitan.",
+          "sourceLocator": "DBA 2, PDF pág. 29"
+        },
+        {
+          "code": "CS-6-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Analiza los aspectos centrales del proceso de hominización y del desarrollo tecnológico dados durante la prehistoria, para explicar las transformaciones del entorno.",
+          "sourceLocator": "DBA 3, PDF pág. 30"
+        },
+        {
+          "code": "CS-6-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Analiza cómo en las sociedades antiguas surgieron las primeras ciudades y el papel de la agricultura y el comercio para la expansión de estas.",
+          "sourceLocator": "DBA 4, PDF pág. 30"
+        },
+        {
+          "code": "CS-6-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Analiza los legados que las sociedades americanas prehispánicas dejaron en diversos campos.",
+          "sourceLocator": "DBA 5, PDF pág. 31"
+        },
+        {
+          "code": "CS-6-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Analiza las distintas formas de gobierno ejercidas en la antigüedad y las compara con el ejercicio del poder político en el mundo contemporáneo.",
+          "sourceLocator": "DBA 6, PDF pág. 31"
+        },
+        {
+          "code": "CS-6-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Analiza cómo en el escenario político democrático entran en juego intereses desde diferentes sectores sociales, políticos y económicos, los cuales deben ser dirimidos por los ciudadanos.",
+          "sourceLocator": "DBA 7, PDF pág. 32"
+        },
+        {
+          "code": "CS-6-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEXTO",
+          "statement": "Comprende que en una sociedad democrática no es aceptable ninguna forma de discriminación por origen étnico, creencias religiosas, género, discapacidad y/o apariencia física.",
+          "sourceLocator": "DBA 8, PDF pág. 32"
+        },
+        {
+          "code": "CS-7-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Comprende que las representaciones del mundo han cambiado a partir de las visiones de quienes las elaboran y de los avances de la tecnología.",
+          "sourceLocator": "DBA 1, PDF pág. 33"
+        },
+        {
+          "code": "CS-7-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Interpreta las relaciones entre el crecimiento de la población, el desarrollo de los centros urbanos y las problemáticas sociales.",
+          "sourceLocator": "DBA 2, PDF pág. 34"
+        },
+        {
+          "code": "CS-7-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Analiza la influencia del imperio romano en la cultura de occidente y los aportes en diversos campos como la literatura, las leyes, la ingeniería y la vida cotidiana.",
+          "sourceLocator": "DBA 3, PDF pág. 34"
+        },
+        {
+          "code": "CS-7-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Analiza la Edad Media como un periodo histórico que dio origen a instituciones sociales, económicas y políticas en relación con el mismo período de las sociedades precolombinas.",
+          "sourceLocator": "DBA 4, PDF pág. 35"
+        },
+        {
+          "code": "CS-7-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Analiza el Renacimiento como una época que dio paso en Europa a una nueva configuración cultural en campos como las ciencias, la política, las artes y la literatura.",
+          "sourceLocator": "DBA 5, PDF pág. 35"
+        },
+        {
+          "code": "CS-7-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Evalúa las causas y consecuencias de los procesos de Conquista y colonización europea dados en en América.",
+          "sourceLocator": "DBA 6, PDF pág. 36"
+        },
+        {
+          "code": "CS-7-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Co mprende la responsabilidad que tiene una sociedad democrática para evitar la violación de los derechos fundamentales de sus ciudadanos.",
+          "sourceLocator": "DBA 7, PDF pág. 36"
+        },
+        {
+          "code": "CS-7-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "SEPTIMO",
+          "statement": "Aplica procesos y técnicas de mediación de conflictos en pro del establecimiento de una cultura de la paz.",
+          "sourceLocator": "DBA 8, PDF pág. 37"
+        },
+        {
+          "code": "CS-8-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Evalúa la influencia de los procesos de cooperación económica y política entre los Estados Nacionales en la actualidad.",
+          "sourceLocator": "DBA 1, PDF pág. 38"
+        },
+        {
+          "code": "CS-8-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende el fenómeno de las migraciones en distintas partes del mundo y cómo afectan a las dinámicas de los países receptores y a países de origen.",
+          "sourceLocator": "DBA 2, PDF pág. 38"
+        },
+        {
+          "code": "CS-8-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Analiza los cambios sociales, económicos, políticos y culturales generados por el surgimiento y consolidación del capitalismo en Europa y las razones por las cuales este sigue siendo un sistema económico vigente.",
+          "sourceLocator": "DBA 3, PDF pág. 39"
+        },
+        {
+          "code": "CS-8-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Analiza los procesos de expansión territorial desarrollados por Europa durante el siglo XIX y las nuevas manifestaciones imperialistas observadas en las sociedades contemporáneas.",
+          "sourceLocator": "DBA 4, PDF pág. 39"
+        },
+        {
+          "code": "CS-8-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Comprende cómo se produjeron los procesos de independencia de las colonias americanas durante los siglos XVIII y XIX y sus implicaciones para las sociedades contemporáneas.",
+          "sourceLocator": "DBA 5, PDF pág. 40"
+        },
+        {
+          "code": "CS-8-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Evalúa el impacto producido por los avances tecnológicos en el desarrollo social y económico de Colombia en el siglo XIX.",
+          "sourceLocator": "DBA 6, PDF pág. 40"
+        },
+        {
+          "code": "CS-8-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "OCTAVO",
+          "statement": "Evalúa hechos trascendentales para la dignidad humana (abolición de la esclavitud, reconocimiento de los derechos de las mujeres, derechos de las minorías) y describe las discriminaciones que aún se presentan.",
+          "sourceLocator": "DBA 7, PDF pág. 41"
+        },
+        {
+          "code": "CS-9-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza la situación ambiental de los geosistemas más biodiversos de Colombia (selvas, páramos, arrecifes coralinos) y las problemáticas que enfrentan actualmente debido a la explotación a que han sido sometidos.",
+          "sourceLocator": "DBA 1, PDF pág. 42"
+        },
+        {
+          "code": "CS-9-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende las consecuencias que han traído los procesos migratorios en la organización social y económica de Colombia en el siglo XX y en la actualidad.",
+          "sourceLocator": "DBA 2, PDF pág. 42"
+        },
+        {
+          "code": "CS-9-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza las crisis económicas dadas en la Colombia contemporánea y sus repercusiones en la vida cotidiana de las personas.",
+          "sourceLocator": "DBA 3, PDF pág. 43"
+        },
+        {
+          "code": "CS-9-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Analiza los cambios sociales, políticos, económicos y culturales en Colombia en el siglo XX y su impacto en la vida de los habitantes del país.",
+          "sourceLocator": "DBA 4, PDF pág. 43"
+        },
+        {
+          "code": "CS-9-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Evalúa cómo las sociedades democráticas en un Estado social de Derecho tienen el deber de proteger y promover los derechos fundamentales de los ciudadanos.",
+          "sourceLocator": "DBA 5, PDF pág. 44"
+        },
+        {
+          "code": "CS-9-06",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende el papel de las mujeres en los cambios sociales, políticos, económicos y culturales en el mundo y la igualdad de derechos que han adquirido en los últimos años.",
+          "sourceLocator": "DBA 6, PDF pág. 44"
+        },
+        {
+          "code": "CS-9-07",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Evalúa cómo todo conflicto puede solucionarse mediante acuerdos en que las personas ponen de su parte para superar las diferencias.",
+          "sourceLocator": "DBA 7, PDF pág. 45"
+        },
+        {
+          "code": "CS-9-08",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "NOVENO",
+          "statement": "Comprende el impacto social del crecimiento económico desigual que se da en las diferentes regiones del país.",
+          "sourceLocator": "DBA 8, PDF pág. 45"
+        },
+        {
+          "code": "CS-10-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "DECIMO",
+          "statement": "Analiza conflictos que se presentan en el territorio colombiano originados por la degradación ambiental, el escaso desarrollo económico y la inestabilidad política.",
+          "sourceLocator": "DBA 1, PDF pág. 46"
+        },
+        {
+          "code": "CS-10-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "DECIMO",
+          "statement": "Evalúa las causas y consecuencias de la violencia en la segunda mitad del siglo XX en Colombia y su incidencia en los ámbitos social, político, económico y cultural.",
+          "sourceLocator": "DBA 2, PDF pág. 46"
+        },
+        {
+          "code": "CS-10-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "DECIMO",
+          "statement": "Comprende que existen multitud de culturas y una sola humanidad en el mundo y que entre ellas se presenta la discriminación y exclusión de algunos grupos, lo cual dificulta el bienestar de todos.",
+          "sourceLocator": "DBA 3, PDF pág. 47"
+        },
+        {
+          "code": "CS-10-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "DECIMO",
+          "statement": "Interpreta el papel que cumplen los organismos internacionales como formas de alianza y organización entre los Estados y que responden a los intereses entre los países.",
+          "sourceLocator": "DBA 4, PDF pág. 47"
+        },
+        {
+          "code": "CS-10-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "DECIMO",
+          "statement": "Analiza los conflictos bélicos presentes en las sociedades contemporáneas, sus causas y consecuencias así como su incidencia en la vida cotidiana de los pueblos.",
+          "sourceLocator": "DBA 5, PDF pág. 48"
+        },
+        {
+          "code": "CS-11-01",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "ONCE",
+          "statement": "Analiza cómo el bienestar y la supervivencia de la humanidad dependen de la protección que hagan del ambiente los diferentes actores (políticos, económicos y sociales).",
+          "sourceLocator": "DBA 1, PDF pág. 49"
+        },
+        {
+          "code": "CS-11-02",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "ONCE",
+          "statement": "Evalúa la importancia de la solución negociada de los conflictos armados para la búsqueda de la paz.",
+          "sourceLocator": "DBA 2, PDF pág. 49"
+        },
+        {
+          "code": "CS-11-03",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "ONCE",
+          "statement": "Analiza las consecuencias políticas, económicas y sociales de algunos conflictos geopolíticos desde finales del siglo XX hasta la actualidad a nivel mundial.",
+          "sourceLocator": "DBA 3, PDF pág. 50"
+        },
+        {
+          "code": "CS-11-04",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "ONCE",
+          "statement": "Comprende las implicaciones sociales, económicas y políticas que tuvo la Guerra Fría en el mundo y las relaciona con las vividas en América Latina.",
+          "sourceLocator": "DBA 4, PDF pág. 50"
+        },
+        {
+          "code": "CS-11-05",
+          "subject": "Ciencias Sociales",
+          "gradeLevel": "ONCE",
+          "statement": "Analiza la globalización como un proceso que redefine el concepto de territorio, las dinámicas de los mercados, las gobernanzas nacionales y las identidades locales.",
+          "sourceLocator": "DBA 5, PDF pág. 51"
+        }
+      ]
+    },
+    {
+      "area": "TRANSICION",
+      "title": "Derechos Básicos de Aprendizaje - Transición",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-06/dba_transicion-min_0.pdf",
+      "sourceDocumentSha256": "869680c63b6e2c65f3971496a9a19c85b24072079d0a89afbfa762adf1e3704d",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.1 (2016)",
+      "verifiedAt": "2026-11-27",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA elaborados con la Universidad de Antioquia.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "Documento oficial del MEN publicado en Colombia Aprende. El PDF no declara una licencia explícita de redistribución; se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "TRA-0-01",
+          "subject": "Transicion",
+          "gradeLevel": "TRANSICION",
+          "statement": "Las niñas y los niños construyen su identidad en relación con los otros; se sienten queridos, y valoran positivamente pertenecer a una familia, cultura y mundo.",
+          "sourceLocator": "DBA 1, PDF pág. 5"
+        },
+        {
+          "code": "TRA-0-02",
+          "subject": "Transicion",
+          "gradeLevel": "TRANSICION",
+          "statement": "Las niñas y los niños son comunicadores activos de sus ideas, sentimientos y emociones; expresan, imaginan y representan su realidad.",
+          "sourceLocator": "DBA 2, PDF pág. 5"
+        },
+        {
+          "code": "TRA-0-03",
+          "subject": "Transicion",
+          "gradeLevel": "TRANSICION",
+          "statement": "Las niñas y los niños disfrutan aprender; exploran y se relacionan con el mundo para comprenderlo y construirlo.",
+          "sourceLocator": "DBA 3, PDF pág. 5"
+        }
+      ]
+    },
+    {
+      "area": "INGLES",
+      "title": "Derechos Básicos de Aprendizaje - Inglés",
+      "authority": "Ministerio de Educación Nacional (MEN) - Colombia Aprende",
+      "sourceUrl": "https://www.colombiaaprende.edu.co/sites/default/files/files_public/2026-06/dba-transicion-y-primaria_ingles-min.pdf",
+      "sourceDocumentSha256": "9f5dba10ef169fd88afae060826bdc6a596948bf0cea8267dcde9cfa0d28254a",
+      "verifiedBy": "Extracción automática del PDF oficial (pdftotext); revisión humana de la transcripción pendiente",
+      "edition": "V.1 (2016)",
+      "verifiedAt": "2026-11-29",
+      "attribution": "Ministerio de Educación Nacional (MEN) - Colombia Aprende. DBA de Inglés elaborados con la Universidad del Norte.",
+      "termsUrl": "https://www.colombiaaprende.edu.co/",
+      "rightsNote": "El PDF declara \"Todos los derechos reservados\" y prohíbe la reproducción total o parcial sin autorización previa del MEN. Se conserva la atribución y el enlace de origen. Uso previsto: consulta pedagógica dentro de la plataforma institucional. Confirmar permisos antes de una reproducción pública.",
+      "rights": [
+        {
+          "code": "ING-0-01",
+          "subject": "Ingles",
+          "gradeLevel": "TRANSICION",
+          "statement": "Reconoce instrucciones sencillas relacionadas con su entorno inmediato, y responde a ellas de manera no verbal; como en el siguiente ejemplo:",
+          "sourceLocator": "DBA 1, PDF págs. 14-15"
+        },
+        {
+          "code": "ING-0-02",
+          "subject": "Ingles",
+          "gradeLevel": "TRANSICION",
+          "statement": "Asocia imágenes con sonidos de palabras relacionadas con su casa y salón de clases; tal como se muestra en el siguiente ejemplo:",
+          "sourceLocator": "DBA 2, PDF págs. 14-15"
+        },
+        {
+          "code": "ING-0-03",
+          "subject": "Ingles",
+          "gradeLevel": "TRANSICION",
+          "statement": "Identifica, repite y utiliza palabras asociadas con su entorno inmediato (casa y salón de clase).",
+          "sourceLocator": "DBA 3, PDF págs. 14-15"
+        },
+        {
+          "code": "ING-0-04",
+          "subject": "Ingles",
+          "gradeLevel": "TRANSICION",
+          "statement": "Comprende y responde preguntas muy sencillas sobre sus datos personales, tales como su nombre, edad y su familia; como muestra el siguiente ejemplo:",
+          "sourceLocator": "DBA 4, PDF págs. 14-15"
+        },
+        {
+          "code": "ING-1-01",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende y responde a instrucciones sobre tareas escolares básicas, de manera verbal y no verbal. Por ejemplo:",
+          "sourceLocator": "DBA 1, PDF págs. 16-17"
+        },
+        {
+          "code": "ING-1-02",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "Comprende y realiza declaraciones sencillas, usando expresiones ensayadas, sobre su entorno inmediato (casa y escuela); como se muestra en el siguiente ejemplo:",
+          "sourceLocator": "DBA 2, PDF págs. 16-17"
+        },
+        {
+          "code": "ING-1-03",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "Menciona algunas cualidades físicas propias y de las personas que le rodean a través de palabras y frases previamente estudiadas. Por ejemplo:",
+          "sourceLocator": "DBA 3, PDF págs. 16-17"
+        },
+        {
+          "code": "ING-1-04",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "Organiza la secuencia de eventos principales en una historia corta y sencilla, sobre temas familiares, usando imágenes, después de haberla leído o escuchado. Por ejemplo:",
+          "sourceLocator": "DBA 4, PDF págs. 16-17"
+        },
+        {
+          "code": "ING-1-05",
+          "subject": "Ingles",
+          "gradeLevel": "PRIMERO",
+          "statement": "Responde preguntas sencillas sobre información personal básica, como su nombre, edad, familia y compañeros de clase; como en el siguiente ejemplo:",
+          "sourceLocator": "DBA 5, PDF págs. 16-17"
+        },
+        {
+          "code": "ING-2-01",
+          "subject": "Ingles",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Expresa ideas sencillas sobre temas estudiados, usando palabras y frases; así como se muestra en el siguiente ejemplo:",
+          "sourceLocator": "DBA 1, PDF págs. 18-19"
+        },
+        {
+          "code": "ING-2-02",
+          "subject": "Ingles",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Comprende la secuencia de una historia corta y sencilla sobre temas familiares, y la cuenta nuevamente a partir de ilustraciones y palabras conocidas.",
+          "sourceLocator": "DBA 2, PDF págs. 18-19"
+        },
+        {
+          "code": "ING-2-03",
+          "subject": "Ingles",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Intercambia información personal como su nombre, edad y procedencia con compañeros y profesores, usando frases sencillas, siguiendo modelos provistos por el docente.",
+          "sourceLocator": "DBA 3, PDF págs. 18-19"
+        },
+        {
+          "code": "ING-2-04",
+          "subject": "Ingles",
+          "gradeLevel": "SEGUNDO",
+          "statement": "Menciona aspectos culturales propios de su entorno, usando vocabulario y expresiones conocidas.",
+          "sourceLocator": "DBA 4, PDF págs. 18-19"
+        },
+        {
+          "code": "ING-3-01",
+          "subject": "Ingles",
+          "gradeLevel": "TERCERO",
+          "statement": "Comprende y describe algunos detalles en textos cortos y sencillos sobre temas familiares, a partir de imágenes y frases conocidas. Por ejemplo, puede comprender textos como:",
+          "sourceLocator": "DBA 1, PDF págs. 20-21"
+        },
+        {
+          "code": "ING-3-02",
+          "subject": "Ingles",
+          "gradeLevel": "TERCERO",
+          "statement": "Responde, de manera oral o escrita, preguntas sencillas sobre textos descriptivos cortos y alusivos a temas conocidos y de clase. Por ejemplo:",
+          "sourceLocator": "DBA 2, PDF págs. 20-21"
+        },
+        {
+          "code": "ING-3-03",
+          "subject": "Ingles",
+          "gradeLevel": "TERCERO",
+          "statement": "Describe, de manera oral y escrita, objetos, lugares, personas y comunidades, usando oraciones simples. Puede, por ejemplo, hablar o escribir sobre su barrio y lo que allí encuentra, como en el texto siguiente:",
+          "sourceLocator": "DBA 3, PDF págs. 20-21"
+        },
+        {
+          "code": "ING-3-04",
+          "subject": "Ingles",
+          "gradeLevel": "TERCERO",
+          "statement": "Intercambia ideas y opiniones sencillas con compañeros y profesores, siguiendo modelos o a través de imágenes.",
+          "sourceLocator": "DBA 4, PDF págs. 20-21"
+        },
+        {
+          "code": "ING-4-01",
+          "subject": "Ingles",
+          "gradeLevel": "CUARTO",
+          "statement": "Comprende la idea general y algunos detalles en un texto informativo corto y sencillo sobre temas conocidos y de interés.",
+          "sourceLocator": "DBA 1, PDF págs. 22-23"
+        },
+        {
+          "code": "ING-4-02",
+          "subject": "Ingles",
+          "gradeLevel": "CUARTO",
+          "statement": "Pregunta y responde, de forma oral o escrita, interrogantes relacionados con el “quién, cuándo y dónde”, después de leer o escuchar un texto corto y sencillo siempre que el tema le sea conocido; como se muestra en el siguiente ejemplo:",
+          "sourceLocator": "DBA 2, PDF págs. 22-23"
+        },
+        {
+          "code": "ING-4-03",
+          "subject": "Ingles",
+          "gradeLevel": "CUARTO",
+          "statement": "Intercambia opiniones sencillas sobre un tema de interés, a través de oraciones simples y conocidas.",
+          "sourceLocator": "DBA 3, PDF págs. 22-23"
+        },
+        {
+          "code": "ING-4-04",
+          "subject": "Ingles",
+          "gradeLevel": "CUARTO",
+          "statement": "Compara características básicas de personas, objetos y lugares de su escuela y comunidad, a través de oraciones simples. Por ejemplo:",
+          "sourceLocator": "DBA 4, PDF págs. 22-23"
+        },
+        {
+          "code": "ING-5-01",
+          "subject": "Ingles",
+          "gradeLevel": "QUINTO",
+          "statement": "Comprende información general y específica en un texto narrativo corto sobre temas conocidos y de interés. Puede, por ejemplo, comprender un texto como el siguiente:",
+          "sourceLocator": "DBA 1, PDF págs. 24-25"
+        },
+        {
+          "code": "ING-5-02",
+          "subject": "Ingles",
+          "gradeLevel": "QUINTO",
+          "statement": "Produce un texto narrativo oral y/o escrito, corto y sencillo, que responde al “¿qué?, ¿quién?, ¿cuándo? y ¿dónde?” de un evento o anécdota. Por ejemplo, puede producir un texto similar al siguiente, en el que evoque anécdotas o historias tradicionales de su región:",
+          "sourceLocator": "DBA 2, PDF págs. 24-25"
+        },
+        {
+          "code": "ING-5-03",
+          "subject": "Ingles",
+          "gradeLevel": "QUINTO",
+          "statement": "Intercambia información sobre hábitos, gustos y preferencias acerca de temas conocidos, siguiendo modelos provistos por el profesor.",
+          "sourceLocator": "DBA 3, PDF págs. 24-25"
+        },
+        {
+          "code": "ING-5-04",
+          "subject": "Ingles",
+          "gradeLevel": "QUINTO",
+          "statement": "Explica causas y consecuencias de una situación a través de oraciones simples de manera oral y escrita siguiendo un modelo establecido.",
+          "sourceLocator": "DBA 4, PDF págs. 24-25"
+        }
+      ]
+    }
+  ]
+}

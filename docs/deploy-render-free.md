@@ -43,7 +43,7 @@ Web:
 - Build: `npm ci && npm run render:web:build`
 - Publish path: `apps/web/dist`
 
-En plan Free, Render no ofrece `preDeployCommand`; por eso `render:api:start` ejecuta `prisma:migrate:deploy` antes de iniciar la API.
+En plan Free, Render no ofrece `preDeployCommand`; por eso `render:api:start` ejecuta `prisma:migrate:deploy`, luego `dba:seed:official` y por ultimo inicia la API. El seed importa `docs/curriculum/dba-oficial-2016.json` solo cuando la base aun no tiene referencias oficiales, asi que es idempotente y no sobrescribe contenido. El JSON debe estar versionado en el repositorio para que el build de Render lo incluya; el resultado del seed aparece en los logs del servicio (`step: "dba-seed"`).
 
 ## 4. Variables obligatorias del API
 

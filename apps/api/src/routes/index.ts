@@ -20,7 +20,11 @@ import academicClosureRoutes from "./academicClosure.js";
 import suggestionRoutes from "./suggestions.js";
 import devRoutes from "./dev.js";
 import feedbackRoutes from "./feedback.js";
-import { adminCurriculumReviewerRoutes, teacherCurriculumRoutes } from "./curriculum.js";
+import {
+  adminCurriculumCatalogRoutes,
+  adminCurriculumReviewerRoutes,
+  teacherCurriculumRoutes,
+} from "./curriculum.js";
 
 const router = Router();
 
@@ -36,6 +40,7 @@ router.use("/admissions", admissionRoutes);
 router.use("/enrollments", enrollmentRoutes);
 router.use("/invoices", invoiceRoutes);
 router.use("/teacher/curriculum", teacherCurriculumRoutes);
+router.use("/admin/curriculum", adminCurriculumCatalogRoutes);
 router.use("/admin/curriculum/reviewers", adminCurriculumReviewerRoutes);
 router.use("/teacher", teacherRoutes);
 router.use("/parent", parentRoutes);

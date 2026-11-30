@@ -565,16 +565,16 @@ export default function TeacherCurriculum() {
 
       <Section title="Catalogo DBA">
         <div className="help-card">
-          El repositorio no contiene textos DBA precargados. Consulta la{" "}
+          Las referencias oficiales provienen de los documentos del MEN publicados en{" "}
           <a
             href="https://www.colombiaaprende.edu.co/contenidos/coleccion/derechos-basicos-de-aprendizaje"
             target="_blank"
             rel="noreferrer"
           >
-            coleccion oficial Colombia Aprende
+            Colombia Aprende
           </a>
-          . Las fuentes se importan por separado despues de verificar los documentos y sus
-          condiciones de uso.
+          . Cada registro muestra su fuente, edicion y condiciones de uso; el sistema no genera
+          texto curricular.
         </div>
         <form className="card grid grid-3" onSubmit={submitSearch}>
           <label>
